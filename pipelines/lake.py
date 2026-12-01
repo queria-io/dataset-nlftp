@@ -29,7 +29,7 @@ from urllib.parse import urljoin
 import duckdb
 
 from pipelines.download import download, fetch_text
-from pipelines.source_file import record
+from pipelines.source_file import forget, record, recorded
 from pipelines.tsunami import _read_dbf_column
 
 logger = logging.getLogger("pipelines")
@@ -135,10 +135,11 @@ def download_lake(dest_dir: str) -> None:
         d.mkdir(parents=True, exist_ok=True)
 
     parquet_path = parquet_dir / f"{FILE_STEM}.parquet"
-    if parquet_path.exists():
+    if parquet_path.exists() and recorded(dest, [parquet_path]):
         logger.info(f"  skip {FILE_STEM} (already converted)")
         return
 
+    forget(dest, [parquet_path])
     url = _zip_url()
     zip_path = tmp_dir / f"{FILE_STEM}_GML.zip"
     logger.info(f"  downloading {FILE_STEM}...")

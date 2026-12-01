@@ -18,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
-from pipelines.source_file import record
+from pipelines.source_file import forget, record, recorded
 
 logger = logging.getLogger("pipelines")
 
@@ -47,10 +47,11 @@ def download_public_facility(dest_dir: str) -> None:
     dest.mkdir(parents=True, exist_ok=True)
 
     merged_path = dest / MERGED_GEOJSON
-    if merged_path.exists():
+    if merged_path.exists() and recorded(dest, [merged_path]):
         logger.info(f"  skip (already exists: {merged_path})")
         return
 
+    forget(dest, [merged_path])
     logger.info("  downloading P05 public facility data...")
     archive_path = dest / "P05-22_GML.zip"
     source = download(URL, archive_path)

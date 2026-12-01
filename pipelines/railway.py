@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
-from pipelines.source_file import record
+from pipelines.source_file import forget, record, recorded
 
 logger = logging.getLogger("pipelines")
 
@@ -36,10 +36,12 @@ def download_railway(dest_dir: str) -> None:
     dest = Path(dest_dir)
     dest.mkdir(parents=True, exist_ok=True)
 
-    if (dest / EXPECTED_SHP).exists():
+    paths = [dest / f"{layer}.shp" for layer in _LAYERS]
+    if (dest / EXPECTED_SHP).exists() and recorded(dest, paths):
         logger.info(f"  skip (already exists: {dest / EXPECTED_SHP})")
         return
 
+    forget(dest, paths)
     zip_path = dest / "N02-24_GML.zip"
 
     logger.info("  downloading N02 railway data...")
@@ -53,6 +55,5 @@ def download_railway(dest_dir: str) -> None:
                     dst.write(src.read())
 
     zip_path.unlink()
-    paths = [str(dest / f"{layer}.shp") for layer in _LAYERS]
-    record(dest, [{**source, "page_url": PAGE_URL, "paths": paths}])
+    record(dest, [{**source, "page_url": PAGE_URL, "paths": [str(p) for p in paths]}])
     logger.info(f"  railway data ready in {dest}")

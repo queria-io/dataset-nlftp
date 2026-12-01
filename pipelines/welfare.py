@@ -17,7 +17,7 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
-from pipelines.source_file import record
+from pipelines.source_file import forget, record, recorded
 
 logger = logging.getLogger("pipelines")
 
@@ -35,8 +35,10 @@ def _download_prefecture(pref: int, dest: Path) -> Path:
     """1 県分の zip を取得し、同梱の UTF-8 GeoJSON を取り出してパスを返す。"""
     geojson_name = f"P14-21_{pref:02d}.geojson"
     geojson_path = dest / geojson_name
-    if geojson_path.exists():
+    if geojson_path.exists() and recorded(dest, [geojson_path]):
         return geojson_path
+
+    forget(dest, [geojson_path])
 
     zip_path = dest / f"P14-21_{pref:02d}_GML.zip"
     source = download(URL_TEMPLATE.format(pref=pref), zip_path)
@@ -59,7 +61,8 @@ def download_welfare(dest_dir: str) -> None:
     dest = Path(dest_dir)
     dest.mkdir(parents=True, exist_ok=True)
 
-    if (dest / MERGED_GEOJSON).exists():
+    pref_paths = [dest / f"P14-21_{pref:02d}.geojson" for pref in PREF_CODES]
+    if (dest / MERGED_GEOJSON).exists() and recorded(dest, pref_paths):
         logger.info(f"  skip (already exists: {dest / MERGED_GEOJSON})")
         return
 
