@@ -33,10 +33,12 @@ ordered AS (
     SELECT *, ROW_NUMBER() OVER (ORDER BY lg_code) AS rn
     FROM recollected
 ),
--- 全市区町村を一括で coverage simplify（隣接境界の一貫性を保持）
+-- 全市区町村を一括で coverage simplify（隣接境界の一貫性を保持）。
+-- 外周も簡略化する (simplify_boundary = true)。DuckDB 2.0.1 の spatial は
+-- この引数を省くと内部エラーで止まるので、既定値と同じ true を書く
 simplified AS (
     SELECT ST_CoverageSimplify(
-        ARRAY_AGG(geometry ORDER BY lg_code), 0.002
+        ARRAY_AGG(geometry ORDER BY lg_code), 0.002, true
     ) AS gc
     FROM recollected
 ),

@@ -19,8 +19,8 @@ SELECT
     {{ metropolitan_surface_type_name('surface_type_code') }} AS surface_type,
     note,
     -- 原典に面積の属性は無いので、ポリゴンから回転楕円体上の面積を計算する。
-    -- ST_Area_Spheroid は (緯度, 経度) の順を前提にするので座標を入れ替える
-    ST_Area_Spheroid(ST_FlipCoordinates(ST_Union_Agg(geometry))) / 1e6 AS area_km2,
+    -- 座標は (経度, 緯度) の順で読む (profiles.yml の geometry_always_xy)
+    ST_Area_Spheroid(ST_Union_Agg(geometry)) / 1e6 AS area_km2,
     ST_Union_Agg(geometry) AS geometry
 FROM {{ ref('stg_metropolitan_area') }}
 GROUP BY
