@@ -14,6 +14,10 @@ nlftp:
       # ときにしか決められず、SET では変えられない
       config_options:
         custom_user_agent: "{{ env_var('QUERIA_USER_AGENT', '') }}"
+      # DuckDB 2.0 は ST_Area_Spheroid などの座標の順を明示しないと止まる。
+      # ジオメトリはすべて (経度, 緯度) なので、その順で読ませる
+      settings:
+        geometry_always_xy: true
       extensions:
         - httpfs
         - ducklake
