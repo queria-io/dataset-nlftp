@@ -16,6 +16,9 @@ topics:
 sources:
   - KsjTmplt-P05-2022
 columns:
+  - name: public_facility_id
+    title: 公共施設 ID
+    description: admin_code・facility_name・address の値をつないだ文字列の SHA-256 の先頭 16 文字。同じ値の行は同じ ID になり、どれかが変わると別の ID になる。データの更新をまたいで同じ公共施設を引くのに使う
   - name: admin_code
     title: 行政区域コード
     description: P05_001。当該施設が所在する行政区域コード（5桁）。政令指定都市は区単位

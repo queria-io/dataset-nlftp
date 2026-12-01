@@ -11,6 +11,7 @@ WITH municipality AS (
 )
 
 SELECT
+    {{ row_id('f.admin_code', ['f.facility_name', 'f.address']) }} AS public_facility_id,
     f.admin_code,
     f.prefecture_code,
     f.prefecture_name,

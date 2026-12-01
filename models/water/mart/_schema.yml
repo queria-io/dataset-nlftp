@@ -4,6 +4,7 @@ models:
   - name: lake
     access: public
     columns:
+      - name: lake_id
       - name: record_number
       - name: lake_name
       - name: lg_codes

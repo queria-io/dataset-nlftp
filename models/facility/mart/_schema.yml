@@ -4,6 +4,8 @@ models:
   - name: medical_institution
     access: public
     columns:
+      - name: medical_institution_id
+      - name: lg_code
       - name: medical_class_code
       - name: medical_class
       - name: institution_name
@@ -36,6 +38,7 @@ models:
   - name: welfare
     access: public
     columns:
+      - name: welfare_id
       - name: prefecture
       - name: city
       - name: admin_code
@@ -57,6 +60,7 @@ models:
   - name: public_facility
     access: public
     columns:
+      - name: public_facility_id
       - name: admin_code
       - name: prefecture_code
       - name: prefecture_name

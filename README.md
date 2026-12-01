@@ -152,6 +152,8 @@ WHERE f.facility_name = '日野市役所'
 ORDER BY meters;
 ```
 
+バス停・医療機関・福祉施設・公共施設・湖沼は、名前と所在する市区町村のコード（医療機関・福祉施設・公共施設は住所も）から作る ID の列（`bus_stop_id`・`medical_institution_id`・`welfare_id`・`public_facility_id`・`lake_id`）を持ちます。値をつないだ文字列の SHA-256 の先頭 16 文字で、データを更新しても名前・コード・住所が同じ行は同じ ID のままです。どれかが変わると別の ID になります。
+
 各行をどのファイルから作ったかを確認する（`source_sha256` を持つテーブル: boundary.municipality・facility.medical_institution・facility.school・facility.welfare・facility.public_facility・railway.station・transit.bus_stop・water.lake）:
 
 ```sql
@@ -354,6 +356,8 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 バス停留所の位置（ポイント）。P11（第3.0版・令和4年度）のバス停留所データ。民間路線バス・公営路線バス・コミュニティバスが対象で、高速バス・デマンドバス・貸切バス・スクールバスは含まない。同一道路上にある同一事業者・同一名称の停留所は原典の時点で統合されている。
 
+- bus_stop_id: バス停 ID（lg_code と stop_name から作る。同じ市区町村の同じ名前の停留所は同じ ID。lg_code が NULL の行は NULL）
+- lg_code: 行政区域コード（5桁。代表点を含む市区町村で、政令指定都市は区。N03 の行政区域ポリゴンとの重なりで決め、どの市区町村にも含まれない点と境界上で 2 つ以上に当たる点は NULL）
 - prefecture_code: 都道府県コード（2桁）。配布ファイルの単位で、原典の属性ではなくファイル名に由来する
 - stop_name: バス停名（P11_001）
 - operator: 事業者名（P11_002。コミュニティバスは自治体名）
@@ -379,6 +383,8 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 医療機関の位置（ポイント）。P04（第3.0版・令和2年）の医療機関データ。全国の病院・診療所・歯科診療所の名称・所在地・診療科目・病床数・開設者分類を収録する。
 
+- medical_institution_id: 医療機関 ID（lg_code・institution_name・address から作る。lg_code が NULL の行は NULL）
+- lg_code: 行政区域コード（5桁。transit.bus_stop と同じ決め方）
 - medical_class_code: 医療機関分類コード（P04_001。病院=1、診療所=2、歯科診療所=3）
 - medical_class: 医療機関分類
 - institution_name: 施設名称
@@ -770,6 +776,7 @@ mesh_1km_code は future_population_mesh の mesh_id と同じ体系のため、
 
 福祉施設の位置（ポイント）。P14（第2.1版・令和3年度）の福祉施設データ。全国の保護施設・老人福祉施設・障害者支援施設・身体障害者社会参加支援施設・児童福祉施設・母子父子福祉施設等の名称・所在地・分類（大／中／小）・管理者を収録する。行政区域コードで人口・統計データと結合できる。
 
+- welfare_id: 福祉施設 ID（admin_code・institution_name・address から作る。同じ施設の複数のサービスは同じ ID）
 - prefecture: 都道府県名（P14_001）
 - city: 市区町村名（P14_002）
 - admin_code: 行政区域コード（P14_003）
@@ -793,6 +800,7 @@ mesh_1km_code は future_population_mesh の mesh_id と同じ体系のため、
 
 市町村役場等及び公的集会施設の位置（ポイント）。P05（2022年・令和4年版）の市町村役場等及び公的集会施設データ。全国の本庁（市役所・区役所・町役場・村役場）・支所・出張所・連絡所・その他の行政サービス施設・公立公民館・集会施設の名称・所在地・施設分類を収録する。行政区域コードで境界・人口・統計データと結合できる。
 
+- public_facility_id: 公共施設 ID（admin_code・facility_name・address から作る）
 - admin_code: 行政区域コード（P05_001。5桁。政令指定都市は区単位）
 - prefecture_code: 都道府県コード（行政区域コードの先頭2桁）
 - prefecture_name: 都道府県名
@@ -1050,6 +1058,7 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 
 湖沼のポリゴン。W09（2005年9月1日時点）の湖沼データ。天然の湖沼とダム湖・貯水池の範囲で、1 行 = 1 湖沼（556行・47都道府県）。
 
+- lake_id: 湖沼 ID（lg_codes と lake_name から作る）
 - record_number: レコード番号（原典のシェープファイルでのレコード番号。0始まり）
 - lake_name: 湖沼名（W09_001。原典の表記のままで、別名を括弧で併記した行がある）
 - lg_codes: 行政区域コード（W09_002。湖沼がまたぐ市区町村の2005年時点の5桁コードのリスト）

@@ -12,6 +12,13 @@ topics:
 sources:
   - KsjTmplt-P11-v3_0
 columns:
+  - name: bus_stop_id
+    title: バス停 ID
+    description: lg_code と stop_name の値をつないだ文字列の SHA-256 の先頭 16 文字。同じ値の行は同じ ID になり、どれかが変わると別の ID になる（上り下りなどで同じ名前の停留所が同じ市区町村に複数あるときは同じ ID）。データの更新をまたいで同じバス停を引くのに使う。lg_code が NULL の行は NULL
+  - name: lg_code
+    title: 行政区域コード
+    description: 代表点を含む市区町村（政令指定都市は区）の 5 桁のコード。国土数値情報の行政区域（N03）のポリゴンとの重なりで決める。どの市区町村にも含まれない点と、境界上で 2 つ以上の市区町村に当たる点は NULL
+    entity: city
   - name: prefecture_code
     title: 都道府県コード
     description: 2桁。配布ファイルの単位（原典の属性ではなくファイル名に由来）
