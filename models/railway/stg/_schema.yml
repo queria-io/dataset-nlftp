@@ -4,3 +4,4 @@ models:
   - name: stg_railway_section
   - name: stg_railway_station
   - name: stg_station_passenger
+  - name: stg_railway_source_file

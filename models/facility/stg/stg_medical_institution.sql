@@ -13,6 +13,7 @@ SELECT
     P04_008 AS bed_count,
     {{ emergency_hospital_name('P04_009') }} AS emergency_hospital,
     {{ disaster_base_hospital_name('P04_010') }} AS disaster_base_hospital,
-    ST_MakeValid(geom) AS geometry
+    ST_MakeValid(geom) AS geometry,
+    source_path
 FROM {{ ref('raw_medical_institution') }}
 WHERE geom IS NOT NULL

@@ -85,11 +85,13 @@
 | `boundary.municipality` | 市区町村境界 |
 | `boundary.prefecture_thinned` | 都道府県境界（間引きのみ） |
 | `boundary.prefecture` | 都道府県境界 |
+| `boundary.source_file` | 取得したファイル（行政区域） |
 | `education.elementary_school_district` | 小学校区 |
 | `education.junior_high_school_district` | 中学校区 |
 | `facility.medical_institution` | 医療機関 |
 | `facility.public_facility` | 市町村役場等及び公的集会施設 |
 | `facility.school` | 学校 |
+| `facility.source_file` | 取得したファイル（医療機関・学校・福祉施設・市町村役場等） |
 | `facility.welfare` | 福祉施設 |
 | `hazard.disaster_risk_area` | 災害危険区域 |
 | `hazard.flood_inundation` | 洪水浸水想定区域（想定最大規模） |
@@ -117,13 +119,16 @@
 | `railway.railway_line` | 鉄道路線 |
 | `railway.station_passenger` | 駅別乗降客数 |
 | `railway.station` | 駅 |
+| `railway.source_file` | 取得したファイル（鉄道） |
 | `region.depopulated_area` | 過疎地域 |
 | `region.metropolitan_area` | 三大都市圏計画区域 |
 | `region.special_soil_area` | 特殊土壌地帯 |
 | `region.specified_rural_area` | 特定農山村地域 |
 | `transit.bus_route` | バスルート |
 | `transit.bus_stop` | バス停留所 |
+| `transit.source_file` | 取得したファイル（バス停留所） |
 | `water.lake` | 湖沼 |
+| `water.source_file` | 取得したファイル（湖沼） |
 | `zoning.use_district` | 用途地域 |
 
 ## 使い方
@@ -145,6 +150,15 @@ FROM nlftp.railway.station AS s, nlftp.facility.public_facility AS f
 WHERE f.facility_name = '日野市役所'
   AND ST_Distance_Sphere(s.geometry, f.geometry) < 2000
 ORDER BY meters;
+```
+
+各行をどのファイルから作ったかを確認する（`source_sha256` を持つテーブル: boundary.municipality・facility.medical_institution・facility.school・facility.welfare・facility.public_facility・railway.station・transit.bus_stop・water.lake）:
+
+```sql
+SELECT s.station_name, f.url, f.page_url, f.retrieved_at
+FROM nlftp.railway.station AS s
+JOIN nlftp.railway.source_file AS f ON f.sha256 = s.source_sha256
+LIMIT 5;
 ```
 
 ハザードのテーブルの多くは、提供元がオープンデータとした地域だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含むので、各テーブルの説明で収録範囲を確認してください。空間 SQL の書き方は [地理データ(GEOMETRY)を扱う](docs/spatial.md) にあります。

@@ -14,6 +14,7 @@ SELECT
     {{ welfare_administrator_name('P14_009') }} AS administrator,
     P14_010 AS position_accuracy_code,
     {{ welfare_position_accuracy_name('P14_010') }} AS position_accuracy,
-    ST_MakeValid(geom) AS geometry
+    ST_MakeValid(geom) AS geometry,
+    source_path
 FROM {{ ref('raw_welfare') }}
 WHERE geom IS NOT NULL

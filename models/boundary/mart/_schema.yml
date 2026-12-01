@@ -24,6 +24,7 @@ models:
       - name: city_name
       - name: ward_name
       - name: geometry
+      - name: source_sha256
 
   - name: designated_city
     access: public
@@ -55,3 +56,15 @@ models:
       - name: population_female
       - name: households
       - name: geometry
+
+  - name: boundary_source_file
+    access: public
+    columns:
+      - name: url
+      - name: page_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

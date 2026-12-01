@@ -2,3 +2,4 @@ version: 2
 
 models:
   - name: stg_lake
+  - name: stg_water_source_file

@@ -10,5 +10,7 @@ SELECT
     route_count,
     routes,
     remarks,
-    geometry
-FROM {{ ref('stg_bus_stop') }}
+    geometry,
+    sf.sha256 AS source_sha256
+FROM {{ ref('stg_bus_stop') }} AS t
+LEFT JOIN {{ ref('stg_transit_source_file') }} AS sf ON list_contains(sf.paths, t.source_path)

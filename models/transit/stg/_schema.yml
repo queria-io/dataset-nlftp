@@ -3,3 +3,4 @@ version: 2
 models:
   - name: stg_bus_stop
   - name: stg_bus_route
+  - name: stg_transit_source_file

@@ -25,6 +25,7 @@ models:
       - name: station_code
       - name: station_group_code
       - name: geometry
+      - name: source_sha256
 
   - name: station_passenger
     access: public
@@ -46,3 +47,15 @@ models:
       - name: duplicate_status
       - name: note
       - name: geometry
+
+  - name: railway_source_file
+    access: public
+    columns:
+      - name: url
+      - name: page_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

@@ -12,5 +12,7 @@ SELECT
     bed_count,
     emergency_hospital,
     disaster_base_hospital,
-    geometry
-FROM {{ ref('stg_medical_institution') }}
+    geometry,
+    sf.sha256 AS source_sha256
+FROM {{ ref('stg_medical_institution') }} AS t
+LEFT JOIN {{ ref('stg_facility_source_file') }} AS sf ON list_contains(sf.paths, t.source_path)

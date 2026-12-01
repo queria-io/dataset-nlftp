@@ -13,9 +13,11 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
+from pipelines.source_file import record
 
 logger = logging.getLogger("pipelines")
 
+PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html"
 URL = "https://nlftp.mlit.go.jp/ksj/gml/data/N02/N02-24/N02-24_GML.zip"
 
 # 駅・路線レイヤと Shapefile を構成する拡張子
@@ -41,7 +43,7 @@ def download_railway(dest_dir: str) -> None:
     zip_path = dest / "N02-24_GML.zip"
 
     logger.info("  downloading N02 railway data...")
-    download(URL, zip_path)
+    source = download(URL, zip_path)
 
     with zipfile.ZipFile(zip_path) as zf:
         for layer in _LAYERS:
@@ -51,4 +53,6 @@ def download_railway(dest_dir: str) -> None:
                     dst.write(src.read())
 
     zip_path.unlink()
+    paths = [str(dest / f"{layer}.shp") for layer in _LAYERS]
+    record(dest, [{**source, "page_url": PAGE_URL, "paths": paths}])
     logger.info(f"  railway data ready in {dest}")

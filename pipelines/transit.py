@@ -19,9 +19,11 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
+from pipelines.source_file import record
 
 logger = logging.getLogger("pipelines")
 
+BUS_STOP_PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P11-v3_0.html"
 BUS_STOP_URL = "https://nlftp.mlit.go.jp/ksj/gml/data/P11/P11-22/P11-22_SHP.zip"
 BUS_ROUTE_URL = "https://nlftp.mlit.go.jp/ksj/gml/data/N07/N07-22/N07-22_SHP.zip"
 
@@ -41,7 +43,7 @@ def _download_bus_stop(dest: Path) -> None:
 
     zip_path = dest / "P11-22_SHP.zip"
     logger.info("  downloading P11 bus stop data...")
-    download(BUS_STOP_URL, zip_path)
+    source = download(BUS_STOP_URL, zip_path)
 
     with zipfile.ZipFile(zip_path) as outer:
         for code in PREFECTURE_CODES:
@@ -56,6 +58,8 @@ def _download_bus_stop(dest: Path) -> None:
                         dst.write(src.read())
 
     zip_path.unlink()
+    paths = [str(dest / f"P11-22_{code}.geojson") for code in PREFECTURE_CODES]
+    record(dest, [{**source, "page_url": BUS_STOP_PAGE_URL, "paths": paths}])
 
 
 def _download_bus_route(dest: Path) -> None:

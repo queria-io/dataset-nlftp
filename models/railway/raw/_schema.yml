@@ -4,3 +4,4 @@ models:
   - name: raw_railway_station
   - name: raw_railway_section
   - name: raw_station_passenger
+  - name: raw_railway_source_file

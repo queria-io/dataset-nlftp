@@ -5,21 +5,21 @@
 中身は同じで、直すたびに 1 本ずつ同じ修正を足すことになっていた。ここに 1 つ
 置いて全パイプラインから呼ぶ。
 
-取得の形は 3 つある。zip を保存する `download()`、配布ページの HTML を読む
-`fetch_text()`、URL の存在を HEAD で確かめる `url_exists()`。待ち時間の上限と
-取り直しの条件は 3 つで同じものを使う。取得元が同じである以上、zip だけが
-不安定という理由が無いため。
+取得の形は 3 つある。zip を保存して source_file の 1 行を返す `download()`、
+配布ページの HTML を読む `fetch_text()`、URL の存在を HEAD で確かめる
+`url_exists()`。`download()` は dataset-shared の `fetch_file` で取得する。
 """
 
 import http.client
 import logging
-import shutil
 import ssl
 import time
 from collections.abc import Callable
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+from shared.fetch import fetch_file
 
 logger = logging.getLogger("pipelines")
 
@@ -35,10 +35,6 @@ DOWNLOAD_TIMEOUT = 60
 # 配信側の一時的な不調。これ以外の HTTP エラー（404 など）は取り直しても結果が
 # 変わらないので、待たずにそのまま上げる
 TRANSIENT_HTTP_CODES = {429, 500, 502, 503, 504}
-
-
-class TruncatedDownload(Exception):
-    """応答が Content-Length より短く終わった。"""
 
 
 def _retrying[T](
@@ -59,7 +55,6 @@ def _retrying[T](
             ConnectionError,
             http.client.HTTPException,
             ssl.SSLError,
-            TruncatedDownload,
         ) as e:
             if cleanup is not None:
                 cleanup()
@@ -74,28 +69,13 @@ def _retrying[T](
     raise AssertionError("unreachable")
 
 
-def download(url: str, dest: Path) -> None:
-    """url を dest に保存する。一時的な失敗は取り直す。
+def download(url: str, dest: Path) -> dict:
+    """url を dest に保存し、source_file の 1 行（URL・sha256・ETag など）を返す。
 
-    読み終えた長さを Content-Length と突き合わせるのは、http.client が
-    Content-Length を満たさない EOF を接続終了として黙って扱い、短いファイルが
-    そのまま残るため。Content-Length が無い応答では検算できないので、そのときは
-    長さを見ない。
+    取得は shared.fetch.fetch_file。一時的な失敗の取り直しと、Content-Length に
+    満たない応答の検出もそちらが行う。
     """
-
-    def attempt() -> None:
-        req = Request(url, headers={"User-Agent": USER_AGENT})
-        with (
-            urlopen(req, timeout=DOWNLOAD_TIMEOUT) as resp,
-            open(dest, "wb") as f,
-        ):
-            declared = resp.headers.get("Content-Length")
-            shutil.copyfileobj(resp, f, 1024 * 1024)
-        received = dest.stat().st_size
-        if declared is not None and received != int(declared):
-            raise TruncatedDownload(f"{received} bytes received, {declared} declared")
-
-    _retrying(url, attempt, cleanup=lambda: dest.unlink(missing_ok=True))
+    return fetch_file(url, dest, user_agent=USER_AGENT)
 
 
 def fetch_text(url: str, encoding: str = "utf-8") -> str:

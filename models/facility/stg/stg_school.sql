@@ -9,6 +9,7 @@ SELECT
     {{ administrator_name('P29_006') }} AS administrator,
     P29_007 AS school_status_code,
     {{ school_status_name('P29_007') }} AS school_status,
-    ST_MakeValid(geom) AS geometry
+    ST_MakeValid(geom) AS geometry,
+    source_path
 FROM {{ ref('raw_school') }}
 WHERE geom IS NOT NULL
