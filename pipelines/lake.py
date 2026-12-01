@@ -29,6 +29,7 @@ from urllib.parse import urljoin
 import duckdb
 
 from pipelines.download import download, fetch_text
+from pipelines.source_file import record
 from pipelines.tsunami import _read_dbf_column
 
 logger = logging.getLogger("pipelines")
@@ -141,10 +142,11 @@ def download_lake(dest_dir: str) -> None:
     url = _zip_url()
     zip_path = tmp_dir / f"{FILE_STEM}_GML.zip"
     logger.info(f"  downloading {FILE_STEM}...")
-    download(url, zip_path)
+    source = download(url, zip_path)
     try:
         _convert(zip_path, tmp_dir, parquet_path)
     finally:
         zip_path.unlink(missing_ok=True)
 
+    record(dest, [{**source, "page_url": PAGE_URL, "paths": [str(parquet_path)]}])
     logger.info(f"  lake data ready in {parquet_dir}")

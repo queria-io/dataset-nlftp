@@ -22,7 +22,8 @@ WITH combined AS (
             {%- endfor %}
         ) AS bus_class_codes,
         P11_005 AS remarks,
-        ST_MakeValid(geom) AS geometry
+        ST_MakeValid(geom) AS geometry,
+        source_path
     FROM {{ ref('raw_bus_stop') }}
     WHERE geom IS NOT NULL
 ),
@@ -51,5 +52,6 @@ SELECT
     len(route_list) AS route_count,
     NULLIF(array_to_string(route_list, ','), '') AS routes,
     remarks,
-    geometry
+    geometry,
+    source_path
 FROM parsed

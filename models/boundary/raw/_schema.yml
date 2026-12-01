@@ -5,3 +5,4 @@ models:
   - name: raw_prefecture_boundary
   - name: raw_did
   - name: raw_mt_city
+  - name: raw_boundary_source_file

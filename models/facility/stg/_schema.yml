@@ -5,3 +5,4 @@ models:
   - name: stg_school
   - name: stg_welfare
   - name: stg_public_facility
+  - name: stg_facility_source_file

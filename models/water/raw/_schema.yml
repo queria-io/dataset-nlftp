@@ -2,3 +2,4 @@ version: 2
 
 models:
   - name: raw_lake
+  - name: raw_water_source_file

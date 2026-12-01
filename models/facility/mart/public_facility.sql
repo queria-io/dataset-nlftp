@@ -20,6 +20,8 @@ SELECT
     f.facility_class,
     f.facility_name,
     f.address,
-    f.geometry
+    f.geometry,
+    sf.sha256 AS source_sha256
 FROM {{ ref('stg_public_facility') }} AS f
 LEFT JOIN municipality AS m ON f.admin_code = m.lg_code
+LEFT JOIN {{ ref('stg_facility_source_file') }} AS sf ON list_contains(sf.paths, f.source_path)

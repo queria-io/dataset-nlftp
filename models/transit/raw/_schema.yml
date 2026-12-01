@@ -3,3 +3,4 @@ version: 2
 models:
   - name: raw_bus_stop
   - name: raw_bus_route
+  - name: raw_transit_source_file
