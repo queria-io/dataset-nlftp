@@ -9,13 +9,6 @@ topics:
 sources:
   - KsjTmplt-P04-v3_0
 columns:
-  - name: medical_institution_id
-    title: 医療機関 ID
-    description: lg_code・institution_name・address の値をつないだ文字列の SHA-256 の先頭 16 文字。同じ値の行は同じ ID になり、どれかが変わると別の ID になる。データの更新をまたいで同じ医療機関を引くのに使う。lg_code が NULL の行は NULL
-  - name: lg_code
-    title: 行政区域コード
-    description: 代表点を含む市区町村（政令指定都市は区）の 5 桁のコード。国土数値情報の行政区域（N03）のポリゴンとの重なりで決める。どの市区町村にも含まれない点と、境界上で 2 つ以上の市区町村に当たる点は NULL
-    entity: city
   - name: medical_class_code
     title: 医療機関分類コード
     description: P04_001（病院=1、診療所=2、歯科診療所=3）

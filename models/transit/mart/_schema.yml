@@ -4,8 +4,6 @@ models:
   - name: bus_stop
     access: public
     columns:
-      - name: bus_stop_id
-      - name: lg_code
       - name: prefecture_code
       - name: stop_name
       - name: operator

@@ -2,7 +2,6 @@
 
 -- 福祉施設の代表点（ポイント）
 SELECT
-    {{ row_id('admin_code', ['institution_name', 'address']) }} AS welfare_id,
     prefecture,
     city,
     admin_code,

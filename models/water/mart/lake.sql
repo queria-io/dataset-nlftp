@@ -3,8 +3,6 @@
 -- 1 行 = 1 湖沼。湖沼の範囲は複数の市区町村・都道府県にまたがることがあるので、
 -- 行政区域コードと都道府県コードはリストで持つ
 SELECT
-    -- 湖沼がまたぐ市区町村のコードを並べ替えてつないだものと湖沼名から作る
-    {{ row_id("nullif(array_to_string(list_sort(lg_codes), ','), '')", ['lake_name']) }} AS lake_id,
     record_number,
     lake_name,
     lg_codes,

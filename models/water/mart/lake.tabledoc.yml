@@ -20,9 +20,6 @@ topics:
 sources:
   - KsjTmplt-W09-2005
 columns:
-  - name: lake_id
-    title: 湖沼 ID
-    description: lg_codes を並べ替えてカンマでつないだものと lake_name の値をつないだ文字列の SHA-256 の先頭 16 文字。同じ値の行は同じ ID になり、どれかが変わると別の ID になる。データの更新をまたいで同じ湖沼を引くのに使う
   - name: record_number
     title: レコード番号
     description: 原典のシェープファイルでのレコード番号（0始まり）。湖沼名は一意にならないので、行を特定するのに使う

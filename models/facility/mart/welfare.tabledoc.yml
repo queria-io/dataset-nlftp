@@ -12,9 +12,6 @@ topics:
 sources:
   - KsjTmplt-P14-v2_1
 columns:
-  - name: welfare_id
-    title: 福祉施設 ID
-    description: admin_code・institution_name・address の値をつないだ文字列の SHA-256 の先頭 16 文字。同じ値の行は同じ ID になり、どれかが変わると別の ID になる（同じ施設の複数のサービスは同じ ID）。データの更新をまたいで同じ福祉施設を引くのに使う
   - name: prefecture
     title: 都道府県名
     description: P14_001。当該施設が所在する都道府県名
