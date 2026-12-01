@@ -19,7 +19,7 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
-from pipelines.source_file import record
+from pipelines.source_file import forget, record, recorded
 
 logger = logging.getLogger("pipelines")
 
@@ -37,10 +37,12 @@ BUS_ROUTE_GEOJSON = "N07-22.geojson"
 
 def _download_bus_stop(dest: Path) -> None:
     """バス停留所（P11・都道府県別）の GeoJSON を展開する。"""
-    if all((dest / f"P11-22_{code}.geojson").exists() for code in PREFECTURE_CODES):
+    paths = [dest / f"P11-22_{code}.geojson" for code in PREFECTURE_CODES]
+    if all(p.exists() for p in paths) and recorded(dest, paths):
         logger.info("  skip bus stop (already exists)")
         return
 
+    forget(dest, paths)
     zip_path = dest / "P11-22_SHP.zip"
     logger.info("  downloading P11 bus stop data...")
     source = download(BUS_STOP_URL, zip_path)
@@ -58,8 +60,7 @@ def _download_bus_stop(dest: Path) -> None:
                         dst.write(src.read())
 
     zip_path.unlink()
-    paths = [str(dest / f"P11-22_{code}.geojson") for code in PREFECTURE_CODES]
-    record(dest, [{**source, "page_url": BUS_STOP_PAGE_URL, "paths": paths}])
+    record(dest, [{**source, "page_url": BUS_STOP_PAGE_URL, "paths": [str(p) for p in paths]}])
 
 
 def _download_bus_route(dest: Path) -> None:

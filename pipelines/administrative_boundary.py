@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
-from pipelines.source_file import record
+from pipelines.source_file import forget, record, recorded
 
 logger = logging.getLogger("pipelines")
 
@@ -32,10 +32,11 @@ def download_administrative_boundary(dest_dir: str) -> None:
     dest.mkdir(parents=True, exist_ok=True)
 
     shp_path = dest / EXPECTED_SHP
-    if shp_path.exists():
+    if shp_path.exists() and recorded(dest, [shp_path]):
         logger.info(f"  skip (already exists: {shp_path})")
         return
 
+    forget(dest, [shp_path])
     zip_path = dest / "N03.zip"
 
     logger.info("  downloading N03 administrative boundary data...")

@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
-from pipelines.source_file import record
+from pipelines.source_file import forget, record, recorded
 
 logger = logging.getLogger("pipelines")
 
@@ -35,10 +35,11 @@ def download_medical(dest_dir: str) -> None:
     dest = Path(dest_dir)
     dest.mkdir(parents=True, exist_ok=True)
 
-    if (dest / EXPECTED_GEOJSON).exists():
+    if (dest / EXPECTED_GEOJSON).exists() and recorded(dest, [dest / EXPECTED_GEOJSON]):
         logger.info(f"  skip (already exists: {dest / EXPECTED_GEOJSON})")
         return
 
+    forget(dest, [dest / EXPECTED_GEOJSON])
     zip_path = dest / "P04-20_GML.zip"
 
     logger.info("  downloading P04 medical institution data...")
