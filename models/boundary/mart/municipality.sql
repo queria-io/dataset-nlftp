@@ -8,12 +8,13 @@ WITH dissolved AS (
         county_name,
         city_name,
         ward_name,
+        source_path,
         ST_Union_Agg(geometry) AS geometry
     FROM {{ ref('stg_administrative_boundary') }}
-    GROUP BY lg_code, prefecture_code, prefecture_name, county_name, city_name, ward_name
+    GROUP BY lg_code, prefecture_code, prefecture_name, county_name, city_name, ward_name, source_path
 ),
 dumped AS (
-    SELECT lg_code, prefecture_code, prefecture_name, county_name, city_name, ward_name,
+    SELECT lg_code, prefecture_code, prefecture_name, county_name, city_name, ward_name, source_path,
            UNNEST(ST_Dump(geometry)).geom AS geom
     FROM dissolved
 ),
@@ -23,10 +24,10 @@ filtered AS (
     WHERE ST_Area(geom) > 0.000005
 ),
 recollected AS (
-    SELECT lg_code, prefecture_code, prefecture_name, county_name, city_name, ward_name,
+    SELECT lg_code, prefecture_code, prefecture_name, county_name, city_name, ward_name, source_path,
            ST_Union_Agg(geom) AS geometry
     FROM filtered
-    GROUP BY lg_code, prefecture_code, prefecture_name, county_name, city_name, ward_name
+    GROUP BY lg_code, prefecture_code, prefecture_name, county_name, city_name, ward_name, source_path
 ),
 ordered AS (
     SELECT *, ROW_NUMBER() OVER (ORDER BY lg_code) AS rn
@@ -51,6 +52,8 @@ reagg AS (
 )
 SELECT o.lg_code, o.prefecture_code, o.prefecture_name,
        o.county_name, o.city_name, o.ward_name,
-       r.geometry
+       r.geometry,
+       sf.sha256 AS source_sha256
 FROM ordered o
 JOIN reagg r ON o.rn = r.rn
+LEFT JOIN {{ ref('stg_boundary_source_file') }} AS sf ON list_contains(sf.paths, o.source_path)

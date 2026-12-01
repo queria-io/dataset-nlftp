@@ -8,6 +8,7 @@ SELECT
     N02_005 AS station_name,
     N02_005c AS station_code,
     N02_005g AS station_group_code,
-    ST_MakeValid(geom) AS geometry
+    ST_MakeValid(geom) AS geometry,
+    source_path
 FROM {{ ref('raw_railway_station') }}
 WHERE geom IS NOT NULL

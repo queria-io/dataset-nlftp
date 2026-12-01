@@ -11,5 +11,7 @@ SELECT
     station_name,
     station_code,
     station_group_code,
-    ST_Centroid(geometry) AS geometry
-FROM {{ ref('stg_railway_station') }}
+    ST_Centroid(geometry) AS geometry,
+    sf.sha256 AS source_sha256
+FROM {{ ref('stg_railway_station') }} AS t
+LEFT JOIN {{ ref('stg_railway_source_file') }} AS sf ON list_contains(sf.paths, t.source_path)

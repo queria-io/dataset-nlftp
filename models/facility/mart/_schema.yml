@@ -15,6 +15,7 @@ models:
       - name: emergency_hospital
       - name: disaster_base_hospital
       - name: geometry
+      - name: source_sha256
 
   - name: school
     access: public
@@ -30,6 +31,7 @@ models:
       - name: school_status_code
       - name: school_status
       - name: geometry
+      - name: source_sha256
 
   - name: welfare
     access: public
@@ -50,6 +52,7 @@ models:
       - name: position_accuracy_code
       - name: position_accuracy
       - name: geometry
+      - name: source_sha256
 
   - name: public_facility
     access: public
@@ -64,3 +67,16 @@ models:
       - name: facility_name
       - name: address
       - name: geometry
+      - name: source_sha256
+
+  - name: facility_source_file
+    access: public
+    columns:
+      - name: url
+      - name: page_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

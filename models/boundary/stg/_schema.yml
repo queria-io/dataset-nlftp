@@ -7,3 +7,4 @@ models:
       - name: county_name
       - name: ward_name
   - name: stg_did
+  - name: stg_boundary_source_file

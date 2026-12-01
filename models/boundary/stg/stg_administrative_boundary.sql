@@ -6,7 +6,8 @@ SELECT
     N03_003 AS county_name,
     N03_004 AS city_name,
     N03_005 AS ward_name,
-    ST_MakeValid(geom) AS geometry
+    ST_MakeValid(geom) AS geometry,
+    source_path
 FROM {{ ref('raw_administrative_boundary') }}
 WHERE geom IS NOT NULL
   AND N03_004 != '所属未定地'

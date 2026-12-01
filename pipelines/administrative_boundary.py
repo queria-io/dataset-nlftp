@@ -11,9 +11,11 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
+from pipelines.source_file import record
 
 logger = logging.getLogger("pipelines")
 
+PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html"
 URL = (
     "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2025/N03-20250101_GML.zip"
 )
@@ -37,10 +39,11 @@ def download_administrative_boundary(dest_dir: str) -> None:
     zip_path = dest / "N03.zip"
 
     logger.info("  downloading N03 administrative boundary data...")
-    download(URL, zip_path)
+    source = download(URL, zip_path)
 
     with zipfile.ZipFile(zip_path) as zf:
         zf.extractall(dest)
 
     zip_path.unlink()
+    record(dest, [{**source, "page_url": PAGE_URL, "paths": [str(shp_path)]}])
     logger.info(f"  administrative boundary data ready in {dest}")

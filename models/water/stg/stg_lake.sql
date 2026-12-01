@@ -10,6 +10,7 @@ SELECT
     NULLIF(TRY_CAST(NULLIF(TRIM(max_depth_m), '') AS INTEGER), 0) AS max_depth_m,
     TRY_CAST(NULLIF(TRIM(water_surface_elevation_m), '') AS INTEGER)
         AS water_surface_elevation_m,
-    ST_GeomFromWKB(geom) AS geometry
+    ST_GeomFromWKB(geom) AS geometry,
+    source_path
 FROM {{ ref('raw_lake') }}
 WHERE geom IS NOT NULL

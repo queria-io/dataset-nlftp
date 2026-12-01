@@ -5,3 +5,4 @@ models:
   - name: raw_school
   - name: raw_welfare
   - name: raw_public_facility
+  - name: raw_facility_source_file

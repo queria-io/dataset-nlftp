@@ -18,9 +18,11 @@ import zipfile
 from pathlib import Path
 
 from pipelines.download import download
+from pipelines.source_file import record
 
 logger = logging.getLogger("pipelines")
 
+PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P05-2022.html"
 URL = "https://nlftp.mlit.go.jp/ksj/gml/data/P05/P05-22/P05-22_GML.zip"
 
 # 都道府県コード 01〜47。全国版 zip には地方ブロック単位の zip も並ぶ配布形態が
@@ -51,7 +53,7 @@ def download_public_facility(dest_dir: str) -> None:
 
     logger.info("  downloading P05 public facility data...")
     archive_path = dest / "P05-22_GML.zip"
-    download(URL, archive_path)
+    source = download(URL, archive_path)
 
     features: list[dict] = []
     crs = None
@@ -72,5 +74,6 @@ def download_public_facility(dest_dir: str) -> None:
     with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False)
     tmp_path.rename(merged_path)
+    record(dest, [{**source, "page_url": PAGE_URL, "paths": [str(merged_path)]}])
 
     logger.info(f"  public facility data ready in {dest} ({len(features)} features)")

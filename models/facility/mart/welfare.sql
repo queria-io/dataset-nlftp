@@ -17,5 +17,7 @@ SELECT
     administrator,
     position_accuracy_code,
     position_accuracy,
-    geometry
-FROM {{ ref('stg_welfare') }}
+    geometry,
+    sf.sha256 AS source_sha256
+FROM {{ ref('stg_welfare') }} AS t
+LEFT JOIN {{ ref('stg_facility_source_file') }} AS sf ON list_contains(sf.paths, t.source_path)
