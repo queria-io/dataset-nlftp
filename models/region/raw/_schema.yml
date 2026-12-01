@@ -5,3 +5,4 @@ models:
   - name: raw_special_soil_area
   - name: raw_specified_rural_area
   - name: raw_metropolitan_area
+  - name: raw_natural_park_area

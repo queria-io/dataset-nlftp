@@ -62,3 +62,13 @@ models:
       - name: note
       - name: area_km2
       - name: geometry
+  - name: natural_park_area
+    access: public
+    columns:
+      - name: prefecture_code
+      - name: prefecture_name
+      - name: zone_code
+      - name: zone
+      - name: data_year
+      - name: area_km2
+      - name: geometry
