@@ -12,6 +12,7 @@
 - 「国土数値情報（500mメッシュ別将来推計人口データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-mesh500r6.html）
 - 「国土数値情報（250mメッシュ別将来推計人口データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-mesh250r6.html）
 - 「国土数値情報（鉄道データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html）
+- 「国土数値情報（空港データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-C28-2021.html）
 - 「国土数値情報（医療機関データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P04-v3_0.html）
 - 「国土数値情報（医療圏データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A38-2020.html）
 - 「国土数値情報（学校データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-v2_0.html）
@@ -80,6 +81,9 @@
 
 | テーブル | 内容 |
 | --- | --- |
+| `airport.airport` | 空港 |
+| `airport.airport_traffic` | 空港の着陸回数・乗降客数 |
+| `airport.source_file` | 取得したファイル（空港） |
 | `boundary.designated_city` | 市区町村境界（政令市統合） |
 | `boundary.did` | 人口集中地区（DID） |
 | `boundary.municipality` | 市区町村境界 |
@@ -162,6 +166,46 @@ LIMIT 5;
 ```
 
 ハザードのテーブルの多くは、提供元がオープンデータとした地域だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含むので、各テーブルの説明で収録範囲を確認してください。空間 SQL の書き方は [地理データ(GEOMETRY)を扱う](docs/spatial.md) にあります。
+
+## airport.airport
+
+公共用空港・飛行場の区域、標点、ターミナルビルの位置。C28（令和3年版・2021年12月31日時点）の空港データ。2021年版以降の更新は反映されていない。1 行 = 1 空港（福岡空港の奈多地区のように、原典で別の標点を持つ区域は別の行）。
+
+- airport_id: 空港ID（標点の ID。C28_101 から「#」を除いたもの。原典の C28_000 は空港区域の面の部品ごとに枝番が付くため、標点を空港の単位にした）
+- airport_name: 空港名（C28_005）
+- municipality_code: 行政区域コード（C28_001。5 桁）
+- airport_class_code: 空港種別コード（C28_003。1=拠点空港（会社管理）、2=拠点空港（国管理空港）、3=拠点空港（特定地方管理空港）、4=地方管理空港、5=その他の空港、6=共用空港）
+- airport_class: 空港種別
+- service_status: 供用中・休止中の区別（C28_004。令和3年版の値は供用中・休止中のみ）
+- owner_code: 設置者コード（C28_006）
+- owner: 設置者
+- manager_code: 管理者コード（C28_007）
+- manager: 管理者
+- designation_status: 特定飛行場の指定状況（C28_008）
+- operating_start: 運用開始時刻（C28_009。HHMM。24 時間運用は 0000）
+- operating_end: 運用終了時刻（C28_010。HHMM。24 時間運用は 2400）
+- regular_flight_code: 定期便コード（C28_011。1=ジェット定期便、2=プロペラ定期便、3=定期便なし）
+- regular_flight: 定期便の有無
+- runway_lengths_m: 滑走路延長（C28_012。滑走路ごとの長さの配列）
+- runway_widths_m: 滑走路幅（C28_013。滑走路ごとの幅の配列）
+- geometry: 空港区域（EPSG:6668 / JGD2011。部品の面を 1 つにまとめたもの）
+- reference_point: 標点（EPSG:6668 / JGD2011）
+- terminal_building_point: ターミナルビル位置（EPSG:6668 / JGD2011）
+- source_sha256: この行を読んだファイルの SHA-256（airport.source_file の sha256 に当たる）
+
+## airport.airport_traffic
+
+空港ごとの 1日あたりの着陸回数と乗降客数。C28（令和3年版）の調査内容。1 行 = 1 空港 × 1 年。1 年間の合計を 365 で割った整数で、調査年は 1981〜2021 年だが空港によって調査のある年が違う。福岡空港（奈多地区）は福岡空港と同じ調査内容を指すため、同じ値が 2 空港に入る（空港をまたいで合計するときは二重に数えない）。
+
+- airport_id: 空港ID（airport.airport の airport_id）
+- airport_name: 空港名
+- year: 調査年（C28_014。西暦）
+- landings_per_day: 1日あたりの着陸回数（C28_015）
+- passengers_per_day: 1日あたりの乗降客数（C28_016）
+
+## airport.source_file
+
+国土数値情報ダウンロードサイトから取得した空港データの zip の一覧。1 行 = 1 ファイル。
 
 ## boundary.prefecture
 

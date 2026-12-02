@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: stg_airport
+  - name: stg_airport_survey
+  - name: stg_airport_source_file
