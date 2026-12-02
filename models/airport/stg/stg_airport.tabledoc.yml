@@ -1,0 +1,4 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: |-
+  空港のステージング。コード値を名称に変換し、標点とターミナルビルを空港に結び、滑走路の長さと幅を整数の配列にする。
+hidden: true
