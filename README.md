@@ -176,7 +176,7 @@ LIMIT 5;
 - municipality_code: 行政区域コード（C28_001。5 桁）
 - airport_class_code: 空港種別コード（C28_003。1=拠点空港（会社管理）、2=拠点空港（国管理空港）、3=拠点空港（特定地方管理空港）、4=地方管理空港、5=その他の空港、6=共用空港）
 - airport_class: 空港種別
-- service_status: 供用中・建設中の区別（C28_004）
+- service_status: 供用中・休止中の区別（C28_004。令和3年版の値は供用中・休止中のみ）
 - owner_code: 設置者コード（C28_006）
 - owner: 設置者
 - manager_code: 管理者コード（C28_007）

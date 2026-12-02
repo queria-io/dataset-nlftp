@@ -30,8 +30,8 @@ columns:
   - name: airport_class
     title: 空港種別
   - name: service_status
-    title: 供用中・建設中の区別
-    description: C28_004
+    title: 供用中・休止中の区別
+    description: C28_004。値は供用中・休止中（令和3年版に建設中は無い）
   - name: owner_code
     title: 設置者コード
     description: C28_006
