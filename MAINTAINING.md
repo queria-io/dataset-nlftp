@@ -201,6 +201,6 @@
 
 標高・傾斜度3次メッシュデータ（G04-a）の更新運用:
 
-- zip は 1 つ 0.1MB 前後で、合計は約 11MB。1 次メッシュ 1 つにつき 1 つの Parquet（`data/terrain/parquet/`）に変換する。変換済みで取得の記録（`data/terrain/source_file.parquet`）があるメッシュはスキップされるため、中断しても再実行で続きから処理できる。
+- zip は 1 つ 0.1MB 前後で、合計は約 22MB。1 次メッシュ 1 つにつき 1 つの Parquet（`data/terrain/parquet/`）に変換する。変換済みで取得の記録（`data/terrain/source_file.parquet`）があるメッシュはスキップされるため、中断しても再実行で続きから処理できる。
 - 配布ページの一覧が 176 ファイルを下回るとパイプラインはエラーで止まる。整備年度を更新するときはパイプラインの版（G04-a-11）とファイル数を更新し、`data/terrain/` を削除してから再実行する。
 - 対象メッシュを絞る場合は `NLFTP_TERRAIN_MESHES`（カンマ区切りの 1 次メッシュコード、例: `NLFTP_TERRAIN_MESHES=5339,5340`）を指定する。
