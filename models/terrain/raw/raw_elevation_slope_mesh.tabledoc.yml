@@ -1,0 +1,4 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: |
+  国土数値情報 G04-a（2011年度）の標高・傾斜度3次メッシュデータ。 パイプラインで変換した 1 次メッシュごとの Parquet を結合したもの。 属性は文字列のまま、ジオメトリは WKB (BLOB) で保持する。
+hidden: true
