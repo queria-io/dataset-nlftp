@@ -38,6 +38,7 @@
 - 「国土数値情報（特殊土壌地帯データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A23-2016.html）
 - 「国土数値情報（特定農山村地域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A25-2016.html）
 - 「国土数値情報（湖沼データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-W09-2005.html）
+- 「国土数値情報（標高・傾斜度3次メッシュデータ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-G04-a.html）
 - 「国土数値情報（三大都市圏計画区域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A03-2025.html）
 - 「アドレス・ベース・レジストリ（市区町村マスタデータ）」（デジタル庁）（https://dataset.address-br.digital.go.jp/）
 - 「街区レベル位置参照情報」「大字・町丁目レベル位置参照情報」（国土交通省）（https://nlftp.mlit.go.jp/isj/）
@@ -124,6 +125,8 @@
 | `region.metropolitan_area` | 三大都市圏計画区域 |
 | `region.special_soil_area` | 特殊土壌地帯 |
 | `region.specified_rural_area` | 特定農山村地域 |
+| `terrain.elevation_slope_mesh` | 標高・傾斜度（3次メッシュ） |
+| `terrain.source_file` | 取得したファイル（標高・傾斜度） |
 | `transit.bus_route` | バスルート |
 | `transit.bus_stop` | バス停留所 |
 | `transit.source_file` | 取得したファイル（バス停留所） |
@@ -152,7 +155,7 @@ WHERE f.facility_name = '日野市役所'
 ORDER BY meters;
 ```
 
-各行をどのファイルから作ったかを確認する（`source_sha256` を持つテーブル: boundary.municipality・facility.medical_institution・facility.school・facility.welfare・facility.public_facility・railway.station・transit.bus_stop・water.lake）:
+各行をどのファイルから作ったかを確認する（`source_sha256` を持つテーブル: boundary.municipality・facility.medical_institution・facility.school・facility.welfare・facility.public_facility・railway.station・terrain.elevation_slope_mesh・transit.bus_stop・water.lake）:
 
 ```sql
 SELECT s.station_name, f.url, f.page_url, f.retrieved_at
@@ -1075,6 +1078,33 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 
 この地図の作成にあたっては、国土地理院長の承認を得て、同院発行の数値地図25000（空間データ基盤）、数値地図25000（地名・公共施設）を使用している（承認番号 平27情使、第585号）。
 
+## terrain.elevation_slope_mesh
+
+3次メッシュ（約 1km 四方）ごとの標高と傾斜度。G04-a（2011年度整備）の標高・傾斜度3次メッシュデータ。1 行 = 1 メッシュ（488,300行）。標高は 10m メッシュの数値標高モデル、傾斜は 250m メッシュの標高から算出された値。
+
+- mesh_id: メッシュコード（G04a_001。標準地域メッシュの3次メッシュ、8桁。population.future_population_mesh の mesh_id と同じ体系）
+- mean_elevation_m: 平均標高（m）（G04a_002）
+- max_elevation_m: 最高標高（m）（G04a_003）
+- min_elevation_m: 最低標高（m）（G04a_004）
+- max_slope_deg: 最大傾斜角度（度）（G04a_006）
+- max_slope_direction_code: 最大傾斜方向コード（G04a_007。0 方向なし、1〜8 が北から時計回りの 8 方位）
+- max_slope_direction: 最大傾斜方向の名称
+- min_slope_deg: 最小傾斜角度（度）（G04a_008）
+- min_slope_direction_code: 最小傾斜方向コード（G04a_009。コード体系は最大傾斜方向と同じ）
+- min_slope_direction: 最小傾斜方向の名称
+- mean_slope_deg: 平均傾斜角度（度）（G04a_010）
+- geometry: メッシュポリゴン（EPSG:4612 / JGD2000）
+- source_sha256: 元のファイルの SHA-256
+
+### 標高・傾斜度メッシュデータの注意点
+
+- 標高は東日本大震災より前（2009年5月時点）の数値標高モデルから算出されている。震災で地盤が動いた地域や、その後の造成は反映されない。北方領土は 250m メッシュの標高モデル（2008年3月時点）から作られている。
+- 488,300 メッシュのうち 100,046 は整備データが無く（海上など）、標高と傾斜の列が NULL。NULL は「標高が低い」「平らである」という意味ではない。
+- 平均標高の最小は -4.7m、最高標高の最大は 3,773.6m（富士山の山頂を含むメッシュ）、最低標高の最小は -134.5m。最低標高が負の行は 1,018 ある。最大傾斜角度の最大は 50.4 度。
+- 傾斜は 250m メッシュの標高から求めているので、1km メッシュの中にある急な崖や段差は平均される。傾斜方向が 0（方向なし）の行は、最大傾斜方向で 1,635、最小傾斜方向で 3,701。
+- 海面下かどうかの区分（G04a_005）は、原典で全行 0（その他）に固定されているので収録していない。最低標高が負の行で判断する。
+- 岩手県で確かめた範囲では、将来推計人口メッシュ 6,657 件がすべて mesh_id で結合でき、標高が入っている。
+
 ## boundary.prefecture_thinned
 
 都道府県境界（頂点間引きのみ、小島除去なし）。簡素化手法の比較用。小島がドットとして大量に残る。
@@ -1253,6 +1283,10 @@ lg_code は原典の 5 桁の市区町村コード（チェックディジット
 湖沼は「湖沼（W09、2005年）」を使用する。全国の湖沼と貯水池の範囲を数値地図25000（空間データ基盤）から取得し、湖沼名・行政区域コード・最大水深・水面標高を付けたポリゴンとして収録する。座標参照系は EPSG:4612（JGD2000）。使用許諾は商用可で、全国版の zip が1つある。この地図の作成にあたっては、国土地理院長の承認を得て、同院発行の数値地図25000（空間データ基盤）、数値地図25000（地名・公共施設）を使用している（承認番号 平27情使、第585号）。
 
 - 湖沼（W09-2005）: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-W09-2005.html
+
+標高・傾斜度は「標高・傾斜度3次メッシュデータ（G04-a、2011年度）」を使用する。3次メッシュ（約 1km 四方）ごとの標高（平均・最高・最低）と傾斜角度・傾斜方向を収録する。標高は東日本大震災より前の基盤地図情報数値標高モデル（10m メッシュ）から、傾斜は 250m メッシュの標高から算出されている。座標参照系は EPSG:4612（JGD2000）。使用許諾は商用可で、1 次メッシュ単位の zip が 176 ある。この地図は、国土地理院長の承認を得て、同院発行の基盤地図情報を使用・複製したものである（承認番号 平成25情使、第590号・平成25情複、第581号）。
+
+- 標高・傾斜度3次メッシュ（G04-a）: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-G04-a.html
 
 三大都市圏計画区域は「三大都市圏計画区域（A03、2025年度版）」を使用する。首都圏整備法・中部圏開発整備法・近畿圏整備法に基づく政策区域を、行政区域（2025年版）の境界で切り分けたポリゴンとして収録する。座標参照系は EPSG:6668（JGD2011）。使用許諾はオープンデータ（CC BY 4.0）で、首都圏・中部圏・近畿圏の圏域ごとに zip が1つずつある。区域の範囲は概ねの位置を示すもので、不動産の重要事項説明等の手続に用いることは保証されない。
 

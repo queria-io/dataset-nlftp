@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: elevation_slope_mesh
+    access: public
+    columns:
+      - name: mesh_id
+      - name: mean_elevation_m
+      - name: max_elevation_m
+      - name: min_elevation_m
+      - name: max_slope_deg
+      - name: max_slope_direction_code
+      - name: max_slope_direction
+      - name: min_slope_deg
+      - name: min_slope_direction_code
+      - name: min_slope_direction
+      - name: mean_slope_deg
+      - name: geometry
+      - name: source_sha256
+
+  - name: terrain_source_file
+    access: public
+    columns:
+      - name: url
+      - name: page_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified
