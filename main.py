@@ -1,6 +1,6 @@
 """国土数値情報データパイプライン。
 
-1. administrative_boundary: 行政区域データ取得 (N03)
+1. administrative_boundary: 行政区域データ取得 (N03、過去年を含む)
 2. mt_city:                 市区町村マスタ取得 (ABR)
 3. future_population:       将来推計人口メッシュ取得 (1kmメッシュ R6推計)
 4. future_population_500m:  将来推計人口メッシュ取得 (500mメッシュ R6推計)
@@ -46,6 +46,10 @@ import logging
 from dbt.cli.main import dbtRunner
 
 from pipelines.administrative_boundary import download_administrative_boundary
+from pipelines.administrative_boundary_history import (
+    download_administrative_boundary_history,
+    history_skipped,
+)
 from pipelines.airport import download_airport
 from pipelines.depopulated_area import download_depopulated_area
 from pipelines.did import download_did
@@ -101,8 +105,14 @@ def dbt_build():
     # 洪水データスキップ時は flood タグの raw を除外してビルドする
     # （カタログ上の既存の raw テーブルはそのまま維持され、stg 以降はそこから作り直す）
     build_args = ["build"]
+    skipped = []
     if flood_skipped():
-        build_args += ["--exclude", "tag:flood,path:models/hazard/raw"]
+        skipped.append("tag:flood,path:models/hazard/raw")
+    # 行政区域の過去年も同じ（過去年は変わらないので手元で一度作れば足りる）
+    if history_skipped():
+        skipped.append("tag:n03_history,path:models/boundary/raw")
+    if skipped:
+        build_args += ["--exclude", *skipped]
 
     result = dbt.invoke(build_args)
     if not result.success:
@@ -117,6 +127,8 @@ def main():
     # 1. 行政区域データ (国土数値情報 N03)
     logger.info("1/39: administrative_boundary (行政区域データ)")
     download_administrative_boundary("data/administrative_boundary")
+    # 過去年（2015〜2025）
+    download_administrative_boundary_history("data/administrative_boundary_history")
 
     # 2. 市区町村マスタ (アドレス・ベース・レジストリ)
     logger.info("2/39: mt_city (市区町村マスタ)")

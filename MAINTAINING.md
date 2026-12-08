@@ -3,6 +3,7 @@
 ## データ更新手順
 
 1. 行政区域データ（N03）はパイプライン実行時に N03-2025 の全国版 GML を自動ダウンロードする。
+1-2. 行政区域データの過去年（N03 の 2015〜2025 年）は、手元でパイプラインを実行したときに年ごとの全国版 zip を自動ダウンロードし、市区町村ごとにまとめた Parquet（`data/administrative_boundary_history/`）に変換する。CI ではスキップする（下の「行政区域データの過去年の更新運用」）。
 2. 市区町村マスタ（ABR）はアドレス・ベース・レジストリのサイトから最新の zip をダウンロードし、`data/mt_city/mt_city_all.csv.zip` に配置してコミットする。
 3. 将来推計人口（1kmメッシュ・500mメッシュ・250mメッシュ）はパイプライン実行時に全国版 Shapefile を自動ダウンロードする。いずれも全国版 zip に都道府県別 zip が入れ子になっている。
 4. 鉄道データ（N02）はパイプライン実行時に全国版 Shapefile を自動ダウンロードする。
@@ -214,3 +215,12 @@
 - zip は 1 つ 0.1MB 前後で、合計は約 22MB。1 次メッシュ 1 つにつき 1 つの Parquet（`data/terrain/parquet/`）に変換する。変換済みで取得の記録（`data/terrain/source_file.parquet`）があるメッシュはスキップされるため、中断しても再実行で続きから処理できる。
 - 配布ページの一覧が 176 ファイルを下回るとパイプラインはエラーで止まる。整備年度を更新するときはパイプラインの版（G04-a-11）とファイル数を更新し、`data/terrain/` を削除してから再実行する。
 - 対象メッシュを絞る場合は `NLFTP_TERRAIN_MESHES`（カンマ区切りの 1 次メッシュコード、例: `NLFTP_TERRAIN_MESHES=5339,5340`）を指定する。
+
+行政区域データの過去年（N03）の更新運用:
+
+- 年ごとの zip は 240〜760MB で、合計 5GB 近い。CI（GitHub Actions）ではスキップされる（`GITHUB_ACTIONS` 環境変数を検出して自動スキップ。`NLFTP_SKIP_N03_HISTORY=1` で明示的にスキップ、`=0` で強制実行も可能）。CI のビルドでは n03_history タグの raw モデルが `--exclude` され、カタログ上の既存の raw テーブルはそのまま維持される。stg 以降はその raw テーブルから毎回作り直す。
+- 初回のフルビルドは手元で `bash scripts/build.sh` を実行する（`FDL_TOKEN` に Queria の API トークンが要る）。1 年あたり 40 秒ほどで変換する。
+- 変換済み Parquet（`data/administrative_boundary_history/<年>.parquet`）が残っていれば該当の年はスキップされる。取得した zip の URL と SHA-256 は Parquet の各行に持つ。中断しても再実行で続きから処理できる。
+- 新しい年が配布されたら `pipelines/administrative_boundary_history.py` の `YEARS` に足し、`models/boundary/mart/municipality_history.tabledoc.yml` の sources と `tabledoc.yml` の sources にその年の掲載ページを足す。現在の版（`administrative_boundary.py` の N03-2025）を上げるときも、旧い版を `YEARS` に残す。
+- 対象の年を絞る場合は `NLFTP_N03_HISTORY_YEARS`（カンマ区切り、例: `NLFTP_N03_HISTORY_YEARS=2015,2020`）を指定する。
+- 年ごとに N03 の属性の持ち方が違う（2015〜2020 年は N03_005 が無い v1 の形、2024 年以降は N03_005 がある v2 の形。2021〜2023 年はパイプラインが年ごとに判定して `layout` に残す）。名称の正規化は `stg_administrative_boundary_history` が行う。

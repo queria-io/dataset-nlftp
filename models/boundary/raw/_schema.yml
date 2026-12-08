@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: raw_administrative_boundary
+  - name: raw_administrative_boundary_history
   - name: raw_prefecture_boundary
   - name: raw_did
   - name: raw_mt_city

@@ -91,6 +91,7 @@
 | `boundary.designated_city` | 市区町村境界（政令市統合） |
 | `boundary.did` | 人口集中地区（DID） |
 | `boundary.municipality` | 市区町村境界 |
+| `boundary.municipality_history` | 市区町村境界（2015〜2025 年の各年版） |
 | `boundary.prefecture_thinned` | 都道府県境界（間引きのみ） |
 | `boundary.prefecture` | 都道府県境界 |
 | `boundary.source_file` | 取得したファイル（行政区域） |
@@ -235,6 +236,26 @@ LIMIT 5;
 - city_name: 市区町村名
 - ward_name: 行政区名（政令指定都市のみ。他は NULL）
 - geometry: 境界ポリゴン（EPSG:4612 / JGD2011）
+
+## boundary.municipality_history
+
+市区町村境界の各年版。N03 の 2015〜2025 年（各年 1 月 1 日時点）の行政区域データを、年ごとに boundary.municipality と同じ手順で市区町村単位にまとめたもの。1 行 = 1 年の 1 市区町村。政令指定都市は区単位。
+
+- year・reference_date: 年と基準日（その年の 1 月 1 日）
+- lg_code: その年の全国地方公共団体コード
+- prefecture_code・prefecture_name・county_name・city_name・ward_name: boundary.municipality と同じ（年による N03 の名称の持ち方の違いはそろえてある）
+- geometry: 境界ポリゴン（EPSG:4612 / JGD2011）
+- source_url・source_sha256: 行を作った zip ファイルの URL と SHA-256（boundary.source_file には載せない）
+
+合併などでコードが変わった市区町村は、年ごとに別のコードの行になる。コードの対応は持たない（geocoder の code.city_history と /v1/codes/city を使う）。年ごとに全国を一括で簡略化しているので、年をまたぐ境界はずれる。
+
+```sql
+-- 2015 年と 2025 年で、市区町村の数を比べる
+SELECT year, count(*) AS cities
+FROM nlftp.boundary.municipality_history
+WHERE year IN (2015, 2025)
+GROUP BY year;
+```
 
 ## boundary.designated_city
 
