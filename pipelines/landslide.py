@@ -13,9 +13,12 @@
   1. オープンデータとしての利用可（商用利用可・再配信可）
   2. 条件付公開
 
-の区分が示されている。ここでは 1 の都道府県のみを取り込む（2 は都道府県ごとに
-定められた公開条件の確認が前提になる）。判定は配布ページを毎回取得して行い、
-区分の記載を読み取れない場合はエラーで停止する。
+の区分が示されている。1 の都道府県はすべて取り込む。2 の都道府県は、提供元の
+「公開条件」の表（xlsx）に書かれた追加の利用条件を読み、商用利用と再配信を
+制限しない条件だけのもの（ACCEPTED_TERMS）を取り込む。商用利用不可などの
+条件が付く都道府県は取り込まない。ACCEPTED_TERMS の都道府県の条件が書き換わって
+いたら、読み直すまで進めないようにエラーで停止する。判定は配布ページと条件の
+表を毎回取得して行い、記載を読み取れない場合もエラーで停止する。
 
 配布ファイルの形式
 ------------------
@@ -37,12 +40,33 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 import duckdb
+import openpyxl
 
 from pipelines.download import download, fetch_text
 
 logger = logging.getLogger("pipelines")
 
 PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A33-2025.html"
+
+# 都道府県ごとの追加の利用条件（条件付公開の中身）
+TERMS_URL = "https://nlftp.mlit.go.jp/ksj/gml/codelist/A33_permision_R7.xlsx"
+TERMS_HEADING = "◆上記の注意事項に追加して附す利用条件"
+
+# 条件付公開のうち、追加の条件が商用利用・再配信を制限しないので取り込む都道府県と、
+# 確かめたときの条件の文面（空白を除いて比べる）。文面が変わったら読み直す。
+# 京都府は「データの二次利用における制限（商用利用不可）」なので含めない
+ACCEPTED_TERMS = {
+    "14": "・本データは、土砂災害防止法に基づく申請の際の根拠資料として利用できません。",
+    "30": "・データを申請その他の資料として用いることはできません。"
+    "・原典資料提供元の和歌山県が有しているデータを加工したものです。",
+    "31": "・本ページで提供する土砂災害警戒区域等の位置は、概略位置を示した参考図であり"
+    "土砂災害警戒区域等の境界を明示するものではありません。より正確な情報が必要な場合は、"
+    "必ず所管機関へお問い合わせください。",
+    "34": "・警戒区域等の地図は、概略位置を示した参考図であり警戒区域等の境界を明示するもの"
+    "ではありません。また、土砂災害防止法に関する情報の全てを掲載しているものではありません。"
+    "正確な情報が必要な場合は、広島県の地方機関である建設事務所（支所）へお問い合わせください。",
+    "42": "・出典元を記入してください。",
+}
 
 # 取り込む整備年度（ファイル名の A33-<yy>）。過年度分も同じページに並ぶが、
 # 最新年度が全都道府県を収録しているので最新年度だけを取る
@@ -164,6 +188,77 @@ def _parse_disclosure(html: str) -> dict[str, int]:
     return categories
 
 
+def _squash(text: str) -> str:
+    """文面の比較用に空白と改行を除く。"""
+    return re.sub(r"\s+", "", text)
+
+
+def _parse_terms(xlsx_path: Path) -> dict[str, str]:
+    """公開条件の表から、都道府県コード → 追加の利用条件の文面を取り出す。
+
+    表は見出し（◆…）で区切られた複数の小さな表が 1 枚のシートに並ぶ。
+    TERMS_HEADING の次の行が列見出しで、その後ろから次の見出しまでが対象。
+    """
+    workbook = openpyxl.load_workbook(xlsx_path, data_only=True, read_only=True)
+    try:
+        rows = [
+            [c for c in row if c is not None]
+            for row in workbook[workbook.sheetnames[0]].iter_rows(values_only=True)
+        ]
+    finally:
+        workbook.close()
+
+    start = next(
+        (i for i, r in enumerate(rows) if r and str(r[0]).strip() == TERMS_HEADING),
+        None,
+    )
+    if start is None:
+        raise SystemExit(f"terms heading not found: {TERMS_HEADING}")
+
+    terms: dict[str, str] = {}
+    for row in rows[start + 2 :]:
+        if row and str(row[0]).startswith("◆"):
+            break
+        if len(row) < 3:
+            continue
+        name = str(row[1]).strip()
+        code = PREFECTURE_CODES.get(name)
+        if code is None or f"{int(row[0]):02d}" != code:
+            raise SystemExit(f"terms row looks broken: {row!r}")
+        terms[code] = _squash(str(row[2]))
+    return terms
+
+
+def _included(categories: dict[str, int], terms: dict[str, str]) -> set[str]:
+    """取り込む都道府県コード。
+
+    オープンデータ区分の都道府県と、条件付公開のうち ACCEPTED_TERMS の
+    都道府県。ACCEPTED_TERMS の文面が配布元と違えば停止する。
+    """
+    included = {c for c, v in categories.items() if v == OPEN_CATEGORY}
+    for code, accepted in ACCEPTED_TERMS.items():
+        if categories.get(code) == OPEN_CATEGORY:
+            continue
+        actual = terms.get(code)
+        if actual != _squash(accepted):
+            raise SystemExit(
+                f"terms of use changed for {code}: {actual!r}; review ACCEPTED_TERMS"
+            )
+        included.add(code)
+    return included
+
+
+def _load_terms(dest: Path) -> dict[str, str]:
+    """公開条件の表を取得してパースする。"""
+    xlsx_path = dest / "terms_of_use.xlsx"
+    logger.info("  downloading terms of use...")
+    download(TERMS_URL, xlsx_path)
+    try:
+        return _parse_terms(xlsx_path)
+    finally:
+        xlsx_path.unlink(missing_ok=True)
+
+
 def _parse_files(html: str) -> list[tuple[str, str, str]]:
     """ダウンロード一覧から (ファイル名, 都道府県コード, URL) を取り出す。
 
@@ -187,18 +282,27 @@ def _parse_files(html: str) -> list[tuple[str, str, str]]:
     return sorted(files)
 
 
-def _write_license(dest: Path, categories: dict[str, int]) -> None:
-    """都道府県別の利用条件区分を Parquet に書き出す。"""
+def _write_license(
+    dest: Path, categories: dict[str, int], terms: dict[str, str], included: set[str]
+) -> None:
+    """都道府県別の利用条件区分・追加の条件・取り込むかを Parquet に書き出す。"""
     con = duckdb.connect()
     try:
         con.execute(
             "CREATE TEMP TABLE license (prefecture_code VARCHAR, "
-            "disclosure_category INTEGER, disclosure_label VARCHAR)"
+            "disclosure_category INTEGER, disclosure_label VARCHAR, "
+            "additional_terms VARCHAR, included BOOLEAN)"
         )
         con.executemany(
-            "INSERT INTO license VALUES (?, ?, ?)",
+            "INSERT INTO license VALUES (?, ?, ?, ?, ?)",
             [
-                (code, category, DISCLOSURE_LABELS[category])
+                (
+                    code,
+                    category,
+                    DISCLOSURE_LABELS[category],
+                    terms.get(code),
+                    code in included,
+                )
                 for code, category in sorted(categories.items())
             ],
         )
@@ -265,7 +369,7 @@ def _convert(
 
 
 def download_landslide(dest_dir: str) -> None:
-    """土砂災害警戒区域データ（オープンデータ利用可の都道府県のみ）を Parquet 化する。
+    """土砂災害警戒区域データ（利用条件で取り込める都道府県のみ）を Parquet 化する。
 
     都道府県ごとに zip をダウンロードして Parquet に変換し、zip は変換後すぐ
     削除する。変換済みのファイルはスキップするため、途中で中断しても再実行で
@@ -284,14 +388,19 @@ def download_landslide(dest_dir: str) -> None:
         raise SystemExit(
             f"disclosure terms parse looks broken: {len(open_codes)} open prefectures"
         )
-    _write_license(dest, categories)
+    terms = _load_terms(dest)
+    included = _included(categories, terms)
+    _write_license(dest, categories, terms, included)
 
     files = _parse_files(html)
-    logger.info(f"  {len(open_codes)} prefectures open data, {len(files)} files listed")
+    logger.info(
+        f"  {len(open_codes)} prefectures open data, "
+        f"{len(included) - len(open_codes)} conditional accepted, {len(files)} files listed"
+    )
 
     only = _prefectures()
     for stem, pref, url in files:
-        if pref not in open_codes or (only is not None and pref not in only):
+        if pref not in included or (only is not None and pref not in only):
             continue
 
         parquet_path = parquet_dir / f"{stem}.parquet"
