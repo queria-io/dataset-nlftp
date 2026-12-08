@@ -34,7 +34,8 @@
 30. 三大都市圏計画区域データ（A03）はパイプライン実行時に圏域単位の zip を自動ダウンロードし、GeoJSON を Parquet に変換する。
 31. 標高・傾斜度3次メッシュデータ（G04-a）はパイプライン実行時に 1 次メッシュ単位の zip（176 ファイル）を自動ダウンロードし、シェープファイルを Parquet に変換する。
 32. 自然公園地域データ（A10）はパイプライン実行時に都道府県単位の zip を自動ダウンロードし、岡山県を除く 46 都道府県のシェープファイルを Parquet に変換する。
-33. 共通のスクリプトを `git clone https://github.com/queria-io/dataset-shared.git shared` で `shared/` に置き（更新は `git -C shared pull`）、`bash scripts/build.sh` でビルドする。
+33. 空港データ（C28）はパイプライン実行時に全国版 Shapefile を自動ダウンロードする。2021年版から更新されていない。
+34. 共通のスクリプトを `git clone https://github.com/queria-io/dataset-shared.git shared` で `shared/` に置き（更新は `git -C shared pull`）、`bash scripts/build.sh` でビルドする。
 
 洪水浸水想定区域データ（A31a）の更新運用:
 

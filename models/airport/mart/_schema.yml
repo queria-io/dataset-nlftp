@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: airport
+    access: public
+    columns:
+      - name: airport_id
+      - name: airport_name
+      - name: municipality_code
+      - name: airport_class_code
+      - name: airport_class
+      - name: service_status
+      - name: owner_code
+      - name: owner
+      - name: manager_code
+      - name: manager
+      - name: designation_status
+      - name: operating_start
+      - name: operating_end
+      - name: regular_flight_code
+      - name: regular_flight
+      - name: runway_lengths_m
+      - name: runway_widths_m
+      - name: geometry
+      - name: reference_point
+      - name: terminal_building_point
+      - name: source_sha256
+
+  - name: airport_traffic
+    access: public
+    columns:
+      - name: airport_id
+      - name: airport_name
+      - name: year
+      - name: landings_per_day
+      - name: passengers_per_day
+
+  - name: airport_source_file
+    access: public
+    columns:
+      - name: url
+      - name: page_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

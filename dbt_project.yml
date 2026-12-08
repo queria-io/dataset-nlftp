@@ -26,6 +26,11 @@ models:
         +materialized: table
       stg:
         +materialized: table
+    airport:
+      raw:
+        +materialized: table
+      stg:
+        +materialized: table
     facility:
       raw:
         +materialized: table

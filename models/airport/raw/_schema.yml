@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: raw_airport
+  - name: raw_airport_reference_point
+  - name: raw_airport_terminal_building
+  - name: raw_airport_survey
+  - name: raw_airport_source_file
