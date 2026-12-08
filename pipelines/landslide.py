@@ -221,9 +221,9 @@ def _parse_terms(xlsx_path: Path) -> dict[str, str]:
             break
         if len(row) < 3:
             continue
-        name = str(row[1]).strip()
-        code = PREFECTURE_CODES.get(name)
-        if code is None or f"{int(row[0]):02d}" != code:
+        number = str(row[0]).strip()
+        code = PREFECTURE_CODES.get(str(row[1]).strip())
+        if code is None or not number.isdigit() or f"{int(number):02d}" != code:
             raise SystemExit(f"terms row looks broken: {row!r}")
         terms[code] = _squash(str(row[2]))
     return terms
