@@ -1,6 +1,6 @@
 {{ config(tags=['landslide']) }}
 
--- 土砂災害警戒区域・特別警戒区域のポリゴン（オープンデータ利用可の都道府県のみ）
+-- 土砂災害警戒区域・特別警戒区域のポリゴン（利用条件で取り込める都道府県のみ。京都府を除く）
 SELECT
     prefecture_code,
     {{ prefecture_name_from_code('prefecture_code') }} AS prefecture_name,
