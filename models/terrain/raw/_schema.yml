@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: raw_elevation_slope_mesh
+  - name: raw_terrain_source_file
