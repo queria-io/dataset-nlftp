@@ -52,6 +52,9 @@ topics:
   - 砂防
   - 砂防三法
   - 災害危険区域
+  - 標高
+  - 傾斜度
+  - 地形
   - 低位地帯
   - 凹地
   - 大規模盛土造成地
@@ -172,6 +175,8 @@ sources:
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A46-2021.html
   - id: KsjTmplt-A54-2023
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A54-2023.html
+  - id: KsjTmplt-G04-a
+    url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-G04-a.html
   - id: KsjTmplt-G08-2015
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-G08-2015.html
   - id: KsjTmplt-A53-2025
@@ -262,3 +267,5 @@ schemas:
     title: 水域
   - name: isj
     title: 位置参照情報
+  - name: terrain
+    title: 地形

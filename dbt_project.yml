@@ -78,3 +78,7 @@ models:
       # 点だけの表なので raw と mart を実体化して stg は view のままにする
       raw:
         +materialized: table
+    terrain:
+      # 約 49 万ポリゴンの mart を実体化する。raw も実体化し、stg は view のままにする
+      raw:
+        +materialized: table
