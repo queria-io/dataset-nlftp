@@ -91,6 +91,7 @@
 | `boundary.designated_city` | 市区町村境界（政令市統合） |
 | `boundary.did` | 人口集中地区（DID） |
 | `boundary.municipality` | 市区町村境界 |
+| `boundary.municipality_history` | 市区町村境界（2015〜2025 年の各年版） |
 | `boundary.prefecture_thinned` | 都道府県境界（間引きのみ） |
 | `boundary.prefecture` | 都道府県境界 |
 | `boundary.source_file` | 取得したファイル（行政区域） |
@@ -103,6 +104,8 @@
 | `facility.welfare` | 福祉施設 |
 | `hazard.disaster_risk_area` | 災害危険区域 |
 | `hazard.flood_inundation` | 洪水浸水想定区域（想定最大規模） |
+| `hazard.flood_duration` | 洪水浸水想定区域の浸水継続時間 |
+| `hazard.flood_collapse_area` | 家屋倒壊等氾濫想定区域（氾濫流・河岸侵食） |
 | `hazard.landslide_hazard_area` | 土砂災害警戒区域 |
 | `hazard.landslide_prevention_zone` | 地すべり防止区域 |
 | `hazard.large_fill_area` | 大規模盛土造成地 |
@@ -233,6 +236,26 @@ LIMIT 5;
 - city_name: 市区町村名
 - ward_name: 行政区名（政令指定都市のみ。他は NULL）
 - geometry: 境界ポリゴン（EPSG:4612 / JGD2011）
+
+## boundary.municipality_history
+
+市区町村境界の各年版。N03 の 2015〜2025 年（各年 1 月 1 日時点）の行政区域データを、年ごとに boundary.municipality と同じ手順で市区町村単位にまとめたもの。1 行 = 1 年の 1 市区町村。政令指定都市は区単位。
+
+- year・reference_date: 年と基準日（その年の 1 月 1 日）
+- lg_code: その年の全国地方公共団体コード
+- prefecture_code・prefecture_name・county_name・city_name・ward_name: boundary.municipality と同じ（年による N03 の名称の持ち方の違いはそろえてある）
+- geometry: 境界ポリゴン（EPSG:4612 / JGD2011）
+- source_url・source_sha256: 行を作った zip ファイルの URL と SHA-256（boundary.source_file には載せない）
+
+合併などでコードが変わった市区町村は、年ごとに別のコードの行になる。コードの対応は持たない（geocoder の code.city_history と /v1/codes/city を使う）。年ごとに全国を一括で簡略化しているので、年をまたぐ境界はずれる。
+
+```sql
+-- 2015 年と 2025 年で、市区町村の数を比べる
+SELECT year, count(*) AS cities
+FROM nlftp.boundary.municipality_history
+WHERE year IN (2015, 2025)
+GROUP BY year;
+```
 
 ## boundary.designated_city
 
@@ -460,7 +483,7 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 ## hazard.flood_inundation
 
-洪水浸水想定区域（河川単位・想定最大規模）のポリゴン。A31a（2025年度）のうち想定最大規模（L2）の浸水区域のみを収録する。河川ごとに浸水深ランク別のポリゴンを持つ。
+洪水浸水想定区域（河川単位・想定最大規模）のポリゴン。A31a（2025年度）のうち想定最大規模（L2）の浸水区域を収録する（計画規模は含まない。浸水継続時間は flood_duration、家屋倒壊等氾濫想定区域は flood_collapse_area）。河川ごとに浸水深ランク別のポリゴンを持つ。
 
 - region_code: 地域コード（ダウンロード単位。都道府県コード 01〜47 または地方整備局等コード 81〜。8x 系は国管理河川）
 - river_code: 河川番号（A31a_201。水系と河川を識別する10桁のコード）
@@ -481,6 +504,30 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 ```
 
 2021年度以降版のライセンスは CC BY 4.0。
+
+## hazard.flood_duration
+
+洪水浸水想定区域（河川単位）の浸水継続時間のポリゴン。A31a（2025年度）の浸水継続時間を収録する。浸水継続時間は、想定最大規模の降雨で浸水深が 0.5m に達してから 0.5m を下回るまでの時間。河川ごとに継続時間ランク別のポリゴンを持つ。
+
+- region_code・river_code・river_name・admin_name: flood_inundation と同じ
+- duration_rank: 浸水継続時間ランク（A31a_305。1=12時間未満、2=12時間以上24時間未満、3=24時間以上72時間未満、4=72時間以上168時間未満、5=168時間以上336時間未満、6=336時間以上672時間未満、7=672時間以上）
+- duration_label: 浸水継続時間の日本語ラベル
+- xmin・ymin・xmax・ymax: ポリゴンの外接矩形の経度・緯度の範囲
+- geometry: 浸水継続時間ポリゴン（EPSG:6668 / JGD2011）
+
+河川ごとのポリゴンなので同じ場所が複数の河川で重なる。地点の継続時間を 1 つにするときは、重なった行の duration_rank の最大値を取る。使い方は flood_inundation と同じで、範囲の列と `ST_Contains` を一緒に指定する。
+
+## hazard.flood_collapse_area
+
+家屋倒壊等氾濫想定区域のポリゴン。A31a（2025年度）の氾濫流と河岸侵食を収録する。想定最大規模の降雨で家屋が倒壊・流失するおそれのある区域。
+
+- region_code・river_code・river_name・admin_name: flood_inundation と同じ
+- hazard_class: 危険区域区分（A31a_405。1=氾濫流、2=河岸侵食）
+- hazard_label: 危険区域区分の日本語ラベル
+- xmin・ymin・xmax・ymax: ポリゴンの外接矩形の経度・緯度の範囲
+- geometry: 家屋倒壊等氾濫想定区域ポリゴン（EPSG:6668 / JGD2011）
+
+氾濫流は氾濫した水の流れの力、河岸侵食は川岸が削られることで家屋が倒壊するおそれのある区域。使い方は flood_inundation と同じ。
 
 ## hazard.pluvial_flood_inundation
 

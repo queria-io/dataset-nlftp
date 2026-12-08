@@ -3,6 +3,10 @@ version: 2
 models:
   - name: stg_flood_inundation
 
+  - name: stg_flood_duration
+
+  - name: stg_flood_collapse_area
+
   - name: stg_tsunami_inundation
 
   - name: stg_landslide_hazard_area

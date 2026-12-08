@@ -6,5 +6,6 @@ models:
       - name: subprefecture_name
       - name: county_name
       - name: ward_name
+  - name: stg_administrative_boundary_history
   - name: stg_did
   - name: stg_boundary_source_file

@@ -3,7 +3,7 @@ title: 洪水浸水想定区域（想定最大規模）
 description: |-
   河川ごとの洪水浸水想定区域（想定最大規模）のポリゴンを、浸水深ランク別に持ちます（国土数値情報 A31a、2025 年度）。
 
-  - 計画規模・浸水継続時間・家屋倒壊等氾濫想定区域は含みません。降雨規模ごとの想定は hazard.multi_stage_flood_inundation にあります
+  - 計画規模は含みません。浸水継続時間は hazard.flood_duration、家屋倒壊等氾濫想定区域は hazard.flood_collapse_area にあります。降雨規模ごとの想定は hazard.multi_stage_flood_inundation にあります
 topics:
   - 国土数値情報
   - 洪水

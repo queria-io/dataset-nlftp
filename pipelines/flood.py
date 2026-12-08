@@ -2,7 +2,8 @@
 
 国土交通省「国土数値情報ダウンロードサイト」から洪水浸水想定区域データ
 （河川単位・2025年度）を都道府県・地方整備局等の単位でダウンロードし、
-想定最大規模（L2）の GeoJSON のみを河川ごとの Parquet に変換して配置する。
+想定最大規模（L2）・浸水継続時間・家屋倒壊等氾濫想定区域（氾濫流・河岸侵食）の
+GeoJSON を河川ごとの Parquet に変換して配置する。計画規模（L1）は取り込まない。
 
 全国分は zip 合計で 10GB 超・展開後はさらに大きいため、GeoJSON を
 1 ファイルずつ DuckDB (spatial) で Parquet に変換し、変換後すぐ削除して
@@ -43,11 +44,28 @@ KINDS = ("10", "20")
 # 地域コード: 都道府県 01〜47 と地方整備局等 81〜90（存在しないコードは 404 でスキップ）
 DEFAULT_REGIONS = [f"{i:02d}" for i in range(1, 48)] + [str(i) for i in range(81, 91)]
 
-# 想定最大規模（L2）の GeoJSON のみ取り込む。zip 内には
-# 10_計画規模 / 20_想定最大規模 / 30_浸水継続時間 / 41,42_家屋倒壊等 が
-# 含まれるが、ディレクトリ名の "20_" 判定は河川コードに誤爆するため、
-# ファイル名プレフィックス A31a-20- で判定する。
-MEMBER_PREFIX = "A31a-20-"
+# zip 内には 10_計画規模 / 20_想定最大規模 / 30_浸水継続時間 / 41,42_家屋倒壊等
+# が含まれる。ディレクトリ名の "20_" 判定は河川コードに誤爆するため、
+# ファイル名プレフィックス（A31a-20- など）で判定する。
+# 属性名は成果ごとに A31a_20x / A31a_30x / A31a_40x と変わるが、末尾の並びは共通
+# （1=河川番号, 2=河川名, 3=河川管理者番号, 4=河川管理者, 5=ランクまたは区分）。
+PRODUCTS = {
+    # 想定最大規模: 浸水深ランク
+    "maximum": {"prefixes": ("A31a-20-",), "dir": "parquet", "attr": "A31a_20", "value": "depth_rank"},
+    # 浸水継続時間: 浸水継続時間ランク
+    "duration": {"prefixes": ("A31a-30-",), "dir": "duration", "attr": "A31a_30", "value": "duration_rank"},
+    # 家屋倒壊等氾濫想定区域（41=氾濫流, 42=河岸侵食）: 危険区域区分
+    "collapse": {"prefixes": ("A31a-41-", "A31a-42-"), "dir": "collapse", "attr": "A31a_40", "value": "hazard_class"},
+}
+
+
+def _product_of(basename: str) -> str | None:
+    """ファイル名から取り込む成果の名前を返す。取り込まないファイルは None。"""
+    if not basename.endswith(".geojson"):
+        return None
+    return next(
+        (n for n, p in PRODUCTS.items() if basename.startswith(p["prefixes"])), None
+    )
 
 
 def flood_skipped() -> bool:
@@ -94,6 +112,7 @@ def _convert_geojson(
     geojson_path: Path,
     parquet_path: Path,
     region: str,
+    product: dict,
 ) -> None:
     """GeoJSON 1 ファイルを Parquet に変換する。
 
@@ -102,17 +121,18 @@ def _convert_geojson(
     Parquet が変換済みとして残らないようにする。
     """
     tmp_path = parquet_path.with_suffix(".parquet.tmp")
+    a, v = product["attr"], product["value"]
     try:
         con.execute(
             f"""
             COPY (
                 SELECT
                     '{region}' AS region_code,
-                    A31a_201 AS river_code,
-                    A31a_202 AS river_name,
-                    A31a_203 AS admin_code,
-                    A31a_204 AS admin_name,
-                    A31a_205 AS depth_rank,
+                    {a}1 AS river_code,
+                    {a}2 AS river_name,
+                    {a}3 AS admin_code,
+                    {a}4 AS admin_name,
+                    {a}5 AS {v},
                     ST_AsWKB(geom) AS geom
                 FROM ST_Read('{geojson_path.as_posix()}')
             ) TO '{tmp_path.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)
@@ -129,11 +149,11 @@ def _convert_geojson(
             COPY (
                 SELECT
                     '{region}' AS region_code,
-                    f.properties.A31a_201 AS river_code,
-                    f.properties.A31a_202 AS river_name,
-                    f.properties.A31a_203 AS admin_code,
-                    f.properties.A31a_204 AS admin_name,
-                    f.properties.A31a_205 AS depth_rank,
+                    f.properties.{a}1 AS river_code,
+                    f.properties.{a}2 AS river_name,
+                    f.properties.{a}3 AS admin_code,
+                    f.properties.{a}4 AS admin_name,
+                    f.properties.{a}5 AS {v},
                     ST_AsWKB(ST_GeomFromGeoJSON(to_json(f.geometry))) AS geom
                 FROM (
                     SELECT UNNEST(features) AS f
@@ -151,12 +171,12 @@ def _convert_geojson(
 def _process_zip(
     con: duckdb.DuckDBPyConnection,
     zip_path: Path,
-    parquet_dir: Path,
+    dest: Path,
     tmp_dir: Path,
     region: str,
     kind: str,
 ) -> int:
-    """zip 内の想定最大規模 GeoJSON を 1 ファイルずつ Parquet に変換する。
+    """zip 内の取り込む GeoJSON（PRODUCTS）を 1 ファイルずつ Parquet に変換する。
 
     710MB 超の GeoJSON を含む zip があるため、一括展開はせず 1 ファイルずつ
     取り出して変換し、即座に削除する。変換済み Parquet はスキップする。
@@ -168,10 +188,12 @@ def _process_zip(
                 continue
             decoded = _decode_member_name(info.filename)
             basename = decoded.replace("\\", "/").rsplit("/", 1)[-1]
-            if not (
-                basename.startswith(MEMBER_PREFIX) and basename.endswith(".geojson")
-            ):
+            name = _product_of(basename)
+            if name is None:
                 continue
+            product = PRODUCTS[name]
+            parquet_dir = dest / product["dir"]
+            parquet_dir.mkdir(parents=True, exist_ok=True)
 
             stem = re.sub(r"[^0-9A-Za-z_.-]", "_", basename.removesuffix(".geojson"))
             parquet_path = parquet_dir / f"{region}_{kind}_{stem}.parquet"
@@ -182,7 +204,7 @@ def _process_zip(
             with zf.open(info) as src, open(geojson_path, "wb") as dst:
                 shutil.copyfileobj(src, dst, 1024 * 1024)
             try:
-                _convert_geojson(con, geojson_path, parquet_path, region)
+                _convert_geojson(con, geojson_path, parquet_path, region, product)
             finally:
                 geojson_path.unlink(missing_ok=True)
             converted += 1
@@ -190,10 +212,11 @@ def _process_zip(
 
 
 def download_flood(dest_dir: str) -> None:
-    """洪水浸水想定区域データ（想定最大規模）をダウンロードし Parquet 化する。
+    """洪水浸水想定区域データをダウンロードし Parquet 化する。
 
-    地域コード×河川種別ごとに zip をダウンロードし、想定最大規模の GeoJSON を
-    河川ごとの Parquet に変換する。zip・GeoJSON は変換後すぐ削除する。
+    地域コード×河川種別ごとに zip をダウンロードし、想定最大規模・浸水継続時間・
+    家屋倒壊等氾濫想定区域の GeoJSON を河川ごとの Parquet に変換する。
+    zip・GeoJSON は変換後すぐ削除する。
     処理済みの地域はマーカーファイルでスキップする（リラン安全）。
     """
     if flood_skipped():
@@ -201,10 +224,10 @@ def download_flood(dest_dir: str) -> None:
         return
 
     dest = Path(dest_dir)
-    parquet_dir = dest / "parquet"
     tmp_dir = dest / "tmp"
-    done_dir = dest / ".done"
-    for d in (parquet_dir, tmp_dir, done_dir):
+    # 想定最大規模だけを取り込んでいた頃の .done は使わない（残っていても再取得される）
+    done_dir = dest / ".done-all"
+    for d in (tmp_dir, done_dir):
         d.mkdir(parents=True, exist_ok=True)
 
     for region in _regions():
@@ -227,7 +250,7 @@ def download_flood(dest_dir: str) -> None:
             try:
                 con.execute("INSTALL spatial; LOAD spatial;")
                 converted = _process_zip(
-                    con, zip_path, parquet_dir, tmp_dir, region, kind
+                    con, zip_path, dest, tmp_dir, region, kind
                 )
             finally:
                 con.close()
@@ -236,4 +259,4 @@ def download_flood(dest_dir: str) -> None:
             done_marker.touch()
             logger.info(f"  A31a-25_{region}_{kind}: {converted} files converted")
 
-    logger.info(f"  flood inundation data ready in {parquet_dir}")
+    logger.info(f"  flood inundation data ready in {dest}")

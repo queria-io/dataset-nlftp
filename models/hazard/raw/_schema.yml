@@ -3,6 +3,10 @@ version: 2
 models:
   - name: raw_flood_inundation
 
+  - name: raw_flood_duration
+
+  - name: raw_flood_collapse_area
+
   - name: raw_tsunami_inundation
 
   - name: raw_tsunami_license
