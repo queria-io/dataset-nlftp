@@ -103,6 +103,8 @@
 | `facility.welfare` | 福祉施設 |
 | `hazard.disaster_risk_area` | 災害危険区域 |
 | `hazard.flood_inundation` | 洪水浸水想定区域（想定最大規模） |
+| `hazard.flood_duration` | 洪水浸水想定区域の浸水継続時間 |
+| `hazard.flood_collapse_area` | 家屋倒壊等氾濫想定区域（氾濫流・河岸侵食） |
 | `hazard.landslide_hazard_area` | 土砂災害警戒区域 |
 | `hazard.landslide_prevention_zone` | 地すべり防止区域 |
 | `hazard.large_fill_area` | 大規模盛土造成地 |
@@ -460,7 +462,7 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 ## hazard.flood_inundation
 
-洪水浸水想定区域（河川単位・想定最大規模）のポリゴン。A31a（2025年度）のうち想定最大規模（L2）の浸水区域のみを収録する。河川ごとに浸水深ランク別のポリゴンを持つ。
+洪水浸水想定区域（河川単位・想定最大規模）のポリゴン。A31a（2025年度）のうち想定最大規模（L2）の浸水区域を収録する（計画規模は含まない。浸水継続時間は flood_duration、家屋倒壊等氾濫想定区域は flood_collapse_area）。河川ごとに浸水深ランク別のポリゴンを持つ。
 
 - region_code: 地域コード（ダウンロード単位。都道府県コード 01〜47 または地方整備局等コード 81〜。8x 系は国管理河川）
 - river_code: 河川番号（A31a_201。水系と河川を識別する10桁のコード）
@@ -481,6 +483,30 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 ```
 
 2021年度以降版のライセンスは CC BY 4.0。
+
+## hazard.flood_duration
+
+洪水浸水想定区域（河川単位）の浸水継続時間のポリゴン。A31a（2025年度）の浸水継続時間を収録する。浸水継続時間は、想定最大規模の降雨で浸水深が 0.5m に達してから 0.5m を下回るまでの時間。河川ごとに継続時間ランク別のポリゴンを持つ。
+
+- region_code・river_code・river_name・admin_name: flood_inundation と同じ
+- duration_rank: 浸水継続時間ランク（A31a_305。1=12時間未満、2=12時間以上24時間未満、3=24時間以上72時間未満、4=72時間以上168時間未満、5=168時間以上336時間未満、6=336時間以上672時間未満、7=672時間以上）
+- duration_label: 浸水継続時間の日本語ラベル
+- xmin・ymin・xmax・ymax: ポリゴンの外接矩形の経度・緯度の範囲
+- geometry: 浸水継続時間ポリゴン（EPSG:6668 / JGD2011）
+
+河川ごとのポリゴンなので同じ場所が複数の河川で重なる。地点の継続時間を 1 つにするときは、重なった行の duration_rank の最大値を取る。使い方は flood_inundation と同じで、範囲の列と `ST_Contains` を一緒に指定する。
+
+## hazard.flood_collapse_area
+
+家屋倒壊等氾濫想定区域のポリゴン。A31a（2025年度）の氾濫流と河岸侵食を収録する。想定最大規模の降雨で家屋が倒壊・流失するおそれのある区域。
+
+- region_code・river_code・river_name・admin_name: flood_inundation と同じ
+- hazard_class: 危険区域区分（A31a_405。1=氾濫流、2=河岸侵食）
+- hazard_label: 危険区域区分の日本語ラベル
+- xmin・ymin・xmax・ymax: ポリゴンの外接矩形の経度・緯度の範囲
+- geometry: 家屋倒壊等氾濫想定区域ポリゴン（EPSG:6668 / JGD2011）
+
+氾濫流は氾濫した水の流れの力、河岸侵食は川岸が削られることで家屋が倒壊するおそれのある区域。使い方は flood_inundation と同じ。
 
 ## hazard.pluvial_flood_inundation
 

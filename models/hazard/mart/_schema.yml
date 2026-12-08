@@ -16,6 +16,36 @@ models:
       - name: ymax
       - name: geometry
 
+  - name: flood_duration
+    access: public
+    columns:
+      - name: region_code
+      - name: river_code
+      - name: river_name
+      - name: admin_name
+      - name: duration_rank
+      - name: duration_label
+      - name: xmin
+      - name: ymin
+      - name: xmax
+      - name: ymax
+      - name: geometry
+
+  - name: flood_collapse_area
+    access: public
+    columns:
+      - name: region_code
+      - name: river_code
+      - name: river_name
+      - name: admin_name
+      - name: hazard_class
+      - name: hazard_label
+      - name: xmin
+      - name: ymin
+      - name: xmax
+      - name: ymax
+      - name: geometry
+
   - name: tsunami_inundation
     access: public
     columns:

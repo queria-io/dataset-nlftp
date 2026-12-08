@@ -1,0 +1,49 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 洪水浸水想定区域（浸水継続時間）
+description: |-
+  河川ごとの浸水継続時間のポリゴンを、継続時間のランク別に持ちます（国土数値情報 A31a、2025 年度）。浸水継続時間は、浸水深が 0.5m に達してから 0.5m を下回るまでの時間で、想定最大規模の降雨による値です
+
+  - 浸水深は hazard.flood_inundation、家屋倒壊等氾濫想定区域は hazard.flood_collapse_area にあります
+  - 河川ごとに作られたポリゴンなので、同じ場所が複数の河川で重なります。ランクを 1 つに決めるときは重なった行の最大値を取ります
+topics:
+  - 国土数値情報
+  - 洪水
+  - 浸水想定
+  - ハザードマップ
+  - GIS
+sources:
+  - KsjTmplt-A31a-2025
+columns:
+  - name: region_code
+    title: 地域コード
+    description: ダウンロード単位の地域コード。都道府県コード（01〜47）または地方整備局等コード（81〜。国管理河川）
+  - name: river_code
+    title: 河川番号
+    description: 水系と河川を識別する10桁のコード（A31a_301 / A31a_401）
+  - name: river_name
+    title: 河川名
+    description: A31a_302 / A31a_402
+  - name: admin_name
+    title: 河川管理者
+    description: A31a_304 / A31a_404。国土交通大臣（地方整備局等）または都道府県知事
+  - name: duration_rank
+    title: 浸水継続時間ランク
+    description: A31a_305（1=12時間未満、2=12時間以上24時間未満、3=24時間以上72時間未満、4=72時間以上168時間未満、5=168時間以上336時間未満、6=336時間以上672時間未満、7=672時間以上）
+  - name: duration_label
+    title: 浸水継続時間
+    description: 浸水継続時間ランクの日本語ラベル
+  - name: xmin
+    title: 最小経度
+    description: ポリゴンの外接矩形の西端の経度。地点を含む区画を探すときは xmin <= 経度 AND xmax >= 経度 AND ymin <= 緯度 AND ymax >= 緯度 の条件を ST_Contains と一緒に指定すると、近い位置の行が同じ行グループにまとめて書かれているので読むデータが減る
+  - name: ymin
+    title: 最小緯度
+    description: ポリゴンの外接矩形の南端の緯度
+  - name: xmax
+    title: 最大経度
+    description: ポリゴンの外接矩形の東端の経度
+  - name: ymax
+    title: 最大緯度
+    description: ポリゴンの外接矩形の北端の緯度
+  - name: geometry
+    title: 浸水継続時間ポリゴン
+    description: 'CRS: EPSG:6668 (JGD2011)'
