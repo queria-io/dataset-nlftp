@@ -5,3 +5,4 @@ models:
   - name: stg_special_soil_area
   - name: stg_specified_rural_area
   - name: stg_metropolitan_area
+  - name: stg_natural_park_area
