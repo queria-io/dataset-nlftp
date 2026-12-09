@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 福祉施設
-description: |-
-  保護施設・老人福祉施設・障害者支援施設・児童福祉施設などの福祉施設の位置と、名称・所在地・分類・管理者です（国土数値情報 P14、令和3年度）。
+title:
+  ja: 福祉施設
+  en: Welfare facilities
+description:
+  ja: |-
+    保護施設・老人福祉施設・障害者支援施設・児童福祉施設などの福祉施設の位置と、名称・所在地・分類・管理者です（国土数値情報 P14、令和3年度）。
 
-  - 一部の都道府県・市区町村は別の利用条件があります。商用で使うときは提供元の利用制限を確認してください
+    - 一部の都道府県・市区町村は別の利用条件があります。商用で使うときは提供元の利用制限を確認してください
+  en: |-
+    The locations of welfare facilities such as protection facilities, facilities for the elderly, facilities for persons with disabilities, and child welfare facilities, with their names, addresses, categories, and administrators (National Land Numerical Information P14, fiscal year 2021).
+
+    - Some prefectures and municipalities have separate terms of use. Check the usage restrictions of the provider before commercial use.
 topics:
   - 国土数値情報
   - 福祉施設

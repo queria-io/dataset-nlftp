@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 急傾斜地崩壊危険区域
-description: |-
-  急傾斜地法に基づいて都道府県知事が指定した急傾斜地崩壊危険区域のポリゴンです。区域内では切土・盛土・立木の伐採などに許可が要ります（国土数値情報 A47、2021 年度）。
+title:
+  ja: 急傾斜地崩壊危険区域
+  en: Steep slope failure hazard zones
+description:
+  ja: |-
+    急傾斜地法に基づいて都道府県知事が指定した急傾斜地崩壊危険区域のポリゴンです。区域内では切土・盛土・立木の伐採などに許可が要ります（国土数値情報 A47、2021 年度）。
 
-  - 提供元がオープンデータとした23 都道府県だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
-  - 1 つの区域が複数のポリゴンに分かれます。指定面積は各行に同じ値が入るので、行のまま合計しないでください
-  - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
+    - 提供元がオープンデータとした 23 都道府県だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
+    - 1 つの区域が複数のポリゴンに分かれます。指定面積は各行に同じ値が入るので、行のまま合計しないでください
+    - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
+  en: |-
+    The polygons of the steep slope failure hazard zones that prefectural governors designated under the Steep Slope Failure Act. Inside the zones, cutting, filling, and felling trees require permission (National Land Numerical Information A47, fiscal year 2021).
+
+    - Only the 23 prefectures that the provider published as open data are included. Where there are no rows, the area may be not included in the data rather than having no hazard zone.
+    - One zone can be split into several polygons. The designated area has the same value in every row, so do not sum it across rows.
+    - Locations are approximate and are not legal documents. They cannot be used as a basis for important matters explanations in real estate transactions.
 topics:
   - 国土数値情報
   - 急傾斜地崩壊危険区域

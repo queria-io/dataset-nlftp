@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地すべり防止区域
-description: |-
-  地すべり等防止法に基づいて指定された地すべり防止区域のポリゴンです。所管は国土交通省・農林水産省農村振興局・林野庁に分かれ、competent_agency で区別します（国土数値情報 A46、2021 年度）。
+title:
+  ja: 地すべり防止区域
+  en: Landslide prevention zones
+description:
+  ja: |-
+    地すべり等防止法に基づいて指定された地すべり防止区域のポリゴンです。所管は国土交通省・農林水産省農村振興局・林野庁に分かれ、competent_agency で区別します（国土数値情報 A46、2021 年度）。
 
-  - 提供元がオープンデータとした都道府県 × 所管省庁の組み合わせだけを収録しています。ある県の区域が全部入っているとは限りません
-  - 1 つの区域が複数のポリゴンに分かれます。指定面積は各行に同じ値が入るので、行のまま合計しないでください
-  - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
+    - 提供元がオープンデータとした都道府県 × 所管省庁の組み合わせだけを収録しています。ある県の区域が全部入っているとは限りません
+    - 1 つの区域が複数のポリゴンに分かれます。指定面積は各行に同じ値が入るので、行のまま合計しないでください
+    - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
+  en: |-
+    The polygons of the landslide prevention zones designated under the Landslide Prevention Act. The zones are under the jurisdiction of the Ministry of Land, Infrastructure, Transport and Tourism, the Rural Development Bureau of the Ministry of Agriculture, Forestry and Fisheries, and the Forestry Agency, and competent_agency tells them apart (National Land Numerical Information A46, fiscal year 2021).
+
+    - Only the combinations of prefecture and competent ministry that the provider published as open data are included. The data does not necessarily have all the zones of a prefecture.
+    - One zone can be split into several polygons. The designated area has the same value in every row, so do not sum it across rows.
+    - Locations are approximate and are not legal documents. They cannot be used as a basis for important matters explanations in real estate transactions.
 topics:
   - 国土数値情報
   - 地すべり防止区域

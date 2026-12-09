@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 標高・傾斜度（3次メッシュ）
-description: |-
-  3次メッシュ（約 1km 四方）ごとの標高と傾斜度です（国土数値情報 G04-a、2011年度整備）。標高は 10m メッシュの数値標高モデル、傾斜は 250m メッシュの標高から算出された値です。メッシュコードは将来推計人口メッシュ（1km）や土地利用細分メッシュと同じ体系で、`mesh_code` で結合できます。
+title:
+  ja: 標高・傾斜度（3次メッシュ）
+  en: Elevation and slope (3rd-order mesh)
+description:
+  ja: |-
+    3次メッシュ（約 1km 四方）ごとの標高と傾斜度です（国土数値情報 G04-a、2011年度整備）。標高は 10m メッシュの数値標高モデル、傾斜は 250m メッシュの標高から算出された値です。メッシュコードは将来推計人口メッシュ（1km）や土地利用細分メッシュと同じ体系で、`mesh_code` で結合できます。
 
-  - 標高は東日本大震災より前（2009年5月時点）の数値標高モデルから算出されています。震災で地盤が動いた地域や、その後の造成は反映されていません
-  - 海上など整備データの無いメッシュは、標高と傾斜の列が NULL です
-  - 傾斜は 250m メッシュの標高から求めているので、1km メッシュ内の急な崖や段差は平均されます
-  - 北方領土は 250m メッシュの標高モデルから作られています
+    - 標高は東日本大震災より前（2009年5月時点）の数値標高モデルから算出されています。震災で地盤が動いた地域や、その後の造成は反映されていません
+    - 海上など整備データの無いメッシュは、標高と傾斜の列が NULL です
+    - 傾斜は 250m メッシュの標高から求めているので、1km メッシュ内の急な崖や段差は平均されます
+    - 北方領土は 250m メッシュの標高モデルから作られています
+  en: |-
+    The elevation and slope of each 3rd-order mesh (about 1 km square) (National Land Numerical Information G04-a, compiled in fiscal year 2011). Elevation is calculated from a 10 m mesh digital elevation model and slope from 250 m mesh elevations. The mesh codes follow the same system as the projected population mesh (1 km) and the land use subdivision mesh, so you can join on `mesh_code`.
+
+    - Elevation is calculated from a digital elevation model from before the Great East Japan Earthquake (as of May 2009). Ground movement caused by the earthquake and later land development are not reflected.
+    - Meshes without data, such as meshes over the sea, have NULL in the elevation and slope columns.
+    - Slope is calculated from 250 m mesh elevations, so steep cliffs and steps inside a 1 km mesh are averaged.
+    - The Northern Territories are built from the 250 m mesh elevation model.
 topics:
   - 国土数値情報
   - 標高

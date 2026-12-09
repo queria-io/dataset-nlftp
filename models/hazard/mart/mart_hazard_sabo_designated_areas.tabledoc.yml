@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 砂防指定地
-description: |-
-  砂防法に基づいて国土交通大臣が指定した砂防指定地のポリゴンです。指定地内では土石の採取や樹木の伐採などが制限されます（国土数値情報 A52、2023 年度）。
+title:
+  ja: 砂防指定地
+  en: Erosion control designated areas
+description:
+  ja: |-
+    砂防法に基づいて国土交通大臣が指定した砂防指定地のポリゴンです。指定地内では土石の採取や樹木の伐採などが制限されます（国土数値情報 A52、2023 年度）。
 
-  - 資料の提供を受けた 24 都道府県だけを収録しています
-  - 1 つの区域が複数のポリゴンに分かれます。指定面積は各行に同じ値が入るので、行のまま合計しないでください
-  - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
+    - 資料の提供を受けた 24 都道府県だけを収録しています
+    - 1 つの区域が複数のポリゴンに分かれます。指定面積は各行に同じ値が入るので、行のまま合計しないでください
+    - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
+  en: |-
+    The polygons of the erosion control designated areas that the Minister of Land, Infrastructure, Transport and Tourism designated under the Erosion Control Act. Inside the areas, activities such as taking soil and stones and cutting trees are restricted (National Land Numerical Information A52, fiscal year 2023).
+
+    - Only the 24 prefectures that provided the data are included.
+    - One area can be split into several polygons. The designated area has the same value in every row, so do not sum it across rows.
+    - Locations are approximate and are not legal documents. They cannot be used as a basis for important matters explanations in real estate transactions.
 topics:
   - 国土数値情報
   - 砂防指定地

@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 大字・町丁目レベル位置参照情報
-description: 大字・町丁目ごとの代表点の緯度経度です（国土交通省 大字・町丁目レベル位置参照情報、令和6年度）。全国を対象にしています。
+title:
+  ja: 大字・町丁目レベル位置参照情報
+  en: Large section and town-level location reference information
+description:
+  ja: |-
+    大字・町丁目ごとの代表点の緯度経度です（国土交通省 大字・町丁目レベル位置参照情報、令和6年度）。全国を対象にしています。
+  en: |-
+    The latitude and longitude of the representative point of each large section (oaza) and town (chome) (Large Section and Town-Level Location Reference Information of the Ministry of Land, Infrastructure, Transport and Tourism, fiscal year 2024). It covers the whole country.
 topics:
   - 位置参照情報
   - 大字・町丁目位置参照情報

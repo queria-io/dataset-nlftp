@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 駅別乗降客数
-description: |-
-  駅ごとの 1 日あたり乗降客数（2011〜2024 年度）を、年度の縦持ちで持ちます（国土数値情報 S12、2024 年度）。
+title:
+  ja: 駅別乗降客数
+  en: Station passengers
+description:
+  ja: |-
+    駅ごとの 1 日あたり乗降客数（2011〜2024 年度）を、年度の縦持ちで持ちます（国土数値情報 S12、2024 年度）。
 
-  - 乗降客数は各鉄道事業者が独自に算出した値で、基準は統一されていません
-  - 複数の路線が乗り入れる駅は路線ごとに行が分かれ、乗降客数はそのうち 1 行にだけ入ります
+    - 乗降客数は各鉄道事業者が独自に算出した値で、基準は統一されていません
+    - 複数の路線が乗り入れる駅は路線ごとに行が分かれ、乗降客数はそのうち 1 行にだけ入ります
+  en: |-
+    The daily passengers of each station (fiscal years 2011 to 2024), in long format by fiscal year (National Land Numerical Information S12, fiscal year 2024).
+
+    - Each railway operator calculates passenger counts in its own way, and the criteria are not standardized.
+    - A station served by several lines has a separate row for each line, and the passenger count is in only one of those rows.
 topics:
   - 国土数値情報
   - 鉄道

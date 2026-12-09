@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 人口集中地区（DID）
-description: |-
-  令和2年国勢調査に基づく人口集中地区（DID）の区域ポリゴンと、地区ごとの人口・面積・世帯数です。1 行が 1 地区です（国土数値情報 A16）。
+title:
+  ja: 人口集中地区（DID）
+  en: Densely inhabited districts (DID)
+description:
+  ja: |-
+    令和2年国勢調査に基づく人口集中地区（DID）の区域ポリゴンと、地区ごとの人口・面積・世帯数です。1 行が 1 地区です（国土数値情報 A16）。
 
-  - 同じ市区町村に複数の地区があり、city_code は重複します。市区町村ごとに見るときは city_code で集約してください
-  - 人口集中地区の無い市区町村は行がありません
+    - 同じ市区町村に複数の地区があり、city_code は重複します。市区町村ごとに見るときは city_code で集約してください
+    - 人口集中地区の無い市区町村は行がありません
+  en: |-
+    The area polygons of the densely inhabited districts (DID) based on the 2020 Population Census, with the population, area, and number of households of each district (National Land Numerical Information A16). One row is one district.
+
+    - A municipality can have several districts, so city_code is not unique. Aggregate by city_code to look at municipalities.
+    - Municipalities without a densely inhabited district have no rows.
 topics:
   - 国土数値情報
   - 人口集中地区

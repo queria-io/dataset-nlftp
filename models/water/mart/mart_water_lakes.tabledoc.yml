@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 湖沼
-description: |-
-  全国の湖沼と貯水池（ダム湖を含む）の範囲のポリゴンと、湖沼名・最大水深・水面標高です。1 行が 1 湖沼で、556 湖沼です（国土数値情報 W09、2005 年）。
+title:
+  ja: 湖沼
+  en: Lakes and ponds
+description:
+  ja: |-
+    全国の湖沼と貯水池（ダム湖を含む）の範囲のポリゴンと、湖沼名・最大水深・水面標高です。1 行が 1 湖沼で、556 湖沼です（国土数値情報 W09、2005 年）。
 
-  - 同じ名前の湖沼が別の場所にあるので、名前だけで湖沼を特定しないでください
-  - 最大水深と水面標高が無いのは「未記載」で、浅い・低いという意味ではありません
+    - 同じ名前の湖沼が別の場所にあるので、名前だけで湖沼を特定しないでください
+    - 最大水深と水面標高が無いのは「未記載」で、浅い・低いという意味ではありません
+  en: |-
+    The polygons of the extent of lakes and reservoirs (including dam lakes) in Japan, with lake names, maximum depths, and water surface elevations. One row is one lake, 556 lakes in total (National Land Numerical Information W09, 2005).
+
+    - Different lakes can have the same name, so do not identify a lake by name alone.
+    - A missing maximum depth or water surface elevation means "not recorded". It does not mean shallow or low.
 topics:
   - 国土数値情報
   - 湖沼

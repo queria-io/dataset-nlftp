@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 空港
-description: |-
-  公共用空港・飛行場の区域、標点、ターミナルビルの位置です（国土数値情報 C28、令和3年版・2021年12月31日時点）。1 行が 1 空港です（福岡空港の奈多地区のように、原典で別の標点を持つ区域は別の行です）。
+title:
+  ja: 空港
+  en: Airports
+description:
+  ja: |-
+    公共用空港・飛行場の区域、標点、ターミナルビルの位置です（国土数値情報 C28、令和3年版・2021年12月31日時点）。1 行が 1 空港です（福岡空港の奈多地区のように、原典で別の標点を持つ区域は別の行です）。
 
-  - geometry は空港区域の面、reference_point は標点、terminal_building_point はターミナルビルの位置です
-  - runway_lengths_m と runway_widths_m は滑走路ごとの値を並べた配列です
-  - 1日あたりの着陸回数と乗降客数は traffic_by_airport_annual にあります
-  - 2021 年版以降の更新はこのテーブルに反映されていません
+    - geometry は空港区域の面、reference_point は標点、terminal_building_point はターミナルビルの位置です
+    - runway_lengths_m と runway_widths_m は滑走路ごとの値を並べた配列です
+    - 1日あたりの着陸回数と乗降客数は traffic_by_airport_annual にあります
+    - 2021 年版以降の更新はこのテーブルに反映されていません
+  en: |-
+    The areas, reference points, and terminal building locations of public airports and aerodromes (National Land Numerical Information C28, 2021 edition, as of December 31, 2021). One row is one airport. An area that has its own reference point in the source, such as the Nata district of Fukuoka Airport, has its own row.
+
+    - geometry is the airport area polygon, reference_point is the reference point, and terminal_building_point is the location of the terminal building.
+    - runway_lengths_m and runway_widths_m are arrays of values for each runway.
+    - Daily landings and passenger counts are in traffic_by_airport_annual.
+    - Updates after the 2021 edition are not reflected in this table.
 topics:
   - 国土数値情報
   - 空港

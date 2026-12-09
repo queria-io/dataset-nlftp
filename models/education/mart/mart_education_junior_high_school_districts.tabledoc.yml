@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 中学校区
-description: |-
-  公立中学校ごとの通学区域のポリゴンです。1 行が 1 中学校の区域で、文部科学省の学校コードを持ちます（国土数値情報 A32、2023 年度）。
+title:
+  ja: 中学校区
+  en: Junior high school districts
+description:
+  ja: |-
+    公立中学校ごとの通学区域のポリゴンです。1 行が 1 中学校の区域で、文部科学省の学校コードを持ちます（国土数値情報 A32、2023 年度）。
 
-  - 提供元がオープンデータとした市区町村だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます。収録される市区町村は小学校区と一致しません
-  - 区域はおおよその範囲で、最新の指定とは異なることがあります
+    - 提供元がオープンデータとした市区町村だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます。収録される市区町村は小学校区と一致しません
+    - 区域はおおよその範囲で、最新の指定とは異なることがあります
+  en: |-
+    The attendance area polygons of public junior high schools. One row is the area of one junior high school, with the school code of the Ministry of Education, Culture, Sports, Science and Technology (National Land Numerical Information A32, fiscal year 2023).
+
+    - Only municipalities that the provider published as open data are included. Where there are no rows, the area may be not included in the data rather than having no school district. The municipalities included differ from those of the elementary school districts.
+    - The areas are approximate and may differ from the latest designation.
 topics:
   - 国土数値情報
   - 中学校区

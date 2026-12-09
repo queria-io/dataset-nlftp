@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村境界
-description: |-
-  市区町村の境界ポリゴンです。国土数値情報の行政区域データ（N03、令和7年）を市区町村ごとにまとめ、飛び地も 1 行にしています。
+title:
+  ja: 市区町村境界
+  en: Municipality boundaries
+description:
+  ja: |-
+    市区町村の境界ポリゴンです。国土数値情報の行政区域データ（N03、令和7年）を市区町村ごとにまとめ、飛び地も 1 行にしています。
 
-  - 政令指定都市は区ごとの行です。市ごとの境界は boundary.municipalities_wards_merged にあります
+    - 政令指定都市は区ごとの行です。市ごとの境界は boundary.municipalities_wards_merged にあります
+  en: |-
+    The boundary polygons of municipalities. They are built from the administrative area data of the National Land Numerical Information (N03, 2025), grouped by municipality, with enclaves kept in the same row.
+
+    - Designated cities have one row for each ward. The boundaries of whole cities are in boundary.municipalities_wards_merged.
 topics:
   - 国土数値情報
   - 行政区域

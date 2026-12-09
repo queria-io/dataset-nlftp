@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 将来推計人口（1kmメッシュ）
-description: 1km メッシュごとの将来推計人口（2020〜2070 年、5 年ごと）です（国土数値情報 R6 国政局推計）。令和2年国勢調査と社人研の地域別将来推計人口（令和5年推計）に基づきます。
+title:
+  ja: 将来推計人口（1kmメッシュ）
+  en: Projected population (1 km mesh)
+description:
+  ja: |-
+    1km メッシュごとの将来推計人口（2020〜2070 年、5 年ごと）です（国土数値情報 R6 国政局推計）。令和2年国勢調査と社人研の地域別将来推計人口（令和5年推計）に基づきます。
+  en: |-
+    The projected population of each 1 km mesh (2020 to 2070, every 5 years) (National Land Numerical Information R6 projection by the National Land Policy Bureau). It is based on the 2020 Population Census and the regional population projections of the National Institute of Population and Social Security Research (2023 projections).
 topics:
   - 国土数値情報
   - 将来推計人口

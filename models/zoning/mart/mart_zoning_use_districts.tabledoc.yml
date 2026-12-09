@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 用途地域
-description: |-
-  都市計画法に基づく用途地域（13 種類）のポリゴンと、建ぺい率・容積率です（国土数値情報 A29、令和元年度）。
+title:
+  ja: 用途地域
+  en: Use districts
+description:
+  ja: |-
+    都市計画法に基づく用途地域（13 種類）のポリゴンと、建ぺい率・容積率です（国土数値情報 A29、令和元年度）。
 
-  - 提供元がオープンデータとした市区町村だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
+    - 提供元がオープンデータとした市区町村だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
+  en: |-
+    The polygons of the use districts (13 types) under the City Planning Act, with building coverage ratios and floor area ratios (National Land Numerical Information A29, fiscal year 2019).
+
+    - Only municipalities that the provider published as open data are included. Where there are no rows, the area may be not included in the data rather than having no district.
 topics:
   - 国土数値情報
   - 用途地域

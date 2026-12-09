@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 特殊土壌地帯
-description: |-
-  特殊土壌地帯として指定された市町村・旧市町村の区域のポリゴンです。シラスなど雨水で侵食されやすい土壌に広く覆われた地域が対象です（国土数値情報 A23、2016 年）。
+title:
+  ja: 特殊土壌地帯
+  en: Special soil areas
+description:
+  ja: |-
+    特殊土壌地帯として指定された市町村・旧市町村の区域のポリゴンです。シラスなど雨水で侵食されやすい土壌に広く覆われた地域が対象です（国土数値情報 A23、2016 年）。
 
-  - 指定があるのは 14 県だけです
-  - 2016 年時点の指定で、現在の指定ではありません
+    - 指定があるのは 14 県だけです
+    - 2016 年時点の指定で、現在の指定ではありません
+  en: |-
+    The polygons of the municipalities and former municipalities designated as special soil areas. The designation covers areas widely covered by soils that rainwater erodes easily, such as shirasu (National Land Numerical Information A23, 2016).
+
+    - Only 14 prefectures have designations.
+    - This is the designation as of 2016, not the current designation.
 topics:
   - 国土数値情報
   - 特殊土壌地帯

@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 土地利用細分メッシュ（100m）
-description: |-
-  100m メッシュごとの土地利用（17 種類）のポリゴンです。地形図と衛星画像の判読で分類したものです（国土数値情報 L03-b-u、令和3年度）。
+title:
+  ja: 土地利用細分メッシュ（100m）
+  en: Land use subdivision mesh (100 m)
+description:
+  ja: |-
+    100m メッシュごとの土地利用（17 種類）のポリゴンです。地形図と衛星画像の判読で分類したものです（国土数値情報 L03-b-u、令和3年度）。
 
-  - 都市地域だけが対象で、北海道と東北北部は含みません
+    - 都市地域だけが対象で、北海道と東北北部は含みません
+  en: |-
+    The polygons of land use (17 categories) for each 100 m mesh. They were classified by interpreting topographic maps and satellite images (National Land Numerical Information L03-b-u, fiscal year 2021).
+
+    - Only urban areas are covered. Hokkaido and northern Tohoku are not included.
 topics:
   - 国土数値情報
   - 土地利用

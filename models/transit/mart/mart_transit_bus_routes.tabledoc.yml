@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: バスルート
-description: |-
-  バス路線の経路のラインです（国土数値情報 N07、令和4年度）。1 行が経路の 1 区間です。
+title:
+  ja: バスルート
+  en: Bus routes
+description:
+  ja: |-
+    バス路線の経路のラインです（国土数値情報 N07、令和4年度）。1 行が経路の 1 区間です。
 
-  - 属性は事業者名だけで、系統名や運行頻度はありません
+    - 属性は事業者名だけで、系統名や運行頻度はありません
+  en: |-
+    The lines of bus route paths (National Land Numerical Information N07, fiscal year 2022). One row is one section of a path.
+
+    - The only attribute is the operator name. There are no route names or service frequencies.
 topics:
   - 国土数値情報
   - バス

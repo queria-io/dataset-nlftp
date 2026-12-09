@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 洪水浸水想定区域（想定最大規模）
-description: |-
-  河川ごとの洪水浸水想定区域（想定最大規模）のポリゴンを、浸水深ランク別に持ちます（国土数値情報 A31a、2025 年度）。
+title:
+  ja: 洪水浸水想定区域（想定最大規模）
+  en: Flood inundation areas (maximum assumed)
+description:
+  ja: |-
+    河川ごとの洪水浸水想定区域（想定最大規模）のポリゴンを、浸水深ランク別に持ちます（国土数値情報 A31a、2025 年度）。
 
-  - 計画規模は含みません。浸水継続時間は hazard.flood_duration_areas、家屋倒壊等氾濫想定区域は hazard.flood_collapse_areas にあります。降雨規模ごとの想定は hazard.multi_stage_flood_inundation_areas にあります
+    - 計画規模は含みません。浸水継続時間は hazard.flood_duration_areas、家屋倒壊等氾濫想定区域は hazard.flood_collapse_areas にあります。降雨規模ごとの想定は hazard.multi_stage_flood_inundation_areas にあります
+  en: |-
+    The polygons of the flood inundation areas for each river based on the maximum assumed rainfall, by inundation depth rank (National Land Numerical Information A31a, fiscal year 2025).
+
+    - Planned-scale assumptions are not included. Inundation duration is in hazard.flood_duration_areas and house collapse hazard areas are in hazard.flood_collapse_areas. Assumptions for each rainfall scale are in hazard.multi_stage_flood_inundation_areas.
 topics:
   - 国土数値情報
   - 洪水

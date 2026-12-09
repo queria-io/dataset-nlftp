@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 空港の着陸回数・乗降客数
-description: |-
-  空港ごとの 1日あたりの着陸回数と乗降客数です（国土数値情報 C28、令和3年版）。1 行が 1 空港の 1 年です。
+title:
+  ja: 空港の着陸回数・乗降客数
+  en: Airport landings and passengers
+description:
+  ja: |-
+    空港ごとの 1日あたりの着陸回数と乗降客数です（国土数値情報 C28、令和3年版）。1 行が 1 空港の 1 年です。
 
-  - 1日あたりの値は、1 年間の合計を 365 で割った整数です
-  - 調査年は 1981〜2021 年ですが、空港によって調査のある年が違います
-  - 福岡空港（奈多地区）は福岡空港と同じ調査内容を指すため、同じ値が 2 空港に入ります。空港をまたいで合計するときは二重に数えないでください
+    - 1日あたりの値は、1 年間の合計を 365 で割った整数です
+    - 調査年は 1981〜2021 年ですが、空港によって調査のある年が違います
+    - 福岡空港（奈多地区）は福岡空港と同じ調査内容を指すため、同じ値が 2 空港に入ります。空港をまたいで合計するときは二重に数えないでください
+  en: |-
+    Daily landings and daily passengers for each airport (National Land Numerical Information C28, 2021 edition). One row is one year of one airport.
+
+    - The daily values are the annual totals divided by 365, as integers.
+    - The survey years are 1981 to 2021, but the years that have a survey differ by airport.
+    - Fukuoka Airport (Nata district) refers to the same survey as Fukuoka Airport, so the same values appear for 2 airports. Do not count them twice when you sum across airports.
 topics:
   - 国土数値情報
   - 空港

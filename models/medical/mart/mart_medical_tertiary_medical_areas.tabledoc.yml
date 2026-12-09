@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 三次医療圏
-description: |-
-  三次医療圏の区域ポリゴンです。1 行が 1 医療圏です（国土数値情報 A38、2020 年度）。
+title:
+  ja: 三次医療圏
+  en: Tertiary medical areas
+description:
+  ja: |-
+    三次医療圏の区域ポリゴンです。1 行が 1 医療圏です（国土数値情報 A38、2020 年度）。
 
-  - 原則として都道府県の区域と同じで、分かれているのは北海道（6 圏域）だけです
+    - 原則として都道府県の区域と同じで、分かれているのは北海道（6 圏域）だけです
+  en: |-
+    The area polygons of tertiary medical areas. One row is one medical area (National Land Numerical Information A38, fiscal year 2020).
+
+    - As a rule they are the same as prefecture areas. Only Hokkaido is divided (6 areas).
 topics:
   - 国土数値情報
   - 医療圏
