@@ -1,0 +1,4 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: |
+  国土数値情報 A43（2018年度）の伝統的建造物群保存地区データ。 パイプラインで全国版の GeoJSON を Parquet に変換したもの。 ジオメトリは WKB (BLOB) で保持する。
+hidden: true

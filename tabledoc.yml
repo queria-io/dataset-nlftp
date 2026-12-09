@@ -247,6 +247,8 @@ sources:
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P11-v3_0.html
   - id: KsjTmplt-W09-2005
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-W09-2005.html
+  - id: KsjTmplt-A43
+    url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A43.html
   - id: KsjTmplt-A29-v2_1
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A29-v2_1.html
 contributors:

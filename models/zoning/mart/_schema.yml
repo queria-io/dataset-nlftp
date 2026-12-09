@@ -13,3 +13,20 @@ models:
       - name: building_coverage_ratio
       - name: floor_area_ratio
       - name: geometry
+
+  - name: historic_district
+    access: public
+    columns:
+      - name: prefecture_code
+      - name: prefecture_name
+      - name: municipality_code
+      - name: municipality_name
+      - name: district_name
+      - name: designation_code
+      - name: designation
+      - name: district_type
+      - name: address
+      - name: selected_date
+      - name: area_ha
+      - name: heritage_url
+      - name: geometry
