@@ -1,12 +1,12 @@
 version: 2
 
 models:
-  - name: airport
+  - name: mart_airport_airports
     access: public
     columns:
       - name: airport_id
       - name: airport_name
-      - name: municipality_code
+      - name: city_code
       - name: airport_class_code
       - name: airport_class
       - name: service_status
@@ -26,7 +26,7 @@ models:
       - name: terminal_building_point
       - name: source_sha256
 
-  - name: airport_traffic
+  - name: mart_airport_traffic_by_airport_annual
     access: public
     columns:
       - name: airport_id
@@ -35,7 +35,7 @@ models:
       - name: landings_per_day
       - name: passengers_per_day
 
-  - name: airport_source_file
+  - name: mart_airport_source_file
     access: public
     columns:
       - name: url

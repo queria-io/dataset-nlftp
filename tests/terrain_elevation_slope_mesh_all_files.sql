@@ -2,5 +2,5 @@
 -- parquet はスキップされるため、一部しか落ちていない状態でも行数が減るだけで
 -- ビルドは通ってしまう。取得したファイルが 176 そろっていることを検査する
 SELECT count(*) AS file_count
-FROM {{ ref('terrain_source_file') }}
+FROM {{ ref('mart_terrain_source_file') }}
 HAVING count(*) <> 176

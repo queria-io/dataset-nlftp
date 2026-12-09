@@ -5,12 +5,12 @@
 -- 結び付けられないので落とす
 SELECT
     prefecture_code,
-    area_code,
-    lg_code,
+    area_code AS depopulated_area_code,
+    lg_code AS city_code,
     subprefecture_name,
     district_name,
-    municipality_name,
-    former_municipality_name,
+    municipality_name AS city_and_county,
+    former_municipality_name AS former_city_and_county,
     category_code,
     -- 面だけを取り出して型を揃える（ST_MakeValid が線分や点を含む
     -- GEOMETRYCOLLECTION を返すことがある）

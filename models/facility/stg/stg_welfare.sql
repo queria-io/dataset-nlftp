@@ -1,7 +1,7 @@
 SELECT
     P14_001 AS prefecture,
     P14_002 AS city,
-    P14_003 AS admin_code,
+    P14_003 AS city_code,
     P14_004 AS address,
     P14_005 AS major_class_code,
     {{ welfare_major_class_name('P14_005') }} AS major_class,

@@ -2,8 +2,8 @@
 
 SELECT
     prefecture_code,
-    NULLIF(TRIM(municipality_code), '') AS municipality_code,
-    NULLIF(TRIM(municipality_name), '') AS municipality_name,
+    NULLIF(TRIM(municipality_code), '') AS city_code,
+    NULLIF(TRIM(municipality_name), '') AS city_and_county,
     NULLIF(TRIM(river_name), '') AS river_name,
     NULLIF(TRIM(tributary_name), '') AS tributary_name,
     NULLIF(TRIM(notice_date_text), '') AS notice_date_text,

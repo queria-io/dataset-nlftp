@@ -1,5 +1,5 @@
 SELECT
-    MESH_ID AS mesh_id,
+    MESH_ID AS mesh_code,
     SHICODE AS city_code,
     PTN_2020 AS population_2020,
     PTN_2025 AS population_2025,

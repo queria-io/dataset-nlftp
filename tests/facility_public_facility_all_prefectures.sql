@@ -2,5 +2,5 @@
 -- 作る。取り込みが一部落ちても行数が減るだけでビルドは通ってしまうため、47 都道府県が
 -- 揃っていることを検査する。
 SELECT count(DISTINCT prefecture_code) AS prefecture_count
-FROM {{ ref('public_facility') }}
+FROM {{ ref('mart_facility_public_facilities') }}
 HAVING count(DISTINCT prefecture_code) <> 47

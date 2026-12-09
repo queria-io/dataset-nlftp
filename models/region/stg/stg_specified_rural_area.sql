@@ -6,13 +6,13 @@
 -- 一致しないので残す
 SELECT
     prefecture_code,
-    area_code,
-    lg_code,
+    area_code AS specified_rural_area_code,
+    lg_code AS city_code,
     replace(subprefecture_name, '¥', '') AS subprefecture_name,
     replace(district_name, '¥', '') AS district_name,
-    replace(municipality_name, '¥', '') AS municipality_name,
-    replace(source_municipality_name, '¥', '') AS source_municipality_name,
-    replace(former_municipality_name, '¥', '') AS former_municipality_name,
+    replace(municipality_name, '¥', '') AS city_and_county,
+    replace(source_municipality_name, '¥', '') AS source_city_and_county,
+    replace(former_municipality_name, '¥', '') AS former_city_and_county,
     -- 面だけを取り出して型を揃える（ST_MakeValid が線分や点を含む
     -- GEOMETRYCOLLECTION を返すことがある）
     ST_CollectionExtract(ST_MakeValid(ST_GeomFromWKB(geom)), 3) AS geometry

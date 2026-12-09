@@ -1,13 +1,13 @@
 version: 2
 
 models:
-  - name: use_district
+  - name: mart_zoning_use_districts
     access: public
     columns:
-      - name: admin_code
+      - name: city_code
       - name: prefecture_code
-      - name: prefecture_name
-      - name: municipality_name
+      - name: prefecture
+      - name: city_and_county
       - name: zoning_code
       - name: zoning_name
       - name: building_coverage_ratio

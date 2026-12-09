@@ -85,73 +85,73 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `airport.airport` | 空港 |
-| `airport.airport_traffic` | 空港の着陸回数・乗降客数 |
+| `airport.airports` | 空港 |
+| `airport.traffic_by_airport_annual` | 空港の着陸回数・乗降客数 |
 | `airport.source_file` | 取得したファイル（空港） |
-| `boundary.designated_city` | 市区町村境界（政令市統合） |
-| `boundary.did` | 人口集中地区（DID） |
-| `boundary.municipality` | 市区町村境界 |
-| `boundary.municipality_history` | 市区町村境界（2015〜2025 年の各年版） |
-| `boundary.prefecture_thinned` | 都道府県境界（間引きのみ） |
-| `boundary.prefecture` | 都道府県境界 |
+| `boundary.municipalities_wards_merged` | 市区町村境界（政令市統合） |
+| `boundary.densely_inhabited_districts` | 人口集中地区（DID） |
+| `boundary.municipalities` | 市区町村境界 |
+| `boundary.municipalities_history` | 市区町村境界（2015〜2025 年の各年版） |
+| `boundary.prefectures_thinned` | 都道府県境界（間引きのみ） |
+| `boundary.prefectures` | 都道府県境界 |
 | `boundary.source_file` | 取得したファイル（行政区域） |
-| `education.elementary_school_district` | 小学校区 |
-| `education.junior_high_school_district` | 中学校区 |
-| `facility.medical_institution` | 医療機関 |
-| `facility.public_facility` | 市町村役場等及び公的集会施設 |
-| `facility.school` | 学校 |
+| `education.elementary_school_districts` | 小学校区 |
+| `education.junior_high_school_districts` | 中学校区 |
+| `facility.medical_institutions` | 医療機関 |
+| `facility.public_facilities` | 市町村役場等及び公的集会施設 |
+| `facility.schools` | 学校 |
 | `facility.source_file` | 取得したファイル（医療機関・学校・福祉施設・市町村役場等） |
-| `facility.welfare` | 福祉施設 |
-| `hazard.disaster_risk_area` | 災害危険区域 |
-| `hazard.flood_inundation` | 洪水浸水想定区域（想定最大規模） |
-| `hazard.flood_duration` | 洪水浸水想定区域の浸水継続時間 |
-| `hazard.flood_collapse_area` | 家屋倒壊等氾濫想定区域（氾濫流・河岸侵食） |
-| `hazard.landslide_hazard_area` | 土砂災害警戒区域 |
-| `hazard.landslide_prevention_zone` | 地すべり防止区域 |
-| `hazard.large_fill_area` | 大規模盛土造成地 |
-| `hazard.low_lying_area` | 低位地帯 |
-| `hazard.multi_stage_flood_inundation` | 多段階浸水想定 |
-| `hazard.pluvial_flood_inundation` | 雨水出水（内水）浸水想定区域 |
-| `hazard.sabo_designated_area` | 砂防指定地 |
-| `hazard.steep_slope_hazard_zone` | 急傾斜地崩壊危険区域 |
-| `hazard.storm_surge_inundation` | 高潮浸水想定区域 |
-| `hazard.tsunami_inundation` | 津波浸水想定 |
-| `isj.block_history` | 街区レベル位置参照情報（過去の版を含む） |
-| `isj.block` | 街区レベル位置参照情報 |
-| `isj.oaza` | 大字・町丁目レベル位置参照情報 |
-| `landuse.mesh_100m` | 土地利用細分メッシュ（100m） |
-| `medical.medical_area_municipality` | 医療圏の構成市区町村 |
-| `medical.secondary_medical_area` | 二次医療圏 |
-| `medical.tertiary_medical_area` | 三次医療圏 |
-| `population.future_population_mesh_250m` | 将来推計人口（250mメッシュ） |
-| `population.future_population_mesh_500m` | 将来推計人口（500mメッシュ） |
-| `population.future_population_mesh` | 将来推計人口（1kmメッシュ） |
-| `population.future_population_municipality` | 将来推計人口（市区町村別） |
-| `railway.railway_line` | 鉄道路線 |
-| `railway.station_passenger` | 駅別乗降客数 |
-| `railway.station` | 駅 |
+| `facility.welfare_facilities` | 福祉施設 |
+| `hazard.disaster_risk_areas` | 災害危険区域 |
+| `hazard.flood_inundation_areas` | 洪水浸水想定区域（想定最大規模） |
+| `hazard.flood_duration_areas` | 洪水浸水想定区域の浸水継続時間 |
+| `hazard.flood_collapse_areas` | 家屋倒壊等氾濫想定区域（氾濫流・河岸侵食） |
+| `hazard.landslide_hazard_areas` | 土砂災害警戒区域 |
+| `hazard.landslide_prevention_zones` | 地すべり防止区域 |
+| `hazard.large_fill_areas` | 大規模盛土造成地 |
+| `hazard.low_lying_areas` | 低位地帯 |
+| `hazard.multi_stage_flood_inundation_areas` | 多段階浸水想定 |
+| `hazard.pluvial_flood_inundation_areas` | 雨水出水（内水）浸水想定区域 |
+| `hazard.sabo_designated_areas` | 砂防指定地 |
+| `hazard.steep_slope_hazard_zones` | 急傾斜地崩壊危険区域 |
+| `hazard.storm_surge_inundation_areas` | 高潮浸水想定区域 |
+| `hazard.tsunami_inundation_areas` | 津波浸水想定 |
+| `location_reference.blocks_history` | 街区レベル位置参照情報（過去の版を含む） |
+| `location_reference.blocks` | 街区レベル位置参照情報 |
+| `location_reference.larger_section_towns` | 大字・町丁目レベル位置参照情報 |
+| `landuse.land_use_by_mesh_100m` | 土地利用細分メッシュ（100m） |
+| `medical.municipality_medical_areas` | 医療圏の構成市区町村 |
+| `medical.secondary_medical_areas` | 二次医療圏 |
+| `medical.tertiary_medical_areas` | 三次医療圏 |
+| `population.future_population_by_mesh_250m` | 将来推計人口（250mメッシュ） |
+| `population.future_population_by_mesh_500m` | 将来推計人口（500mメッシュ） |
+| `population.future_population_by_mesh_1km` | 将来推計人口（1kmメッシュ） |
+| `population.future_population_by_city` | 将来推計人口（市区町村別） |
+| `railway.lines` | 鉄道路線 |
+| `railway.passengers_by_station_annual` | 駅別乗降客数 |
+| `railway.stations` | 駅 |
 | `railway.source_file` | 取得したファイル（鉄道） |
-| `region.depopulated_area` | 過疎地域 |
-| `region.metropolitan_area` | 三大都市圏計画区域 |
-| `region.natural_park_area` | 自然公園地域 |
-| `region.special_soil_area` | 特殊土壌地帯 |
-| `region.specified_rural_area` | 特定農山村地域 |
-| `terrain.elevation_slope_mesh` | 標高・傾斜度（3次メッシュ） |
+| `region.depopulated_areas` | 過疎地域 |
+| `region.metropolitan_areas` | 三大都市圏計画区域 |
+| `region.natural_park_areas` | 自然公園地域 |
+| `region.special_soil_areas` | 特殊土壌地帯 |
+| `region.specified_rural_areas` | 特定農山村地域 |
+| `terrain.elevation_slope_by_mesh_1km` | 標高・傾斜度（3次メッシュ） |
 | `terrain.source_file` | 取得したファイル（標高・傾斜度） |
-| `transit.bus_route` | バスルート |
-| `transit.bus_stop` | バス停留所 |
+| `transit.bus_routes` | バスルート |
+| `transit.bus_stops` | バス停留所 |
 | `transit.source_file` | 取得したファイル（バス停留所） |
-| `water.lake` | 湖沼 |
+| `water.lakes` | 湖沼 |
 | `water.source_file` | 取得したファイル（湖沼） |
-| `zoning.use_district` | 用途地域 |
+| `zoning.use_districts` | 用途地域 |
 
 ## 使い方
 
 市区町村の境界を地図に表示する（政令指定都市は区ごとです）:
 
 ```sql
-SELECT lg_code, city_name, ward_name, geometry
-FROM nlftp.boundary.municipality
+SELECT city_code, city_and_county, ward, geometry
+FROM nlftp.boundary.municipalities
 WHERE prefecture_code = '13';
 ```
 
@@ -160,30 +160,30 @@ WHERE prefecture_code = '13';
 ```sql
 SELECT s.station_name, s.operator,
        round(ST_Distance_Sphere(s.geometry, f.geometry)) AS meters
-FROM nlftp.railway.station AS s, nlftp.facility.public_facility AS f
+FROM nlftp.railway.stations AS s, nlftp.facility.public_facilities AS f
 WHERE f.facility_name = '日野市役所'
   AND ST_Distance_Sphere(s.geometry, f.geometry) < 2000
 ORDER BY meters;
 ```
 
-各行をどのファイルから作ったかを確認する（`source_sha256` を持つテーブル: boundary.municipality・facility.medical_institution・facility.school・facility.welfare・facility.public_facility・railway.station・terrain.elevation_slope_mesh・transit.bus_stop・water.lake）:
+各行をどのファイルから作ったかを確認する（`source_sha256` を持つテーブル: boundary.municipalities・facility.medical_institutions・facility.schools・facility.welfare_facilities・facility.public_facilities・railway.stations・terrain.elevation_slope_by_mesh_1km・transit.bus_stops・water.lakes）:
 
 ```sql
 SELECT s.station_name, f.url, f.page_url, f.retrieved_at
-FROM nlftp.railway.station AS s
+FROM nlftp.railway.stations AS s
 JOIN nlftp.railway.source_file AS f ON f.sha256 = s.source_sha256
 LIMIT 5;
 ```
 
 ハザードのテーブルの多くは、提供元がオープンデータとした地域だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含むので、各テーブルの説明で収録範囲を確認してください。空間 SQL の書き方は [地理データ(GEOMETRY)を扱う](docs/spatial.md) にあります。
 
-## airport.airport
+## airport.airports
 
 公共用空港・飛行場の区域、標点、ターミナルビルの位置。C28（令和3年版・2021年12月31日時点）の空港データ。2021年版以降の更新は反映されていない。1 行 = 1 空港（福岡空港の奈多地区のように、原典で別の標点を持つ区域は別の行）。
 
 - airport_id: 空港ID（標点の ID。C28_101 から「#」を除いたもの。原典の C28_000 は空港区域の面の部品ごとに枝番が付くため、標点を空港の単位にした）
 - airport_name: 空港名（C28_005）
-- municipality_code: 行政区域コード（C28_001。5 桁）
+- city_code: 行政区域コード（C28_001。5 桁）
 - airport_class_code: 空港種別コード（C28_003。1=拠点空港（会社管理）、2=拠点空港（国管理空港）、3=拠点空港（特定地方管理空港）、4=地方管理空港、5=その他の空港、6=共用空港）
 - airport_class: 空港種別
 - service_status: 供用中・休止中の区別（C28_004。令和3年版の値は供用中・休止中のみ）
@@ -203,11 +203,11 @@ LIMIT 5;
 - terminal_building_point: ターミナルビル位置（EPSG:6668 / JGD2011）
 - source_sha256: この行を読んだファイルの SHA-256（airport.source_file の sha256 に当たる）
 
-## airport.airport_traffic
+## airport.traffic_by_airport_annual
 
 空港ごとの 1日あたりの着陸回数と乗降客数。C28（令和3年版）の調査内容。1 行 = 1 空港 × 1 年。1 年間の合計を 365 で割った整数で、調査年は 1981〜2021 年だが空港によって調査のある年が違う。福岡空港（奈多地区）は福岡空港と同じ調査内容を指すため、同じ値が 2 空港に入る（空港をまたいで合計するときは二重に数えない）。
 
-- airport_id: 空港ID（airport.airport の airport_id）
+- airport_id: 空港ID（airport.airports の airport_id）
 - airport_name: 空港名
 - year: 調査年（C28_014。西暦）
 - landings_per_day: 1日あたりの着陸回数（C28_015）
@@ -217,33 +217,33 @@ LIMIT 5;
 
 国土数値情報ダウンロードサイトから取得した空港データの zip の一覧。1 行 = 1 ファイル。
 
-## boundary.prefecture
+## boundary.prefectures
 
 都道府県の行政区域境界ポリゴン。N03（令和7年）の行政区域データを都道府県単位で集約したもの。
 
 - prefecture_code: 都道府県コード（2桁）
-- prefecture_name: 都道府県名
+- prefecture: 都道府県名
 - geometry: 境界ポリゴン（EPSG:4612 / JGD2011）
 
-## boundary.municipality
+## boundary.municipalities
 
-市区町村の行政区域境界ポリゴン。N03（令和7年）の行政区域データを市区町村単位で集約したもの。同一自治体の飛び地等は ST_Union_Agg で統合済み。政令指定都市は区単位で収録され、行政区名を ward_name に持つ。
+市区町村の行政区域境界ポリゴン。N03（令和7年）の行政区域データを市区町村単位で集約したもの。同一自治体の飛び地等は ST_Union_Agg で統合済み。政令指定都市は区単位で収録され、行政区名を ward に持つ。
 
-- lg_code: 全国地方公共団体コード（5桁、都道府県2桁 + 市区町村3桁）
+- city_code: 全国地方公共団体コード（5桁、都道府県2桁 + 市区町村3桁）
 - prefecture_code: 都道府県コード（2桁）
-- prefecture_name: 都道府県名
-- county_name: 郡名
-- city_name: 市区町村名
-- ward_name: 行政区名（政令指定都市のみ。他は NULL）
+- prefecture: 都道府県名
+- county: 郡名
+- city_and_county: 市区町村名
+- ward: 行政区名（政令指定都市のみ。他は NULL）
 - geometry: 境界ポリゴン（EPSG:4612 / JGD2011）
 
-## boundary.municipality_history
+## boundary.municipalities_history
 
-市区町村境界の各年版。N03 の 2015〜2025 年（各年 1 月 1 日時点）の行政区域データを、年ごとに boundary.municipality と同じ手順で市区町村単位にまとめたもの。1 行 = 1 年の 1 市区町村。政令指定都市は区単位。
+市区町村境界の各年版。N03 の 2015〜2025 年（各年 1 月 1 日時点）の行政区域データを、年ごとに boundary.municipalities と同じ手順で市区町村単位にまとめたもの。1 行 = 1 年の 1 市区町村。政令指定都市は区単位。
 
 - year・reference_date: 年と基準日（その年の 1 月 1 日）
-- lg_code: その年の全国地方公共団体コード
-- prefecture_code・prefecture_name・county_name・city_name・ward_name: boundary.municipality と同じ（年による N03 の名称の持ち方の違いはそろえてある）
+- city_code: その年の全国地方公共団体コード
+- prefecture_code・prefecture・county・city_and_county・ward: boundary.municipalities と同じ（年による N03 の名称の持ち方の違いはそろえてある）
 - geometry: 境界ポリゴン（EPSG:4612 / JGD2011）
 - source_url・source_sha256: 行を作った zip ファイルの URL と SHA-256（boundary.source_file には載せない）
 
@@ -252,31 +252,31 @@ LIMIT 5;
 ```sql
 -- 2015 年と 2025 年で、市区町村の数を比べる
 SELECT year, count(*) AS cities
-FROM nlftp.boundary.municipality_history
+FROM nlftp.boundary.municipalities_history
 WHERE year IN (2015, 2025)
 GROUP BY year;
 ```
 
-## boundary.designated_city
+## boundary.municipalities_wards_merged
 
-市区町村境界（政令指定都市の区を市レベルに統合）。municipality モデルから政令指定都市の区を ST_Union_Agg で結合し、市単位の境界として出力する。区コードから市コードへのマッピングは、デジタル庁「アドレス・ベース・レジストリ（市区町村マスタデータ）」を加工して作成。東京23区（特別区）は独立した地方公共団体のため統合しない。
+市区町村境界（政令指定都市の区を市レベルに統合）。boundary.municipalities から政令指定都市の区を ST_Union_Agg で結合し、市単位の境界として出力する。区コードから市コードへのマッピングは、デジタル庁「アドレス・ベース・レジストリ（市区町村マスタデータ）」を加工して作成。東京23区（特別区）は独立した地方公共団体のため統合しない。
 
-- lg_code: 全国地方公共団体コード（5桁、政令指定都市は市レベルのコード）
+- city_code: 全国地方公共団体コード（5桁、政令指定都市は市レベルのコード）
 - prefecture_code: 都道府県コード
-- prefecture_name: 都道府県名
-- county_name: 郡名
-- city_name: 市区町村名
+- prefecture: 都道府県名
+- county: 郡名
+- city_and_county: 市区町村名
 - geometry: 境界ポリゴン（EPSG:4612 / JGD2011）
 
-## boundary.did
+## boundary.densely_inhabited_districts
 
 人口集中地区（DID）の区域ポリゴン。A16（令和2年国勢調査）の人口集中地区データ。人口密度 4,000人/km² 以上の基本単位区が市区町村内で隣接し、人口 5,000人以上になる地域で、「市街地かどうか」を面で表す公式の区域。行政区域コードで境界・人口・統計データと結合できる。
 
 - did_code: 人口集中地区コード（A16_001。7桁 = 行政区域コード5桁 + 人口集中地区符号2桁。この表で一意）
-- lg_code: 全国地方公共団体コード（A16_002。5桁。2020年時点）
+- city_code: 全国地方公共団体コード（A16_002。5桁。2020年時点）
 - prefecture_code: 都道府県コード（行政区域コードの先頭2桁）
-- prefecture_name: 都道府県名
-- municipality_name: 市区町村名（A16_003。政令指定都市は区まで）
+- prefecture: 都道府県名
+- city_and_county: 市区町村名（A16_003。政令指定都市は区まで）
 - did_number: 人口集中地区符号（A16_004。同じ市区町村に複数の地区がある場合に人口の多い順に振られる番号。1 か所だけなら 1）
 - population: 人口（A16_005）
 - area_km2: 面積（A16_006。km²）
@@ -293,23 +293,23 @@ GROUP BY year;
 
 ### 人口集中地区データの注意点
 
-1 行 = 1 地区で、地区が飛び地に分かれる分は 1 行のマルチポリゴンにまとまっている。同じ市区町村に複数の地区が設定されることがあり（最多は豊田市と神戸市北区の 9 地区）、その場合は人口の多い順に符号が振られた別々の行になる。一意なのは did_code で、lg_code は重複する。市区町村単位で見るときは lg_code で集約する。
+1 行 = 1 地区で、地区が飛び地に分かれる分は 1 行のマルチポリゴンにまとまっている。同じ市区町村に複数の地区が設定されることがあり（最多は豊田市と神戸市北区の 9 地区）、その場合は人口の多い順に符号が振られた別々の行になる。一意なのは did_code で、city_code は重複する。市区町村単位で見るときは city_code で集約する。
 
 人口集中地区が設定されていない市区町村は行そのものが無い。地区があるのは 969 市区町村（政令指定都市は区単位）で、行政区域データ（令和7年版）の 1,898 に対しておよそ半分。
 
-population_share_pct / area_share_pct は当該地区の人口・面積を市区町村の人口・面積で除した値なので、市区町村に複数の地区があるときは地区ごとの割合になる。市区町村の DID 人口比率を出すなら lg_code で合計する。
+population_share_pct / area_share_pct は当該地区の人口・面積を市区町村の人口・面積で除した値なので、市区町村に複数の地区があるときは地区ごとの割合になる。市区町村の DID 人口比率を出すなら city_code で合計する。
 
 previous_population / previous_area_km2 は前回国勢調査（2015年）時点の値で、前回は人口集中地区でなかった地区などは NULL（人口 82 地区・面積 73 地区。面積だけが欠測の地区も 1 件ある）。原典では欠測値が -99999 で入っているのを NULL に直している。
 
-行政区域コードは2020年時点の5桁（チェックディジット無し）。その後の廃置分合は反映されていないため、municipality（令和7年版）と結合すると 969 市区町村のうち 6（2024年に再編された浜松市の旧区）が一致しない。
+行政区域コードは2020年時点の5桁（チェックディジット無し）。その後の廃置分合は反映されていないため、boundary.municipalities（令和7年版）と結合すると 969 市区町村のうち 6（2024年に再編された浜松市の旧区）が一致しない。
 
-## population.future_population_municipality
+## population.future_population_by_city
 
 市区町村別の将来推計人口（2020〜2070年、5年ごと）。1kmメッシュ別将来推計人口を市区町村コード（SHICODE）で集計したもの。複数市区町村にまたがるメッシュの人口は該当市区町村へ均等按分して集計する。政令指定都市は区単位のコードで収録される。
 
 - city_code: 市区町村コード（5桁。政令指定都市は区単位）
 - prefecture_code: 都道府県コード（2桁）
-- prefecture_name / county_name / city_name / ward_name: 都道府県名・郡名・市区町村名・行政区名（行政区名は政令指定都市のみ、他は NULL）
+- prefecture / county / city_and_county / ward: 都道府県名・郡名・市区町村名・行政区名（行政区名は政令指定都市のみ、他は NULL）
 - population_2020 〜 population_2070: 推計年次別の総人口（人、2020〜2070年の5年ごと）
 - growth_rate_2025_2035 / growth_rate_2025_2050: 人口増減率（%。2025年比）
 - elderly_ratio_2025 / elderly_ratio_2050: 高齢化率（65歳以上人口の割合、%）
@@ -318,11 +318,11 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 推計値は総務省「令和2年国勢調査」と国立社会保障・人口問題研究所「日本の地域別将来推計人口（令和5年推計）」に基づく。
 
-## population.future_population_mesh
+## population.future_population_by_mesh_1km
 
 1kmメッシュ単位の将来推計人口。地図ヒートマップ用。
 
-- mesh_id: メッシュコード（基準地域メッシュ、1km四方）
+- mesh_code: メッシュコード（基準地域メッシュ、1km四方）
 - city_code: 市区町村コード（複数市区町村にまたがるメッシュは "_" 連結）
 - population_2025 / population_2035 / population_2050: 推計年次別の総人口（人）
 - growth_rate_2025_2050: 人口増減率（%。2025年比）
@@ -331,37 +331,37 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 国土数値情報「1kmメッシュ別将来推計人口（R6国政局推計）」。推計値は総務省「令和2年国勢調査」と国立社会保障・人口問題研究所「日本の地域別将来推計人口（令和5年推計）」に基づく。
 
-## population.future_population_mesh_500m
+## population.future_population_by_mesh_500m
 
 500mメッシュ単位の将来推計人口。1kmメッシュでは粗すぎる商圏分析や按分の用途向け。
 
-- mesh_id: メッシュコード（2分の1地域メッシュ、500m四方の9桁）
+- mesh_code: メッシュコード（2分の1地域メッシュ、500m四方の9桁）
 - city_code: 市区町村コード（複数市区町村にまたがるメッシュは "_" 連結）
 - population_2025 / population_2035 / population_2050: 推計年次別の総人口（人）
 - growth_rate_2025_2050: 人口増減率（%。2025年比）
 - elderly_ratio_2025 / elderly_ratio_2050: 高齢化率（%）
 - geometry: メッシュポリゴン（EPSG:6668 / JGD2011）
 
-466,792 行。mesh_id の先頭8桁が future_population_mesh の mesh_id と一致するので、粒度をまたぐ結合はこの桁で行う。
+466,792 行。mesh_code の先頭8桁が future_population_by_mesh_1km の mesh_code と一致するので、粒度をまたぐ結合はこの桁で行う。
 
-メッシュコードは一意ではない。都府県境をまたぐメッシュは県ごとに行が分かれ、それぞれの県の分だけを持つ（1kmで895・500mで897メッシュ）。市区町村ごとの合計は粒度をまたいで一致しない。複数市区町村にまたがるメッシュの city_code が "_" 連結になり、どのメッシュがまたぐかが粒度で変わるため。市区町村単位の値は future_population_municipality を使う。
+メッシュコードは一意ではない。都府県境をまたぐメッシュは県ごとに行が分かれ、それぞれの県の分だけを持つ（1kmで895・500mで897メッシュ）。市区町村ごとの合計は粒度をまたいで一致しない。複数市区町村にまたがるメッシュの city_code が "_" 連結になり、どのメッシュがまたぐかが粒度で変わるため。市区町村単位の値は future_population_by_city を使う。
 
 人口の少ないメッシュは原典で秘匿処理の対象になり、65歳以上人口が近隣のメッシュへ移される。総人口は秘匿処理前の値（PTN）を収録しているのに対し、高齢化率の分子となる65歳以上人口（PTC）は秘匿処理後の値なので、メッシュ単位の高齢化率は秘匿された側で低く、移された先で高く出る。elderly_ratio_2025 が 0 になる行（population_2025 は正）は1kmで5.0%・500mで9.6%、100 を超える行は1kmで0.5%・500mで1.2%ある。人口の多いメッシュでも起きるため（500mの100超えのうち335行は population_2025 が10以上、最大100.1）、人口での足切りでは取り除けない。高齢化率はメッシュ単位で読まず、対象範囲を総人口で重み付けして平均する（`sum(population_2025 * elderly_ratio_2025) / sum(population_2025)`）。合計すれば移された分が戻り、都道府県単位の高齢化率は1kmメッシュ版と小数第3位まで一致する。
 
 国土数値情報「500mメッシュ別将来推計人口（R6国政局推計）」。推計値は総務省「令和2年国勢調査」と国立社会保障・人口問題研究所「日本の地域別将来推計人口（令和5年推計）」に基づく。
 
-## population.future_population_mesh_250m
+## population.future_population_by_mesh_250m
 
 250mメッシュ単位の将来推計人口。駅前や商店街など、500mメッシュでも粗い範囲の人口を見る用途向け。
 
-- mesh_id: メッシュコード（4分の1地域メッシュ、250m四方の10桁）
+- mesh_code: メッシュコード（4分の1地域メッシュ、250m四方の10桁）
 - city_code: 市区町村コード（5桁）
 - population_2025 / population_2035 / population_2050: 推計年次別の総人口（人）
 - growth_rate_2025_2050: 人口増減率（%。2025年比）
 - elderly_ratio_2025 / elderly_ratio_2050: 高齢化率（%）
 - geometry: メッシュポリゴン（EPSG:6668 / JGD2011）
 
-1,163,495 行。mesh_id の先頭9桁が future_population_mesh_500m の、先頭8桁が future_population_mesh の mesh_id と一致する。population_2025 の全国合計は1kmメッシュ版と同じ 123,262,450 人。
+1,163,495 行。mesh_code の先頭9桁が future_population_by_mesh_500m の、先頭8桁が future_population_by_mesh_1km の mesh_code と一致する。population_2025 の全国合計は1kmメッシュ版と同じ 123,262,450 人。
 
 1kmメッシュ・500mメッシュと違い、city_code は "_" 連結にならず、どのメッシュにも市区町村が1つだけ入る。メッシュコードは一意ではなく、都府県境をまたぐ 865 メッシュは県ごとに行が分かれる。
 
@@ -369,7 +369,7 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 国土数値情報「250mメッシュ別将来推計人口（R6国政局推計）」。推計値は総務省「令和2年国勢調査」と国立社会保障・人口問題研究所「日本の地域別将来推計人口（令和5年推計）」に基づく。
 
-## railway.railway_line
+## railway.lines
 
 鉄道路線（路線名・運営会社・鉄道区分単位）のラインジオメトリ。N02（令和6年）の路線区間を路線単位に ST_Union_Agg で集約したもの。
 
@@ -381,7 +381,7 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 - operator: 運営会社
 - geometry: 路線ライン（EPSG:6668 / JGD2011）
 
-## railway.station
+## railway.stations
 
 駅の代表点（ポイント）。N02（令和6年）の駅データ。駅は元データでは軌道区間のラインで表現されるため、その重心を代表点とした。同一駅が複数路線に属する場合は路線ごとに行が分かれる。
 
@@ -396,11 +396,11 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 - station_group_code: 駅グループコード（N02_005g。乗換可能な同一駅グループを束ねるコード）
 - geometry: 駅ポイント（EPSG:6668 / JGD2011。軌道区間ラインの重心）
 
-## railway.station_passenger
+## railway.passengers_by_station_annual
 
-駅ごとの1日あたり乗降客数（2011〜2024年度）。S12（2024年度版）の駅別乗降客数データ。原典は 1 行に全年度を横持ちで持つが、1 行 = 駅 × 年度に正規化した。ジオメトリは station と同じく軌道区間ラインの重心を代表点とする。
+駅ごとの1日あたり乗降客数（2011〜2024年度）。S12（2024年度版）の駅別乗降客数データ。原典は 1 行に全年度を横持ちで持つが、1 行 = 駅 × 年度に正規化した。ジオメトリは railway.stations と同じく軌道区間ラインの重心を代表点とする。
 
-- station_code: 駅コード（S12_001c。station テーブルの station_code と同じ体系）
+- station_code: 駅コード（S12_001c。railway.stations テーブルの station_code と同じ体系）
 - station_group_code: 駅グループコード（S12_001g。300m以内かつ同名の駅を束ねるコード）
 - station_name: 駅名
 - operator: 運営会社
@@ -420,11 +420,11 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 複数路線が乗り入れる駅は路線ごとに行が分かれ、乗降客数はそのうち 1 行にだけ記載される。駅としての合計は `station_group_code` で集約して出す。原典は記載の無い年度に 0 を入れているが、0 人ではなく「この行には記録が無い」の意味なので、当該路線駅に記載があり（重複コード 1）かつデータ有（データ有無コード 1）の年度以外は `passenger_count` を NULL にしている。理由は 2 つのコード列から読める。
 
-北海道旅客鉄道・東日本旅客鉄道の無人駅は原典に情報が無く、九州旅客鉄道は乗降客数上位300駅以外が非公開のため、これらは値が入らない。廃止された駅も乗降客数側には残るので、`station_code` で station と結合すると数十行は結合先が無い。
+北海道旅客鉄道・東日本旅客鉄道の無人駅は原典に情報が無く、九州旅客鉄道は乗降客数上位300駅以外が非公開のため、これらは値が入らない。廃止された駅も乗降客数側には残るので、`station_code` で railway.stations と結合すると数十行は結合先が無い。
 
 国土数値情報 S12（2024年度版）を年度の縦持ちに正規化し、駅の代表点（ポイント）を持たせた。乗降客数は各鉄道事業者が独自に算出した値で、統一的な基準に基づくものではない。データが無い年度・非公開の年度・まだ駅が無かった年度は乗降客数が NULL になる。
 
-## transit.bus_stop
+## transit.bus_stops
 
 バス停留所の位置（ポイント）。P11（第3.0版・令和4年度）のバス停留所データ。民間路線バス・公営路線バス・コミュニティバスが対象で、高速バス・デマンドバス・貸切バス・スクールバスは含まない。同一道路上にある同一事業者・同一名称の停留所は原典の時点で統合されている。
 
@@ -440,7 +440,7 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 原典は 1 つのバス停に紐づく系統を P11_003_01〜35 / P11_004_01〜35 の 35 組に分けて持ち、1 組の中でも系統をカンマ区切りで詰め込んでいる（24 件で次の組に送られる）。本データセットでは 35 組を順に連結して 1 つの系統リストに戻している。系統名と区分コードは同じ位置で対応する。
 
-## transit.bus_route
+## transit.bus_routes
 
 バス路線の経路（ライン）。N07（令和4年度）のバスルートデータ。民間路線バス・公営路線バス・コミュニティバスが対象。
 
@@ -449,7 +449,7 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 原典が経路を細かい区間に分けて持つため 1 行 = 1 区間になる。事業者ごとに 1 本の経路として見るには `ST_Union_Agg` で集約する。令和4年度版の属性は事業者名と備考のみで、備考は全件が空のため収録していない。旧版（平成23年度）にあった系統名・平日／土曜／日祝の運行頻度は令和4年度版には無く、便数の分析には使えない。
 
-## facility.medical_institution
+## facility.medical_institutions
 
 医療機関の位置（ポイント）。P04（第3.0版・令和2年）の医療機関データ。全国の病院・診療所・歯科診療所の名称・所在地・診療科目・病床数・開設者分類を収録する。
 
@@ -465,11 +465,11 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 - disaster_base_hospital: 災害拠点病院（P04_010。基幹災害拠点病院／地域災害拠点病院／指定なし）
 - geometry: 医療機関ポイント（EPSG:6668 / JGD2011）
 
-## facility.school
+## facility.schools
 
 学校の位置（ポイント）。P29（第2.0版・令和3年）の学校データ。全国の小学校・中学校・高等学校・大学・幼稚園・特別支援学校・認定こども園・専修学校等の名称・所在地・学校分類・管理者を収録する。行政区域コードで人口・統計データと結合できる。
 
-- admin_code: 行政区域コード（P29_001。都道府県コードと市区町村コードからなる）
+- city_code: 行政区域コード（P29_001。都道府県コードと市区町村コードからなる）
 - school_code: 学校コード（P29_002。全国の学校に設定された固有コード）
 - school_class_code: 学校分類コード（P29_003。小学校=16001、中学校=16002、中等教育学校=16003、高等学校=16004、高等専門学校=16005、短期大学=16006、大学=16007、幼稚園=16011、特別支援学校=16012、認定こども園=16013、義務教育学校=16014、各種学校=16015、専修学校=16016）
 - school_class: 学校分類
@@ -481,9 +481,9 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 - school_status: 休校区分
 - geometry: 学校ポイント（EPSG:6668 / JGD2011）
 
-## hazard.flood_inundation
+## hazard.flood_inundation_areas
 
-洪水浸水想定区域（河川単位・想定最大規模）のポリゴン。A31a（2025年度）のうち想定最大規模（L2）の浸水区域を収録する（計画規模は含まない。浸水継続時間は flood_duration、家屋倒壊等氾濫想定区域は flood_collapse_area）。河川ごとに浸水深ランク別のポリゴンを持つ。
+洪水浸水想定区域（河川単位・想定最大規模）のポリゴン。A31a（2025年度）のうち想定最大規模（L2）の浸水区域を収録する（計画規模は含まない。浸水継続時間は flood_duration_areas、家屋倒壊等氾濫想定区域は flood_collapse_areas）。河川ごとに浸水深ランク別のポリゴンを持つ。
 
 - region_code: 地域コード（ダウンロード単位。都道府県コード 01〜47 または地方整備局等コード 81〜。8x 系は国管理河川）
 - river_code: 河川番号（A31a_201。水系と河川を識別する10桁のコード）
@@ -498,52 +498,52 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 
 ```sql
 SELECT river_name, depth_label
-FROM nlftp.hazard.flood_inundation
+FROM nlftp.hazard.flood_inundation_areas
 WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
   AND ST_Contains(geometry, ST_Point(140.47, 36.37))
 ```
 
 2021年度以降版のライセンスは CC BY 4.0。
 
-## hazard.flood_duration
+## hazard.flood_duration_areas
 
 洪水浸水想定区域（河川単位）の浸水継続時間のポリゴン。A31a（2025年度）の浸水継続時間を収録する。浸水継続時間は、想定最大規模の降雨で浸水深が 0.5m に達してから 0.5m を下回るまでの時間。河川ごとに継続時間ランク別のポリゴンを持つ。
 
-- region_code・river_code・river_name・admin_name: flood_inundation と同じ
+- region_code・river_code・river_name・admin_name: flood_inundation_areas と同じ
 - duration_rank: 浸水継続時間ランク（A31a_305。1=12時間未満、2=12時間以上24時間未満、3=24時間以上72時間未満、4=72時間以上168時間未満、5=168時間以上336時間未満、6=336時間以上672時間未満、7=672時間以上）
 - duration_label: 浸水継続時間の日本語ラベル
 - xmin・ymin・xmax・ymax: ポリゴンの外接矩形の経度・緯度の範囲
 - geometry: 浸水継続時間ポリゴン（EPSG:6668 / JGD2011）
 
-河川ごとのポリゴンなので同じ場所が複数の河川で重なる。地点の継続時間を 1 つにするときは、重なった行の duration_rank の最大値を取る。使い方は flood_inundation と同じで、範囲の列と `ST_Contains` を一緒に指定する。
+河川ごとのポリゴンなので同じ場所が複数の河川で重なる。地点の継続時間を 1 つにするときは、重なった行の duration_rank の最大値を取る。使い方は flood_inundation_areas と同じで、範囲の列と `ST_Contains` を一緒に指定する。
 
-## hazard.flood_collapse_area
+## hazard.flood_collapse_areas
 
 家屋倒壊等氾濫想定区域のポリゴン。A31a（2025年度）の氾濫流と河岸侵食を収録する。想定最大規模の降雨で家屋が倒壊・流失するおそれのある区域。
 
-- region_code・river_code・river_name・admin_name: flood_inundation と同じ
+- region_code・river_code・river_name・admin_name: flood_inundation_areas と同じ
 - hazard_class: 危険区域区分（A31a_405。1=氾濫流、2=河岸侵食）
 - hazard_label: 危険区域区分の日本語ラベル
 - xmin・ymin・xmax・ymax: ポリゴンの外接矩形の経度・緯度の範囲
 - geometry: 家屋倒壊等氾濫想定区域ポリゴン（EPSG:6668 / JGD2011）
 
-氾濫流は氾濫した水の流れの力、河岸侵食は川岸が削られることで家屋が倒壊するおそれのある区域。使い方は flood_inundation と同じ。
+氾濫流は氾濫した水の流れの力、河岸侵食は川岸が削られることで家屋が倒壊するおそれのある区域。使い方は flood_inundation_areas と同じ。
 
-## hazard.pluvial_flood_inundation
+## hazard.pluvial_flood_inundation_areas
 
 雨水出水（内水）浸水想定区域のポリゴン。A51（2025年度版）の雨水出水（内水）浸水想定区域データ。水防法に基づいて市町村等が設定した、下水道や水路が雨水を捌ききれずに溢れる内水氾濫の浸水域を浸水深の区分ごとに収録する。
 
 - prefecture_code: 都道府県コード（A51_002。2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- admin_code: 行政区域コード（A51_004。5桁。チェックディジット無し）
-- municipality_name: 市区町村名（A51_003）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- city_code: 行政区域コード（A51_004。5桁。チェックディジット無し）
+- city_and_county: 市区町村名（A51_003）
 - data_year: 整備年度（原典資料が整備された年度。市区町村ごとに異なる）
 - depth_label: 浸水深の区分（A51_005。「0.3m未満」「0.3m以上0.5m未満」などの表記）
 - depth_min_m: 浸水深の下限（m。区分から読み取った値。下限の無い区分は NULL）
 - depth_max_m: 浸水深の上限（m。区分から読み取った値。上限の無い区分は NULL）
 - geometry: 浸水想定区域ポリゴン（EPSG:6668 / JGD2011）
 
-河川の氾濫による flood_inundation とは原因が違う。都市部では内水氾濫のほうが被害の主因になることがあり、洪水浸水想定区域だけを見ると浸水しないと読めてしまう場所が埋まる。両方を重ねて読む。
+河川の氾濫による flood_inundation_areas とは原因が違う。都市部では内水氾濫のほうが被害の主因になることがあり、洪水浸水想定区域だけを見ると浸水しないと読めてしまう場所が埋まる。両方を重ねて読む。
 
 収録範囲は、水防法に基づく指定を受けた区域と、指定前でも想定最大規模降雨の内水浸水想定区域図を作成・公表している範囲に限られる。2025年度版で 22 都道府県・28 市区町村。区域の無い市区町村は値が NULL の行ではなく行そのものが存在せず、それは「浸水しない」ではなく「まだ想定図が作られていない」場合を含む。全国を網羅したデータではない。
 
@@ -553,7 +553,7 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 収録範囲: 区域を設定するのは市町村等なので、収録の単位も市区町村になる。
 
-## hazard.multi_stage_flood_inundation
+## hazard.multi_stage_flood_inundation_areas
 
 降雨規模ごとの浸水想定のポリゴン。A53（2025年度版）の多段階浸水想定データ。河川管理者が作成した多段階の浸水想定図を、降雨規模ごとに浸水深の区分で収録する。
 
@@ -571,7 +571,7 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 - depth_max_m: 浸水深の上限（m。6段階の区分から読み取った値。上限の無い「20m以上」は NULL）
 - geometry: 浸水想定区域ポリゴン（EPSG:6668 / JGD2011）
 
-想定最大規模の降雨だけを対象にする flood_inundation とは対象の降雨規模が違う。1 行 = 対象区間 × 降雨規模 × 浸水深の区分（385万0088行）で、同じ場所が降雨規模の数だけ重なって入るため、浸水面積や件数を出すときは降雨規模を 1 つに絞る。
+想定最大規模の降雨だけを対象にする flood_inundation_areas とは対象の降雨規模が違う。1 行 = 対象区間 × 降雨規模 × 浸水深の区分（385万0088行）で、同じ場所が降雨規模の数だけ重なって入るため、浸水面積や件数を出すときは降雨規模を 1 つに絞る。
 
 収録される降雨規模は対象区間ごとに違う。計画規模は区間によって 1/150 か 1/200 のどちらか一方で、両方を持つ区間は無い。2025年度版では 105 の対象区間のうち計画規模が入るのは 37 区間（1/150 が 32・1/200 が 5）、1/10 が入るのは 74 区間。降雨規模をまたいで比べるときは、両方の規模を持つ区間に絞る。
 
@@ -579,7 +579,7 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 水系コードは対象区間で一意にならない。淀川水系のように 1 つの水系が（桂川）（木津川上流）（木津川下流）（猪名川）へ分かれることがあり、区間名は水系名のかっこ書きに入る（89 の水系コードのうち 11 が複数の区間に分かれる）。区間を数えるときは水系名まで含めて集約する。
 
-浸水深は3段階と6段階の2系統のランクで入る。6段階は3段階の 3m 以上を 3m以上5m未満・5m以上10m未満・10m以上20m未満・20m以上へ分けたもので、0.5m と 3m の区切りは両者で同じ。6段階の区切りは flood_inundation の浸水深ランクと同じで、ラベルの表記も揃えてある。
+浸水深は3段階と6段階の2系統のランクで入る。6段階は3段階の 3m 以上を 3m以上5m未満・5m以上10m未満・10m以上20m未満・20m以上へ分けたもので、0.5m と 3m の区切りは両者で同じ。6段階の区切りは flood_inundation_areas の浸水深ランクと同じで、ラベルの表記も揃えてある。
 
 整備年度は対象区間ごとに違う。石狩川（下流）水系のように、後の年度で降雨規模が追加されて 1 つの区間に複数の整備年度が並ぶことがある。
 
@@ -593,12 +593,12 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 整備年度（data_year）は対象区間ごとに違う（2023年度 229万2463行・2024年度97万0027行・2025年度 58万7598行）。
 
-## hazard.tsunami_inundation
+## hazard.tsunami_inundation_areas
 
 津波浸水想定区域のポリゴン。A40（第2.1版）の津波浸水想定データ。津波防災地域づくり法に基づいて都道府県が設定した、最大クラスの津波が悪条件下で発生した場合の浸水域を浸水深の区分ごとに収録する。
 
 - prefecture_code: 都道府県コード（A40_002。2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
 - data_year: 整備年度（原典資料が整備された年度。同じ都道府県が複数の年度に分かれることがある）
 - depth_label: 浸水深の区分（A40_003。各都道府県の報告書等に記載されたランク区分の表記そのまま）
 - depth_min_m: 浸水深の下限（m。区分から読み取った値。下限の無い区分は NULL）
@@ -613,12 +613,12 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 区域の外が「浸水しない」ことを意味するわけではなく、実際の津波がこの想定より大きくなる場合もある。避難の判断には自治体の最新の情報を使う。
 
-## hazard.landslide_hazard_area
+## hazard.landslide_hazard_areas
 
 土砂災害警戒区域・土砂災害特別警戒区域のポリゴン。A33（2025年度版）の土砂災害警戒区域データ。土砂災害防止法第7条に基づいて都道府県が指定した区域を、現象の種類ごとに収録する。京都府を除く46都道府県を収録する（京都府は商用利用不可のため）。
 
 - prefecture_code: 都道府県コード（A33_003。区域を指定した都道府県の2桁コード）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
 - phenomenon_code: 現象種別コード（A33_001。1=急傾斜地の崩壊、2=土石流、3=地滑り）
 - phenomenon: 現象の種類
 - zone_code: 区域コード（A33_002。1=警戒区域（指定済）、2=特別警戒区域（指定済）、3=警戒区域（指定前）、4=特別警戒区域（指定前））
@@ -641,14 +641,14 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 国土数値情報 A33（2025年度版、データ基準日 2025年8月1日）が元データ。
 
-## hazard.steep_slope_hazard_zone
+## hazard.steep_slope_hazard_zones
 
 急傾斜地崩壊危険区域のポリゴン。A47（2021年度）の急傾斜地崩壊危険区域データ。急傾斜地法第3条に基づいて都道府県知事が指定した区域で、区域内では切土・盛土・立木の伐採などが知事の許可を要する。
 
 - prefecture_code: 都道府県コード（A47_001。区域を指定した都道府県の2桁コード）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- municipality_code: 市町村コード（A47_002。5桁。複数の市区町村にまたがる区域は代表の1つ。未記載の区域（385行）は NULL）
-- municipality_name: 市町村名（A47_003。複数の市区町村にまたがる区域は半角カンマ区切り。未記載の区域は NULL）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- city_code: 市町村コード（A47_002。5桁。複数の市区町村にまたがる区域は代表の1つ。未記載の区域（385行）は NULL）
+- city_and_county: 市町村名（A47_003。複数の市区町村にまたがる区域は半角カンマ区切り。未記載の区域は NULL）
 - zone_name: 区域名（A47_004。5都道府県では提供元の注記「*R3確認済(不明)」が名称に入る）
 - address: 所在地（A47_005。「住所」「市町村名」等が公示された所在地）
 - notice_date: 公示年月日（A47_006。不明な区域は NULL）
@@ -656,11 +656,11 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 - designated_area_ha: 指定面積（ha）（A47_008。未記載の区域は NULL）
 - geometry: 区域ポリゴン（EPSG:6668 / JGD2011）
 
-土砂災害警戒区域（landslide_hazard_area）とは根拠法が違う。土砂災害警戒区域は土砂災害防止法に基づく警戒避難体制のための区域で、急傾斜地崩壊危険区域は行為の制限を伴う区域。同じ斜面が両方に入ることも、片方だけに入ることもある。
+土砂災害警戒区域（landslide_hazard_areas）とは根拠法が違う。土砂災害警戒区域は土砂災害防止法に基づく警戒避難体制のための区域で、急傾斜地崩壊危険区域は行為の制限を伴う区域。同じ斜面が両方に入ることも、片方だけに入ることもある。
 
 収録範囲は「オープンデータにて公開」とされた23都道府県に限られる。条件付き公開の14県は収録しない。非公開の3県と区域を整備していない7県は提供元から配布されていない。
 
-1 行 = 1 ポリゴンで、1 つの区域が複数のポリゴンに分かれることがある。区域名は都道府県内で一意にならないため、区域を数えるときは prefecture_code・municipality_code・zone_name・notice_date・notice_number で集約する（岩手県を除く 16,836 ポリゴンに対して 15,373 区域）。岩手県の 277 行はこのキーが全行同じ値になるので、区域としては分けられない。
+1 行 = 1 ポリゴンで、1 つの区域が複数のポリゴンに分かれることがある。区域名は都道府県内で一意にならないため、区域を数えるときは prefecture_code・city_code・zone_name・notice_date・notice_number で集約する（岩手県を除く 16,836 ポリゴンに対して 15,373 区域）。岩手県の 277 行はこのキーが全行同じ値になるので、区域としては分けられない。
 
 指定面積は区域全体の値で、区域が複数のポリゴンに分かれているとその値が各行に繰り返し入る。行のまま合計すると分かれている区域を二重に数えるので、上と同じキーで集約してから合計する。9都道府県（岩手・栃木・埼玉・長野・岐阜・静岡・滋賀・徳島・鹿児島）は全行で未記載なので、合計しても収録範囲の面積にはならない。和歌山県には指定面積がポリゴンの面積の1万倍前後になる行が数十件あり、面積の大きい側の外れ値は原典の誤りとして扱う。
 
@@ -670,14 +670,14 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 全国を網羅したデータではないので、県をまたいだ比較や件数の合計を出すときは収録されている都道府県を先に確認する。
 
-## hazard.landslide_prevention_zone
+## hazard.landslide_prevention_zones
 
 地すべり防止区域のポリゴン。A46（2021年度）の地すべり防止区域データ。地すべり等防止法第3条に基づいて主務大臣が指定した区域で、区域内では地下水を増やす行為・のり切・切土・ため池や用排水路の新築などが都道府県知事の許可を要する。
 
 - prefecture_code: 都道府県コード（A46_001。区域を指定した都道府県の2桁コード）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- municipality_code: 行政コード（A46_002。5桁。未記載の区域（108行）は NULL）
-- municipality_name: 市町村名（A46_003。現在の所在地となる市町村名。未記載の区域は NULL）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- city_code: 行政コード（A46_002。5桁。未記載の区域（108行）は NULL）
+- city_and_county: 市町村名（A46_003。現在の所在地となる市町村名。未記載の区域は NULL）
 - zone_name: 区域名（A46_004。名称が提供元の注記だけになっている行がある（「※」85行・「*R3確認済(不明)」17行）。実名の頭に「※」が付く行が別に8行ある）
 - address: 所在地（A46_005。「住所」「市町村名」等が告示された所在地。未記載の区域（108行）は NULL）
 - notice_date: 告示年月日（A46_006。不明な区域（323行）は NULL）
@@ -688,11 +688,11 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 所管省庁が3つに分かれる。宅地や河川の地すべりは国土交通省、農地の地すべりは農林水産省農村振興局、森林の地すべりは林野庁が所管し、同じ都道府県の中に3者の区域が並ぶ（国土交通省 3,114・農林水産省農村振興局 1,201・林野庁 1,483 ポリゴン）。
 
-急傾斜地崩壊危険区域（steep_slope_hazard_zone）・砂防指定地（sabo_designated_area）とは根拠法が違う。地すべり防止区域は地すべり等防止法、急傾斜地崩壊危険区域は急傾斜地法、砂防指定地は砂防法で、3つ合わせて砂防三法と呼ばれる。同じ斜面が複数の区域に入ることも、1つだけに入ることもある。
+急傾斜地崩壊危険区域（steep_slope_hazard_zones）・砂防指定地（sabo_designated_areas）とは根拠法が違う。地すべり防止区域は地すべり等防止法、急傾斜地崩壊危険区域は急傾斜地法、砂防指定地は砂防法で、3つ合わせて砂防三法と呼ばれる。同じ斜面が複数の区域に入ることも、1つだけに入ることもある。
 
 収録範囲は「オープンデータにて公開」とされた79の組み合わせ（43都道府県）に限られる。都道府県の単位では欠けが分からないので、ある県の区域が全部入っているとは限らない。北海道は国土交通省の区域だけが入り、農林水産省農村振興局（非公開）・林野庁（条件付き公開）の区域は入らない。3つの所管省庁すべてがオープンデータなのは10都道府県だけで、2つが16、1つが17。条件付き公開の26組は収録しない。非公開の9組と区域を整備していない27組は提供元から配布されていない。千葉県・東京都・福井県・香川県はオープンデータの組み合わせが無いので行が無い。
 
-1 行 = 1 ポリゴンで、1 つの区域が複数のポリゴンに分かれることがある。区域名は都道府県内で一意にならないため、区域を数えるときは prefecture_code・competent_agency・municipality_code・zone_name・notice_date・notice_number で集約する（5,798 ポリゴンに対して 5,689 区域）。
+1 行 = 1 ポリゴンで、1 つの区域が複数のポリゴンに分かれることがある。区域名は都道府県内で一意にならないため、区域を数えるときは prefecture_code・competent_agency・city_code・zone_name・notice_date・notice_number で集約する（5,798 ポリゴンに対して 5,689 区域）。
 
 指定面積は区域全体の値で、区域が複数のポリゴンに分かれているとその値が各行に繰り返し入る。行のまま合計すると分かれている区域を二重に数えるので、上と同じキーで集約してから合計する。4府県（埼玉・長野・静岡・京都）は全行で未記載なので、合計しても収録範囲の面積にはならない。
 
@@ -704,14 +704,14 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 告示年月日は323行、告示番号は409行が未記載。
 
-## hazard.sabo_designated_area
+## hazard.sabo_designated_areas
 
 砂防指定地のポリゴン。A52（2023年度）の砂防指定地データ。砂防法第2条に基づいて国土交通大臣が指定した土地で、指定地内では土石・砂礫の採取、工作物の設置、樹木の伐採などが都道府県の条例で制限される。
 
 - prefecture_code: 都道府県コード（A52_001。2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- municipality_code: 市町村コード（A52_002。5桁）
-- municipality_name: 市町村名（A52_003。複数ある場合は半角カンマ区切りで行政コードの昇順（137行））
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- city_code: 市町村コード（A52_002。5桁）
+- city_and_county: 市町村名（A52_003。複数ある場合は半角カンマ区切りで行政コードの昇順（137行））
 - river_name: 河川渓流名（A52_004。未記載（775行）は NULL）
 - tributary_name: 支渓名（A52_005。未記載（33,259行）は NULL）
 - notice_date: 告示年月日（A52_006 を和暦の年月日として読んだ日付。読めなかった行（4,618行）は NULL）
@@ -733,18 +733,18 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 位置は縮尺1/25,000〜1/50,000相当の概略で、法定図書ではない。宅地建物取引業法に基づく重要事項説明等の根拠や、申請資料・根拠を示す必要がある資料には使えない。厳密な位置は、本データの範囲外であっても砂防指定地を指定した管理者（各都道府県の所管課や土木事務所等）が持つ資料で確認する。
 
-急傾斜地崩壊危険区域（steep_slope_hazard_zone）・地すべり防止区域（landslide_prevention_zone）とは根拠法が違う。砂防指定地は砂防法、急傾斜地崩壊危険区域は急傾斜地法、地すべり防止区域は地すべり等防止法で、3つ合わせて砂防三法と呼ばれる。同じ渓流が複数の区域に入ることもある。
+急傾斜地崩壊危険区域（steep_slope_hazard_zones）・地すべり防止区域（landslide_prevention_zones）とは根拠法が違う。砂防指定地は砂防法、急傾斜地崩壊危険区域は急傾斜地法、地すべり防止区域は地すべり等防止法で、3つ合わせて砂防三法と呼ばれる。同じ渓流が複数の区域に入ることもある。
 
 県をまたいだ比較や件数の合計を出すときは収録されている都道府県を先に確認する。
 
-## hazard.disaster_risk_area
+## hazard.disaster_risk_areas
 
 災害危険区域のポリゴン。A48（2021年度）の災害危険区域データ。建築基準法第39条に基づいて地方公共団体が条例で指定した区域で、区域内では住居の用に供する建築物の建築が条例の定めるところにより制限される。
 
 - prefecture_code: 都道府県コード（区域が属する都道府県。2桁。指定した団体の都道府県ではなく配布の単位）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- municipality_code: 市町村コード（A48_003。区域が存在する市区町村の5桁の代表行政コード）
-- municipality_name: 市町村名（A48_002）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- city_code: 市町村コード（A48_003。区域が存在する市区町村の5桁の代表行政コード）
+- city_and_county: 市町村名（A48_002）
 - designating_body: 指定主体（A48_004。都道府県 / 市町村。原典の値で、市が指定した区域に都道府県が入っていることがある（愛媛県の283行））
 - zone_name: 区域名（A48_005。未記載（3,239行）は NULL）
 - address: 所在地（A48_006。未記載（1,223行）は NULL。原典の桁数の上限で切られている行が233あり、末尾が半角スペースとアスタリスクで終わる）
@@ -758,13 +758,13 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 - remarks: その他（A48_014。区域の区分や災害危険基準高等。記載があるのは 1,065 行。未記載は NULL）
 - geometry: 区域ポリゴン（EPSG:6668 / JGD2011）
 
-指定するのは都道府県と市町村の両方で（指定主体が都道府県 12,973 行・市町村 6,332 行）、砂防三法に基づく区域（steep_slope_hazard_zone・landslide_prevention_zone・sabo_designated_area）のようにすべて都道府県知事が指定する区域とは指定の主体が違う。規制の内容も違い、砂防三法の区域が切土・盛土などの行為を許可制にするのに対して、災害危険区域は住居用の建築物そのものを制限する。同じ斜面が両方に入ることも、片方だけに入ることもある。
+指定するのは都道府県と市町村の両方で（指定主体が都道府県 12,973 行・市町村 6,332 行）、砂防三法に基づく区域（steep_slope_hazard_zones・landslide_prevention_zones・sabo_designated_areas）のようにすべて都道府県知事が指定する区域とは指定の主体が違う。規制の内容も違い、砂防三法の区域が切土・盛土などの行為を許可制にするのに対して、災害危険区域は住居用の建築物そのものを制限する。同じ斜面が両方に入ることも、片方だけに入ることもある。
 
 指定の理由は急傾斜地の崩壊だけではない。急傾斜地崩壊等 15,084 行・水害（海）3,539 行・水害（河川）481 行・水害（河川・海）126 行・地すべり等 63 行・火山被害 6 行・その他 6 行で、津波や高潮で住居の建築を制限している区域も含む。
 
 収録範囲は「オープンデータにて公開」とされた団体が指定した区域に限られる（35都道府県・550市区町村・19,305ポリゴン）。収録されるのは北海道・青森・岩手・宮城・秋田・福島・茨城・栃木・群馬・千葉・東京・神奈川・新潟・富山・石川・福井・長野・岐阜・愛知・滋賀・京都・大阪・兵庫・和歌山・鳥取・島根・広島・徳島・愛媛・佐賀・長崎・熊本・宮崎・鹿児島・沖縄。条件付き公開の9団体と非公開の4団体は含まず、県指定の区域が条件付き公開にあたる静岡県は行が無い。一覧で「未作成」とされた41団体と、区域の属性はあっても形状のデータが配布されていない山形県は提供元から配布されていない。「未作成」は GIS データが作られていないという意味で、区域が無いという意味ではない（41団体のうち28団体には指定理由が書かれている）。区域が無い場所は「災害危険区域ではない」ではなく「収録していない」場合を含む。
 
-1 行 = 1 ポリゴンで、1 つの区域が複数のポリゴンに分かれることがある。区域名は都道府県内で一意にならず、空の行も 3,239 ある。区域を数えるときは prefecture_code・municipality_code・zone_name・notice_date・notice_number で集約する（19,305 ポリゴンに対して 13,271 区域）。
+1 行 = 1 ポリゴンで、1 つの区域が複数のポリゴンに分かれることがある。区域名は都道府県内で一意にならず、空の行も 3,239 ある。区域を数えるときは prefecture_code・city_code・zone_name・notice_date・notice_number で集約する（19,305 ポリゴンに対して 13,271 区域）。
 
 指定面積は区域全体の値で、区域が複数のポリゴンに分かれているとその値が各行に繰り返し入るので行のまま合計しない。10,300 行（53%）は未記載で、秋田・栃木・東京・石川・長野・滋賀・鳥取・広島・宮崎は全行が未記載。
 
@@ -778,12 +778,12 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 行のまま合計すると分かれている区域を二重に数えるので、上と同じキーで集約してから合計する。
 
-## hazard.low_lying_area
+## hazard.low_lying_areas
 
 低位地帯のポリゴン。G08（2015年度）の低位地帯データ。周辺よりも標高が低く凹んでいる土地で、多くは自然排水が困難で内水氾濫が想定される。標高メッシュから凹地を埋める演算（Fill）で抽出した 1ha 以上の凹地を収録する（47都道府県・123,745ポリゴン）。
 
 - prefecture_code: 都道府県コード（配布ファイルの都道府県。2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
 - area_ha: 面積（ha）（G08_001。低位地帯全体の面積。複数のポリゴンに分かれると各行に同じ値が入る）
 - max_inundation_depth_m: 最大浸水深（m）（G08_002。凹地を縁まで満たしたときの最深部の深さ）
 - reference_data_code: 参照資料コード（G08_003。1=10mDEM、2=5m空中写真DEM、3=5mレーザDEM、4=2mDEM、5=混在（10m含む）、6=混在（10m含まない））
@@ -792,7 +792,7 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 海面より低い土地（いわゆるゼロメートル地帯）のデータではない。標高が海面より高くても、周りより低ければ低位地帯になる。湖沼も凹地として抽出されていて、琵琶湖は 67,190.75ha の1ポリゴンとして入っている。
 
-浸水想定区域（flood_inundation・pluvial_flood_inundation・multi_stage_flood_inundation など）は河川や降雨の規模を置いて計算した想定で、低位地帯は地形だけから決まる。想定の出ていない場所で、地形的に水が溜まりやすい所を拾うのに使える。
+浸水想定区域（flood_inundation_areas・pluvial_flood_inundation_areas・multi_stage_flood_inundation_areas など）は河川や降雨の規模を置いて計算した想定で、低位地帯は地形だけから決まる。想定の出ていない場所で、地形的に水が溜まりやすい所を拾うのに使える。
 
 最大浸水深は降雨の想定に基づく値ではない。中央値は 1.2m だが、カルデラや山間の盆地も凹地として抽出されるため、100m 以上が 167 行（27都道府県）あり、最大は 970.4m。浸水の深さとして読むのは平野部の小さな凹地に限る。
 
@@ -802,14 +802,14 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 この地図の作成にあたっては、国土地理院長の承認を得て、同院発行の基盤地図情報（数値標高モデル）を使用している（承認番号 平27情使、第585号）。
 
-## hazard.large_fill_area
+## hazard.large_fill_areas
 
 大規模盛土造成地のポリゴン。A54（2023年）の大規模盛土造成地データ。谷や沢を埋めた谷埋め型と、傾斜地盤上に盛土した腹付け型の大規模な造成地の概ねの範囲を、市町村が造成前後の地形図を重ねて抽出したもの（47都道府県・998市区町村・52,530ポリゴン）。
 
 - prefecture_code: 都道府県コード（A54_002。2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- municipality_code: 市区町村コード（A54_004。5桁。政令指定都市は区ではなく市のコード）
-- municipality_name: 市区町村名（A54_005）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- city_code: 市区町村コード（A54_004。5桁。政令指定都市は区ではなく市のコード）
+- city_and_county: 市区町村名（A54_005）
 - fill_type_code: 盛土区分コード（A54_001。1=谷埋め型、2=腹付け型、9=区分をしていない）
 - fill_type: 盛土区分（盛土区分コードの名称）
 - fill_number: 盛土番号（A54_006。市区町村が付けた番号。番号を持たない行は NULL）
@@ -827,12 +827,12 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 最新の情報は各自治体に確認する。
 
-## hazard.storm_surge_inundation
+## hazard.storm_surge_inundation_areas
 
 高潮浸水想定区域のポリゴン。A49（2024年度版）の高潮浸水想定区域データ。水防法に基づいて都道府県が設定した、想定し得る最大規模の高潮による浸水域を浸水深の区分ごとに収録する。
 
 - prefecture_code: 都道府県コード（A49_002。2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
 - data_year: 整備年度（原典資料が整備された年度。都道府県ごとに異なる）
 - depth_label: 浸水深の区分（A49_003。「0.3m未満」「0.3m以上0.5m未満」などの表記）
 - depth_min_m: 浸水深の下限（m。区分から読み取った値。下限の無い区分は NULL）
@@ -847,7 +847,7 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 区域の外が「浸水しない」ことを意味するわけではなく、実際の高潮がこの想定より大きくなる場合もある。避難の判断には自治体の最新の情報を使う。
 
-## landuse.mesh_100m
+## landuse.land_use_by_mesh_100m
 
 100m メッシュ単位の土地利用（ポリゴン）。L03-b-u（第3.1版・令和3年度）の都市地域土地利用細分メッシュデータ。3次メッシュを 1/10 に細分した 100m 四方の区画ごとに、土地利用を 17 種で分類する。
 
@@ -860,17 +860,17 @@ WHERE xmin <= 140.47 AND xmax >= 140.47 AND ymin <= 36.37 AND ymax >= 36.37
 
 整備範囲は都市地域（国土数値情報 平成18・23・30年度版都市地域データの範囲内）に限られ、令和3年度版は 1 次メッシュ 84 区画分＝北海道と東北北部を除く範囲のみが対象。範囲外のメッシュは行そのものが存在しないため、「土地利用が無い」ではなく「判読の対象外」を意味する。
 
-mesh_1km_code は future_population_mesh の mesh_id と同じ体系のため、1km メッシュ単位で将来推計人口と土地利用を突き合わせられる。
+mesh_1km_code は future_population_by_mesh_1km の mesh_code と同じ体系のため、1km メッシュ単位で将来推計人口と土地利用を突き合わせられる。
 
 令和3年度版は平成28年度以前より高解像度の衛星画像を用いているため、同じ区画でも判読結果が変わっていることがある（提供元の注意喚起）。
 
-## facility.welfare
+## facility.welfare_facilities
 
 福祉施設の位置（ポイント）。P14（第2.1版・令和3年度）の福祉施設データ。全国の保護施設・老人福祉施設・障害者支援施設・身体障害者社会参加支援施設・児童福祉施設・母子父子福祉施設等の名称・所在地・分類（大／中／小）・管理者を収録する。行政区域コードで人口・統計データと結合できる。
 
 - prefecture: 都道府県名（P14_001）
 - city: 市区町村名（P14_002）
-- admin_code: 行政区域コード（P14_003）
+- city_code: 行政区域コード（P14_003）
 - address: 所在地（P14_004。市区町村名を省いた所在地）
 - major_class_code: 福祉施設大分類コード（P14_005。保護施設=01、老人福祉施設=02、障害者支援施設等=03、身体障害者社会参加支援施設=04、児童福祉施設等=05、母子・父子福祉施設=06、その他の社会福祉施設等=99）
 - major_class: 福祉施設大分類
@@ -887,15 +887,15 @@ mesh_1km_code は future_population_mesh の mesh_id と同じ体系のため、
 
 一部の都道府県・市区町村は利用規約と異なる利用条件が付されているため、商用等で利用する際は提供元の利用制限を確認すること。
 
-## facility.public_facility
+## facility.public_facilities
 
 市町村役場等及び公的集会施設の位置（ポイント）。P05（2022年・令和4年版）の市町村役場等及び公的集会施設データ。全国の本庁（市役所・区役所・町役場・村役場）・支所・出張所・連絡所・その他の行政サービス施設・公立公民館・集会施設の名称・所在地・施設分類を収録する。行政区域コードで境界・人口・統計データと結合できる。
 
-- admin_code: 行政区域コード（P05_001。5桁。政令指定都市は区単位）
+- city_code: 行政区域コード（P05_001。5桁。政令指定都市は区単位）
 - prefecture_code: 都道府県コード（行政区域コードの先頭2桁）
-- prefecture_name: 都道府県名
-- city_name: 市区町村名（原典に無いため行政区域データ N03 令和7年版から補った値）
-- ward_name: 政令市の区名（政令指定都市の区のみ。それ以外は NULL）
+- prefecture: 都道府県名
+- city_and_county: 市区町村名（原典に無いため行政区域データ N03 令和7年版から補った値）
+- ward: 政令市の区名（政令指定都市の区のみ。それ以外は NULL）
 - facility_class_code: 施設分類コード（P05_002。本庁=1、支所・出張所・連絡所=2、その他の行政サービス施設=3、公立公民館=4、集会施設=5）
 - facility_class: 施設分類
 - facility_name: 名称（P05_003）
@@ -910,16 +910,16 @@ mesh_1km_code は future_population_mesh の mesh_id と同じ体系のため、
 
 原典は各市区町村の公式ウェブサイトと全国公民館名鑑で、提供元も全ての施設情報を取得できていない可能性があると注記している。
 
-原典は市区町村名の属性を持たないため、行政区域データ（令和7年版）から補っている。データ基準年月（2022年4月）以降に廃置分合のあった行政区域コードは行政区域データ側に無いので、city_name / ward_name が NULL になる（浜松市の旧 7 区の 186 件）。
+原典は市区町村名の属性を持たないため、行政区域データ（令和7年版）から補っている。データ基準年月（2022年4月）以降に廃置分合のあった行政区域コードは行政区域データ側に無いので、city_and_county / ward が NULL になる（浜松市の旧 7 区の 186 件）。
 
-## zoning.use_district
+## zoning.use_districts
 
 用途地域のポリゴン。A29（第2.1版・令和元年度）の用途地域データ。都市計画法に基づく用途地域の種類と、その地域に指定された建ぺい率・容積率を収録する。行政区域コードで境界・人口・統計データと結合できる。
 
-- admin_code: 行政区域コード（A29_001。5桁）
+- city_code: 行政区域コード（A29_001。5桁）
 - prefecture_code: 都道府県コード（行政区域コードの上2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称。原典の A29_002 は「鹿児島」「鹿児島県」のように表記が揺れるため使わない）
-- municipality_name: 市区町村名（A29_003）
+- prefecture: 都道府県名（都道府県コードから引いた名称。原典の A29_002 は「鹿児島」「鹿児島県」のように表記が揺れるため使わない）
+- city_and_county: 市区町村名（A29_003）
 - zoning_code: 用途地域分類コード（A29_004。第一種低層住居専用地域=1、第二種低層住居専用地域=2、第一種中高層住居専用地域=3、第二種中高層住居専用地域=4、第一種住居地域=5、第二種住居地域=6、準住居地域=7、近隣商業地域=8、商業地域=9、準工業地域=10、工業地域=11、工業専用地域=12、田園住居地域=21、不明=99）
 - zoning_name: 用途地域名
 - building_coverage_ratio: 建ぺい率（A29_006。%。原典で不明（9999）または 0 のときは NULL）
@@ -932,41 +932,41 @@ mesh_1km_code は future_population_mesh の mesh_id と同じ体系のため、
 
 建ぺい率・容積率は用途地域および指定地域別の指定値（%）で、原典で不明（9999）とされているものと、指定値としてありえない 0 は NULL。
 
-## education.elementary_school_district
+## education.elementary_school_districts
 
 小学校の通学区域ポリゴン。A27（2023年度）の小学校区データ。1 行 = 1 小学校の学区で、市区町村の教育委員会等が指定する通学範囲を収録する。
 
-- admin_code: 行政区域コード（A27_001。小学校が存在する市区町村の5桁コード）
+- city_code: 行政区域コード（A27_001。小学校が存在する市区町村の5桁コード）
 - prefecture_code: 都道府県コード（行政区域コードの上2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- municipality_name: 市区町村名（提供元の利用条件一覧から引いた名称。原典の属性には市区町村名が無い）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- city_and_county: 市区町村名（提供元の利用条件一覧から引いた名称。原典の属性には市区町村名が無い）
 - school_code: 学校コード（A27_003。文部科学省の学校コード。原典で未設定の区域と、コードの形式でない値は NULL）
 - school_name: 名称（A27_004）
 - establisher: 設置主体（A27_002。「◯◯市立」など。表記は市区町村により揺れる）
 - address: 所在地（A27_005）
 - geometry: 通学区域ポリゴン（EPSG:6668 / JGD2011）
 
-47都道府県 1,564 市区町村・14,358 区域を収録する。学校コードで facility.school と結合すれば学区と学校の位置を突き合わせられる。ただし学校データ（P29）は令和3年版で通学区域より古いため、98.8% の行しか一致しない。私立小学校・特別支援学校・国立大学附属小学校は対象外。義務教育学校の前期課程など、小学校コード（先頭が B）ではないコードを持つ区域も 140 件含まれる。
+47都道府県 1,564 市区町村・14,358 区域を収録する。学校コードで facility.schools と結合すれば学区と学校の位置を突き合わせられる。ただし学校データ（P29）は令和3年版で通学区域より古いため、98.8% の行しか一致しない。私立小学校・特別支援学校・国立大学附属小学校は対象外。義務教育学校の前期課程など、小学校コード（先頭が B）ではないコードを持つ区域も 140 件含まれる。
 
 収録範囲: 通学区域データは原典資料を作成した市区町村ごとに公開条件が異なるため、提供元の「公開に関する利用条件」で利用条件がオープンデータ公開とされた市区町村のみを収録する。条件公開・商用利用不可・商用利用および再配布不可・公開不可の市区町村は含まない。加えて、資料を収集できず提供元が区域を作成していない市区町村もある。全国の小学校区を網羅したデータではない点に注意。
 
 通学区域はおおよその範囲で、空間的な誤差を含む。順次見直されるため最新の指定状況が反映されていない場合があり、公式な資料としては扱えない。
 
-## education.junior_high_school_district
+## education.junior_high_school_districts
 
 中学校の通学区域ポリゴン。A32（2023年度）の中学校区データ。1 行 = 1 中学校の学区で、市区町村の教育委員会等が指定する通学範囲を収録する。
 
-- admin_code: 行政区域コード（A32_001。中学校が存在する市区町村の5桁コード）
+- city_code: 行政区域コード（A32_001。中学校が存在する市区町村の5桁コード）
 - prefecture_code: 都道府県コード（行政区域コードの上2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- municipality_name: 市区町村名（提供元の利用条件一覧から引いた名称。原典の属性には市区町村名が無い）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- city_and_county: 市区町村名（提供元の利用条件一覧から引いた名称。原典の属性には市区町村名が無い）
 - school_code: 学校コード（A32_003。文部科学省の学校コード。原典で未設定の区域と、コードの形式でない値は NULL）
 - school_name: 名称（A32_004）
 - establisher: 設置主体（A32_002。「◯◯市立」など。表記は市区町村により揺れる）
 - address: 所在地（A32_005）
 - geometry: 通学区域ポリゴン（EPSG:6668 / JGD2011）
 
-47都道府県 1,562 市区町村・7,057 区域を収録する。学校コードで facility.school と結合できる（一致率 98.6%）。私立中学校・特別支援学校・国立大学附属中学校は対象外。
+47都道府県 1,562 市区町村・7,057 区域を収録する。学校コードで facility.schools と結合できる（一致率 98.6%）。私立中学校・特別支援学校・国立大学附属中学校は対象外。
 
 ### 通学区域データの注意点
 
@@ -976,14 +976,14 @@ mesh_1km_code は future_population_mesh の mesh_id と同じ体系のため、
 - 通学区域はおおよその範囲で空間的な誤差を含み、順次見直されるため最新の指定状況が反映されていない場合がある。公式な資料としては扱えないので、区域の詳細は各市区町村の教育委員会に確認する。
 - 学校コードは原典で未設定の区域があり、「閉校」のようにコードでない値が入っている行もある。英字1桁 + 数字12桁の形式でない値は NULL にしている。
 
-## medical.secondary_medical_area
+## medical.secondary_medical_areas
 
 二次医療圏の区域ポリゴン。A38（2020年度）の医療圏データ。1 行 = 1 医療圏で、一般の入院に係る医療を提供する単位として都道府県が医療計画の中で設定した圏域を収録する。原典は離島や飛び地の分だけ区域が複数のポリゴンに分かれているため、医療圏ごとに ST_Union_Agg で結合している。
 
-- area_code: 二次医療圏コード（A38b_003。4桁。上2桁は都道府県コード）
-- area_name: 二次医療圏名（A38b_004）
+- secondary_area_code: 二次医療圏コード（A38b_003。4桁。上2桁は都道府県コード）
+- secondary_area_name: 二次医療圏名（A38b_004）
 - prefecture_code: 都道府県コード（2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
 - planned_area_km2: 面積（A38b_005。都道府県が医療計画に載せた値、km2）
 - surveyed_area_km2: 面積（A38b_006。国土地理院「全国都道府県市区町村別面積調」の市区町村別面積を構成市区町村について合計した値、km2）
 - planned_population: 人口（A38b_007。都道府県が医療計画に載せた値、人）
@@ -995,13 +995,13 @@ mesh_1km_code は future_population_mesh の mesh_id と同じ体系のため、
 
 区域は2020年度時点の医療計画に基づく。医療計画は数年ごとに見直され、市町村合併や圏域の再編で範囲が変わるため、最新の指定状況とは異なることがある。
 
-## medical.tertiary_medical_area
+## medical.tertiary_medical_areas
 
 三次医療圏の区域ポリゴン。A38（2020年度）の医療圏データ。1 行 = 1 医療圏で、臓器移植や重症熱傷など特殊な医療を提供する単位の圏域を収録する。
 
 - prefecture_code: 都道府県コード（2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- area_name: 三次医療圏名（A38c_002。都道府県全域が1つの圏域である場合は NULL）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- tertiary_area_name: 三次医療圏名（A38c_002。都道府県全域が1つの圏域である場合は NULL）
 - geometry: 医療圏ポリゴン（EPSG:6668 / JGD2011）
 
 52圏域を収録する。三次医療圏は原則として都道府県の区域と一致し、圏域を分けているのは北海道だけで6圏域（道央・道南・道北・オホーツク・十勝・釧路・根室）に分かれる。残る46都府県は各1圏域で、名称は NULL になる。
@@ -1010,19 +1010,19 @@ mesh_1km_code は future_population_mesh の mesh_id と同じ体系のため、
 
 区域は2020年度時点の医療計画に基づく。医療計画は数年ごとに見直されるため、最新の指定状況とは異なることがある。
 
-## medical.medical_area_municipality
+## medical.municipality_medical_areas
 
 市区町村と二次医療圏の対応表。A38（2020年度）の一次医療圏データ。1 行 = 1 市区町村で、二次医療圏は複数の市区町村から成るため二次医療圏コードは重複する。
 
-- admin_code: 行政区域コード（A38a_001。5桁）
-- municipality_name: 市区町村名（A38a_002）
+- city_code: 行政区域コード（A38a_001。5桁）
+- city_and_county: 市区町村名（A38a_002）
 - prefecture_code: 都道府県コード（行政区域コードの上2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
-- secondary_area_code: 二次医療圏コード（A38a_003。secondary_medical_area の area_code と結合できる）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- secondary_area_code: 二次医療圏コード（A38a_003。secondary_medical_areas の secondary_area_code と結合できる）
 - secondary_area_name: 二次医療圏名（A38a_004）
 - primary_area_defined: 一次医療圏の設定（A38a_005。都道府県が医療計画等で一次医療圏を定義しているか）
 
-1,896 市区町村を収録する（政令指定都市は区単位で、198 の行政区を含む）。一次医療圏の区域は市区町村と一致するため、区域は boundary.municipality を使う。この表はジオメトリを持たない。
+1,896 市区町村を収録する（政令指定都市は区単位で、198 の行政区を含む）。一次医療圏の区域は市区町村と一致するため、区域は boundary.municipalities を使う。この表はジオメトリを持たない。
 
 primary_area_defined は都道府県単位で決まり、一次医療圏を医療計画等で定義していないのは7府県（岩手・山形・石川・静岡・愛知・京都・宮崎）。false でも、その市区町村がどこかの二次医療圏に属することは変わらない。
 
@@ -1035,18 +1035,18 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 - 構成市区町村は二次医療圏データ（カンマ区切りの一覧）と一次医療圏データ（市区町村ごとの行）の2か所にあり、公開する対応表は後者から作る。両者に食い違いが無いことを dbt テストで確かめている。
 - 対応表は市区町村ごとの属性を一意にして作るため、名称や医療圏の表記がポリゴン間で揺れると1つの市区町村が複数行に分かれる。行政区域コードが重複していないことを dbt テストで確かめている。
 
-## region.depopulated_area
+## region.depopulated_areas
 
 過疎地域として指定された区域のポリゴン。A17（2017年（平成29年）版）の過疎地域データ。過疎地域自立促進特別措置法に基づき公示された市町村・旧市町村の区域で、行政区域コードで境界・人口・統計データと結合できる。
 
-- area_code: 過疎地域コード（A17_001。5桁 = 都道府県コード2桁 + 通し番号3桁。この表で一意）
-- lg_code: 全国地方公共団体コード（A17_002。5桁。2017年時点）
+- depopulated_area_code: 過疎地域コード（A17_001。5桁 = 都道府県コード2桁 + 通し番号3桁。この表で一意）
+- city_code: 全国地方公共団体コード（A17_002。5桁。2017年時点）
 - prefecture_code: 都道府県コード（行政区域コードの先頭2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
 - subprefecture_name: 支庁・振興局名（A17_004。北海道のみ）
 - district_name: 郡・政令都市名（A17_005。郡に属さない市は NULL）
-- municipality_name: 市区町村名（A17_006。2017年時点）
-- former_municipality_name: 旧市町村名（A17_008。一部過疎の区域のみ）
+- city_and_county: 市区町村名（A17_006。2017年時点）
+- former_city_and_county: 旧市町村名（A17_008。一部過疎の区域のみ）
 - category_code: 過疎区分コード（A17_009。1=過疎市町村、2=過疎地域とみなされる市町村、3=過疎地域とみなされる区域）
 - category: 過疎区分（コードから引いた名称）
 - geometry: 区域ポリゴン（EPSG:6668 / JGD2011）
@@ -1059,22 +1059,22 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 - 原典は区域を島や飛び地ごとのポリゴンに分けて持つ（全国 81,721 ポリゴン）。公開テーブルは過疎IDでまとめて 1 行 = 1 指定区域にしている。
 - 過疎IDと行政区域コードは 1 対 1 に対応する。ただし category_code が 3（一部過疎）の 145 区域は市町村の一部だけが指定されているため、区域のポリゴンは市区町村の境界と一致しない。市町村単位で「過疎地域かどうか」を見るときは区分を確かめる。
 - 過疎地域の指定が無い神奈川県は行そのものが無い。
-- 行政区域コードは2017年時点の5桁（チェックディジット無し）。その後の廃置分合は反映されていないため、municipality（令和7年版）と結合するときはコードの変更を確かめる。
+- 行政区域コードは2017年時点の5桁（チェックディジット無し）。その後の廃置分合は反映されていないため、boundary.municipalities（令和7年版）と結合するときはコードの変更を確かめる。
 - 原典には属性がすべて空の退化ポリゴンが岩手県に 1 件あり、どの区域にも結び付けられないため取り込んでいない。
 
-## region.special_soil_area
+## region.special_soil_areas
 
 特殊土壌地帯として指定された区域のポリゴン。A23（2016年（平成28年）版）の特殊土壌地帯データ。特殊土じょう地帯災害防除及び振興臨時措置法に基づいて指定された市町村・旧市町村の区域で、シラス・ボラ・コラ・赤ホヤ・花崗岩風化土・ヨナ・富士マサなど、雨水で侵食されやすく災害の起きやすい土壌に広く覆われた地域が対象になる。
 
-- area_code: 特殊土壌地帯コード（A23_001。5桁 = 都道府県コード2桁 + 通し番号3桁。この表で一意）
-- lg_code: 全国地方公共団体コード（A23_002。5桁。2016年時点）
+- special_soil_area_code: 特殊土壌地帯コード（A23_001。5桁 = 都道府県コード2桁 + 通し番号3桁。この表で一意）
+- city_code: 全国地方公共団体コード（A23_002。5桁。2016年時点）
 - prefecture_code: 都道府県コード（行政区域コードの先頭2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
 - subprefecture_name: 支庁・振興局名（A23_004。北海道に指定が無いため全行 NULL）
 - district_name: 郡・政令都市名（A23_005）
-- municipality_name: 市区町村名（A23_006。2016年時点）
-- source_municipality_name: 原典市区町村名（A23_007。指定を示した時点の表記で、郡名や「〇〇市の一部」の形で入る）
-- former_municipality_name: 旧市町村名（A23_008。一部だけが指定された区域の範囲。42 区域）
+- city_and_county: 市区町村名（A23_006。2016年時点）
+- source_city_and_county: 原典市区町村名（A23_007。指定を示した時点の表記で、郡名や「〇〇市の一部」の形で入る）
+- former_city_and_county: 旧市町村名（A23_008。一部だけが指定された区域の範囲。42 区域）
 - category_code: 特殊土壌区分コード（A23_009。1〜8）
 - category: 特殊土壌区分（コードから引いた名称。例 5=花崗岩風化土、7=富士マサ）
 - geometry: 区域ポリゴン（EPSG:6668 / JGD2011）
@@ -1083,43 +1083,43 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 
 1 行 = 1 指定区域で、島や飛び地はマルチポリゴンにまとめてある。270 区域あり、特殊土壌IDと行政区域コードは 1 対 1 に対応する。提供元の最新版である 2016年（平成28年）時点の指定で、現在の指定ではない。
 
-## region.specified_rural_area
+## region.specified_rural_areas
 
 特定農山村地域として指定された区域のポリゴン。A25（2016年（平成28年）版）の特定農山村地域データ。特定農山村地域における農林業等の活性化のための基盤整備の促進に関する法律（特定農山村法）に基づいて指定された市町村・旧市町村の区域で、農林業の生産条件が不利な山間の地域が対象になる。
 
-- area_code: 特定農山村地域コード（A25_001。5桁 = 都道府県コード2桁 + 通し番号3桁。この表で一意）
-- lg_code: 全国地方公共団体コード（A25_002。5桁。2016年時点）
+- specified_rural_area_code: 特定農山村地域コード（A25_001。5桁 = 都道府県コード2桁 + 通し番号3桁。この表で一意）
+- city_code: 全国地方公共団体コード（A25_002。5桁。2016年時点）
 - prefecture_code: 都道府県コード（行政区域コードの先頭2桁）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
 - subprefecture_name: 支庁・振興局名（A25_004。北海道のみ）
 - district_name: 郡・政令都市名（A25_005）
-- municipality_name: 市区町村名（A25_006。2016年時点）
-- source_municipality_name: 原典市区町村名（A25_007。指定を示した時点の合併前の市区町村名）
-- former_municipality_name: 旧市町村名（A25_008。原典資料が旧市町村名で示す範囲。488 区域）
+- city_and_county: 市区町村名（A25_006。2016年時点）
+- source_city_and_county: 原典市区町村名（A25_007。指定を示した時点の合併前の市区町村名）
+- former_city_and_county: 旧市町村名（A25_008。原典資料が旧市町村名で示す範囲。488 区域）
 - geometry: 区域ポリゴン（EPSG:6668 / JGD2011）
 
 1,728 区域を 47 都道府県で収録する。
 
 ### 特殊土壌地帯・特定農山村地域データの注意点
 
-- 収録は提供元の最新版である 2016年（平成28年）時点の指定で、現在の指定ではない。行政区域コードも2016年時点の5桁（チェックディジット無し）で、municipality（令和7年版）と結合するときはコードの変更を確かめる。
+- 収録は提供元の最新版である 2016年（平成28年）時点の指定で、現在の指定ではない。行政区域コードも2016年時点の5桁（チェックディジット無し）で、boundary.municipalities（令和7年版）と結合するときはコードの変更を確かめる。
 - 原典は区域を島や飛び地ごとのポリゴンに分けて持つ（特殊土壌地帯 22,743・特定農山村地域 71,129 ポリゴン）。公開テーブルは ID でまとめて 1 行 = 1 指定区域にしている。
-- 特殊土壌地帯は ID と行政区域コードが 1 対 1 に対応する。特定農山村地域は合併前の市町村の単位で指定されているため、行政区域コード 960 のうち 351 が複数の区域を持つ。市町村単位で見るときは lg_code で集約する。
+- 特殊土壌地帯は ID と行政区域コードが 1 対 1 に対応する。特定農山村地域は合併前の市町村の単位で指定されているため、行政区域コード 960 のうち 351 が複数の区域を持つ。市町村単位で見るときは city_code で集約する。
 - 旧市町村名が空でも市町村の全域が指定されているとは限らない。特定農山村地域では原典市区町村名（合併前の市町村）が範囲を示し、特殊土壌地帯の旧市町村名は42区域のうち25区域が「旧長尾村及び旧淡河村を除く」のように指定から外れる範囲を示す。
 - 特定農山村地域の配布ページは根拠法を過疎地域自立促進特別措置法と記載しているが、特定農山村地域の指定は特定農山村法による。
 - 特定農山村地域の原典の名称には「十¥勝」「能¥美市」「西予¥市」のように円記号が混ざる（56 区域）。Shift_JIS の 2 バイト目が 0x5C の文字（十・能・予）の後ろに残ったもので、取り込み時に取り除いている。
 
-## region.metropolitan_area
+## region.metropolitan_areas
 
 三大都市圏計画区域のポリゴン。A03（2025年度版）の三大都市圏計画区域データ。1 行 = 圏域・市区町村・区域・陸水等区分の組み合わせで、島や飛び地はマルチポリゴンにまとめてある（1,688行）。首都圏 504 行・中部圏 584 行・近畿圏 600 行。
 
 - metropolitan_area_code: 圏域コード（SYUTO・CHUBU・KINKI。配布ファイルの単位）
 - metropolitan_area: 圏域（首都圏・中部圏・近畿圏）
-- lg_code: 行政区域コード（A03_001。2025年時点の5桁コード。政令指定都市は区のコード）
+- city_code: 行政区域コード（A03_001。2025年時点の5桁コード。政令指定都市は区のコード）
 - prefecture_code: 都道府県コード（行政区域コードの先頭2桁）
-- prefecture_name: 都道府県名（A03_002）
+- prefecture: 都道府県名（A03_002）
 - district_name: 郡市名（A03_003。郡名・政令指定都市名・東京都の支庁名）
-- municipality_name: 区町村名（A03_004）
+- city_and_county: 区町村名（A03_004）
 - section_type_code: 区域区分コード（A03_006。圏域ごとにコードの意味が違う。0 は無指定）
 - section_type: 区域区分（圏域ごとのコードリスト SectionTypeCd の名称）
 - section_code: 区域コード（A03_007。無指定は NULL）
@@ -1144,12 +1144,12 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 
 区域の範囲は概ねの位置を示すもので、境界付近では実際の政策区域と異なることがある。最新の指定でないこともある。不動産の重要事項説明等の根拠には使えない。
 
-## region.natural_park_area
+## region.natural_park_areas
 
 国立公園・国定公園・都道府県立自然公園の区域のポリゴン。A10（2015年度）の自然公園地域データ。土地利用基本計画（国土利用計画法）に基づいて指定された自然公園地域の区域全体と、その細区分の特別地域・特別保護地区の 3 層を、都道府県ごとのポリゴンで持つ。自然公園法に基づく版（2010年度）とは別の製品。
 
 - prefecture_code: 都道府県コード（配布ファイルの都道府県。公園が県境をまたぐときは県ごとに分かれて入る）
-- prefecture_name: 都道府県名（都道府県コードから引いた名称）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
 - zone_code: 層コード（原典の層番号 LAYER_NO。11=自然公園地域、12=特別地域、13=特別保護地区）
 - zone: 層（zone_code を名称にしたもの）
 - data_year: データ作成年度（FIS_YEAR。2002〜2014。ポリゴンを作成した年度で、指定の年ではない。値が無いポリゴンが 1,324 ある）
@@ -1169,13 +1169,13 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 - 原典には不正な形状のポリゴンが 31 あり、ST_MakeValid で修復している。
 - 2015年度版が提供元の最新で、現在の指定と異なることがある。不動産の重要事項説明等の根拠には使えない。
 
-## water.lake
+## water.lakes
 
 湖沼のポリゴン。W09（2005年9月1日時点）の湖沼データ。天然の湖沼とダム湖・貯水池の範囲で、1 行 = 1 湖沼（556行・47都道府県）。
 
 - record_number: レコード番号（原典のシェープファイルでのレコード番号。0始まり）
 - lake_name: 湖沼名（W09_001。原典の表記のままで、別名を括弧で併記した行がある）
-- lg_codes: 行政区域コード（W09_002。湖沼がまたぐ市区町村の2005年時点の5桁コードのリスト）
+- city_codes: 行政区域コード（W09_002。湖沼がまたぐ市区町村の2005年時点の5桁コードのリスト）
 - prefecture_codes: 都道府県コード（行政区域コードの先頭2桁を重複なしで並べたリスト）
 - max_depth_m: 最大水深（m）（W09_003。日本の湖沼アトラスに載る自然湖沼の58湖沼にだけ値がある）
 - water_surface_elevation_m: 水面標高（m）（W09_004。ダム湖・貯水池を含む228湖沼にだけ値がある）
@@ -1187,8 +1187,8 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 - 「大沼」「白樺湖」など同じ名前の湖沼が別の場所に 14 組あるので、名前だけで湖沼を特定しない。
 - 最大水深と水面標高の無い行は「未記載」で、浅い・低いという意味ではない。水面標高のある 228 湖沼のうち 170 は最大水深の無い湖沼で、ダム湖や貯水池も多く含むので、水面標高の有無で自然湖沼を絞り込まない。原典では最大水深の無い湖沼のうち水面標高を持つ行の多くで最大水深に 0 が入っているが、水深 0m の湖沼は無いので NULL にしている。最大水深の最大は田沢湖の 423m。
 - 面積の最大は琵琶湖の 669.82km²、中央値は 0.73km²、全 556 湖沼の合計は 2,758.4km²。形状は縮尺 1/25,000 の地図から取ったもので、小さな湖沼ほど誤差の割合が大きい。
-- 行政区域コードは2005年時点のもので、2つ以上の市区町村にまたがる湖沼が 126、2つ以上の都道府県にまたがる湖沼が 22 ある。南部片富士湖（岩手県）の 33305 は 03305 の誤記とみられ、そのために都道府県コードに岡山県が入っている。boundary.municipality（令和7年版）と結合するときはコードの変更を確かめる。
-- hazard.low_lying_area（低位地帯）にも湖沼は凹地として入るが、そちらは標高メッシュから抽出した範囲で、湖沼名を持たない。
+- 行政区域コードは2005年時点のもので、2つ以上の市区町村にまたがる湖沼が 126、2つ以上の都道府県にまたがる湖沼が 22 ある。南部片富士湖（岩手県）の 33305 は 03305 の誤記とみられ、そのために都道府県コードに岡山県が入っている。boundary.municipalities（令和7年版）と結合するときはコードの変更を確かめる。
+- hazard.low_lying_areas（低位地帯）にも湖沼は凹地として入るが、そちらは標高メッシュから抽出した範囲で、湖沼名を持たない。
 
 数値地図25000（空間データ基盤）から形状を取り、湖沼名・行政区域コード・最大水深・水面標高を付けたもの。
 
@@ -1198,11 +1198,11 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 
 この地図の作成にあたっては、国土地理院長の承認を得て、同院発行の数値地図25000（空間データ基盤）、数値地図25000（地名・公共施設）を使用している（承認番号 平27情使、第585号）。
 
-## terrain.elevation_slope_mesh
+## terrain.elevation_slope_by_mesh_1km
 
 3次メッシュ（約 1km 四方）ごとの標高と傾斜度。G04-a（2011年度整備）の標高・傾斜度3次メッシュデータ。1 行 = 1 メッシュ（488,300行）。標高は 10m メッシュの数値標高モデル、傾斜は 250m メッシュの標高から算出された値。
 
-- mesh_id: メッシュコード（G04a_001。標準地域メッシュの3次メッシュ、8桁。population.future_population_mesh の mesh_id と同じ体系）
+- mesh_code: メッシュコード（G04a_001。標準地域メッシュの3次メッシュ、8桁。population.future_population_by_mesh_1km の mesh_code と同じ体系）
 - mean_elevation_m: 平均標高（m）（G04a_002）
 - max_elevation_m: 最高標高（m）（G04a_003）
 - min_elevation_m: 最低標高（m）（G04a_004）
@@ -1223,17 +1223,17 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 - 平均標高の最小は -4.7m、最高標高の最大は 3,773.6m（富士山の山頂を含むメッシュ）、最低標高の最小は -134.5m。最低標高が負の行は 1,018 ある。最大傾斜角度の最大は 50.4 度。
 - 傾斜は 250m メッシュの標高から求めているので、1km メッシュの中にある急な崖や段差は平均される。傾斜方向が 0（方向なし）の行は、最大傾斜方向で 1,635、最小傾斜方向で 3,701。
 - 海面下かどうかの区分（G04a_005）は、原典で全行 0（その他）に固定されているので収録していない。最低標高が負の行で判断する。
-- 岩手県で確かめた範囲では、将来推計人口メッシュ 6,657 件がすべて mesh_id で結合でき、標高が入っている。
+- 岩手県で確かめた範囲では、将来推計人口メッシュ 6,657 件がすべて mesh_code で結合でき、標高が入っている。
 
-## boundary.prefecture_thinned
+## boundary.prefectures_thinned
 
 都道府県境界（頂点間引きのみ、小島除去なし）。簡素化手法の比較用。小島がドットとして大量に残る。
 
 - prefecture_code: 都道府県コード
-- prefecture_name: 都道府県名
+- prefecture: 都道府県名
 - geometry: 境界ポリゴン（CRS: EPSG:4612 (JGD2011)）
 
-## isj.block
+## location_reference.blocks
 
 住所の街区符号（住居表示を実施した地域の「○番」）または地番（それ以外の地域）ごとの代表点の緯度経度と平面直角座標。国土交通省が都市計画図などをもとに整備したもので、令和6年度（24.0a）版を都道府県ごとに取り込んだ。
 
@@ -1243,74 +1243,74 @@ primary_area_defined は都道府県単位で決まり、一次医療圏を医�
 
 原典の履歴フラグ（更新前・更新後）が 3（削除）の行は、削除された街区符号・地番なので取り込んでいない。残る行の履歴フラグは 0（変更なし）・1（新規作成）・2（名称変更）。
 
-lg_code は原典に無く、ABR の市区町村マスタ（boundary.raw_mt_city）と都道府県名・市区町村名で突き合わせて付けた 6 桁のコード。政令指定都市は区のコードになる。
+local_government_code は原典に無く、ABR の市区町村マスタ（boundary.raw_mt_city）と都道府県名・市区町村名で突き合わせて付けた 6 桁のコード。政令指定都市は区のコードになる。
 
-出典: 「街区レベル位置参照情報　国土交通省」（令和6年度、24.0a、<都道府県コード>_2025.csv）。列名の英字化、座標の数値化、lg_code の付与、都道府県名の末尾の数字の除去、削除された行の除外を加工として行っている。
+出典: 「街区レベル位置参照情報　国土交通省」（令和6年度、24.0a、<都道府県コード>_2025.csv）。列名の英字化、座標の数値化、local_government_code の付与、都道府県名の末尾の数字の除去、削除された行の除外を加工として行っている。
 
-- lg_code: 市区町村コード（ABR の市区町村マスタと都道府県名・市区町村名で突き合わせて付けた 6 桁の全国地方公共団体コード。政令指定都市は区のコード）
-- prefecture_name: 都道府県名
-- city_name: 市区町村名（原典の表記のまま。郡名を含む町村と含まない町村があり、政令指定都市は市名と区名を続けて書く）
-- oaza_chome_name: 大字・丁目名
-- koaza_name: 小字・通称名
+- local_government_code: 市区町村コード（ABR の市区町村マスタと都道府県名・市区町村名で突き合わせて付けた 6 桁の全国地方公共団体コード。政令指定都市は区のコード）
+- prefecture: 都道府県名
+- city_and_county: 市区町村名（原典の表記のまま。郡名を含む町村と含まない町村があり、政令指定都市は市名と区名を続けて書く）
+- larger_section_town_and_chome: 大字・丁目名
+- small_administrative_unit: 小字・通称名
 - block_number: 街区符号・地番（住居表示の地域では街区符号、それ以外の地域では地番の親番）
 - plane_rectangular_zone: 座標系番号（平面直角座標系の系の番号）
 - x: X座標（平面直角座標系の X 座標（m））
 - y: Y座標（平面直角座標系の Y 座標（m））
-- lat: 緯度
-- lng: 経度
+- latitude: 緯度
+- longitude: 経度
 - is_residential_address: 住居表示フラグ（住居表示を実施した地域の街区符号なら true、地番なら false）
 - is_representative: 代表フラグ（同じ街区符号・地番が複数の地点に分かれるとき、代表点の行で true）
 - before_update_flag: 更新前履歴フラグ（前回の整備での変更。0 は変更なし、1 は新規作成、2 は名称変更）
 - after_update_flag: 更新後履歴フラグ（今回の整備での変更。0 は変更なし、1 は新規作成、2 は名称変更）
 - geometry: 代表点（緯度経度の点（世界測地系））
 
-## isj.block_history
+## location_reference.blocks_history
 
 平成22年度（10.0a）から令和6年度（24.0a）までの街区レベル位置参照情報を、名前と番号（都道府県名・市区町村名・大字・丁目名・小字・通称名・街区符号・地番）ごとに 1 行にまとめたもの。町名の変更や区画整理、合併で今の版から消えた名前と番号も、最後に載った版の点で残る。
 
 1 行 = 1 つの名前と番号。first_edition_year と last_edition_year は、その名前と番号が最初と最後に載った版の年（原典の CSV のファイル名の年。10.0a は 2011、24.0a は 2025）。last_edition_year が今の版の年（2025）より前の行は、今の版に無い名前と番号。点は最後に載った版の点で、同じ版で複数の地点に分かれるときは代表フラグの行の点。版ごとに座標がわずかにずれる行が多いため、点の違いでは行を分けない。
 
-15.0a（平成27年度）までの版には小字・通称名の列が無く、大字・丁目名に小字まで続けて書いた行がある。その版の行は koaza_name が NULL で、今の版の同じ場所とは別の行になる。
+15.0a（平成27年度）までの版には小字・通称名の列が無く、大字・丁目名に小字まで続けて書いた行がある。その版の行は small_administrative_unit が NULL で、今の版の同じ場所とは別の行になる。
 
 整備の範囲は各版の都市計画区域に相当する範囲だけ。地番の地域では親番だけを持つ。座標は街区・地番の代表点で、公共測量などの高い精度が要る測量や各種の証明には使えない。原典の履歴フラグが 3（削除）の行は取り込んでいない。
 
-lg_code は今の市区町村名に一致する行にだけ付けた 6 桁のコード（isj.block と同じ規則）。合併で無くなった市町村の名前の行は NULL で、city_name に当時の名前が残る。
+local_government_code は今の市区町村名に一致する行にだけ付けた 6 桁のコード（location_reference.blocks と同じ規則）。合併で無くなった市町村の名前の行は NULL で、city_and_county に当時の名前が残る。
 
-出典: 「街区レベル位置参照情報　国土交通省」（平成22年度 10.0a 〜 令和6年度 24.0a）。列名の英字化、座標の数値化、名前と番号ごとの集約、lg_code の付与、都道府県名の末尾の数字の除去、削除された行の除外を加工として行っている。
+出典: 「街区レベル位置参照情報　国土交通省」（平成22年度 10.0a 〜 令和6年度 24.0a）。列名の英字化、座標の数値化、名前と番号ごとの集約、local_government_code の付与、都道府県名の末尾の数字の除去、削除された行の除外を加工として行っている。
 
-- lg_code: 市区町村コード（今の市区町村名に一致する行の 6 桁の全国地方公共団体コード。合併で無くなった市町村の名前の行は NULL）
-- prefecture_name: 都道府県名
-- city_name: 市区町村名（原典の表記のまま。合併で無くなった市町村は当時の名前）
-- oaza_chome_name: 大字・丁目名（15.0a までの版では小字まで続けて書いた行がある）
-- koaza_name: 小字・通称名（15.0a までの版の行は NULL）
+- local_government_code: 市区町村コード（今の市区町村名に一致する行の 6 桁の全国地方公共団体コード。合併で無くなった市町村の名前の行は NULL）
+- prefecture: 都道府県名
+- city_and_county: 市区町村名（原典の表記のまま。合併で無くなった市町村は当時の名前）
+- larger_section_town_and_chome: 大字・丁目名（15.0a までの版では小字まで続けて書いた行がある）
+- small_administrative_unit: 小字・通称名（15.0a までの版の行は NULL）
 - block_number: 街区符号・地番（住居表示の地域では街区符号、それ以外の地域では地番の親番）
 - first_edition_year: 最初の版の年（この名前と番号が最初に載った版の年（原典の CSV のファイル名の年。24.0a は 2025））
 - last_edition_year: 最後の版の年（この名前と番号が最後に載った版の年。今の版の年（2025）なら今の版にもある）
 - is_residential_address: 住居表示フラグ（最後に載った版で住居表示の街区符号なら true、地番なら false）
-- lat: 緯度（最後に載った版の点）
-- lng: 経度（最後に載った版の点）
+- latitude: 緯度（最後に載った版の点）
+- longitude: 経度（最後に載った版の点）
 - geometry: 代表点（緯度経度の点（世界測地系））
 
-## isj.oaza
+## location_reference.larger_section_towns
 
-大字・町丁目ごとの代表点の緯度経度。国土交通省が整備したもので、令和6年度（19.0b）版を都道府県ごとに取り込んだ。街区レベル（isj.block）と違い全国を対象にしている。
+大字・町丁目ごとの代表点の緯度経度。国土交通省が整備したもので、令和6年度（19.0b）版を都道府県ごとに取り込んだ。街区レベル（location_reference.blocks）と違い全国を対象にしている。
 
 座標は大字・町丁目の代表点で、公共測量などの高い精度が要る測量や各種の証明には使えない。地名は市町村の資料や地図をもとにしたもので、国内の標準的な地名を指定するものではない。
 
-lg_code は原典の 5 桁の市区町村コード（チェックディジット無し）を、ABR の市区町村マスタ（boundary.raw_mt_city）で 6 桁にしたもの。
+local_government_code は原典の 5 桁の市区町村コード（チェックディジット無し）を、ABR の市区町村マスタ（boundary.raw_mt_city）で 6 桁にしたもの。
 
-出典: 「大字・町丁目位置参照情報　国土交通省」（令和6年度、19.0b、<都道府県コード>_2025.csv）。列名の英字化、座標の数値化、lg_code の付与を加工として行っている。
+出典: 「大字・町丁目位置参照情報　国土交通省」（令和6年度、19.0b、<都道府県コード>_2025.csv）。列名の英字化、座標の数値化、local_government_code の付与を加工として行っている。
 
-- lg_code: 市区町村コード（原典の 5 桁の市区町村コードを ABR の市区町村マスタで 6 桁にした全国地方公共団体コード）
+- local_government_code: 市区町村コード（原典の 5 桁の市区町村コードを ABR の市区町村マスタで 6 桁にした全国地方公共団体コード）
 - prefecture_code: 都道府県コード
-- prefecture_name: 都道府県名
-- city_name: 市区町村名
-- oaza_chome_code: 大字町丁目コード（原典の 12 桁のコード）
-- oaza_chome_name: 大字町丁目名
-- oaza_chome_class_code: 大字・字・丁目区分コード（原典の値のまま）
+- prefecture: 都道府県名
+- city_and_county: 市区町村名
+- larger_section_town_and_chome_code: 大字町丁目コード（原典の 12 桁のコード）
+- larger_section_town_and_chome: 大字町丁目名
+- larger_section_town_and_chome_class_code: 大字・字・丁目区分コード（原典の値のまま）
 - source_material_code: 原典資料コード（原典の値のまま）
-- lat: 緯度
-- lng: 経度
+- latitude: 緯度
+- longitude: 経度
 - geometry: 代表点（緯度経度の点（世界測地系））
 
 ## 原典の説明

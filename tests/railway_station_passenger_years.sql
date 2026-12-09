@@ -4,5 +4,5 @@
 SELECT y AS year
 FROM range(2011, 2025) AS t (y)
 WHERE y NOT IN (
-    SELECT year FROM {{ ref('station_passenger') }} WHERE passenger_count IS NOT NULL
+    SELECT year FROM {{ ref('mart_railway_passengers_by_station_annual') }} WHERE passenger_count IS NOT NULL
 )

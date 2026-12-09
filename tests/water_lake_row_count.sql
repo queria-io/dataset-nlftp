@@ -2,5 +2,5 @@
 -- .dbf の自前デコードや幾何との突き合わせが崩れると行が欠けても
 -- ビルドは通ってしまうので、原典の 556 湖沼が揃っていることを検査する。
 SELECT count(*) AS lake_count
-FROM {{ ref('lake') }}
+FROM {{ ref('mart_water_lakes') }}
 HAVING count(*) <> 556

@@ -21,7 +21,7 @@ CSV の列名は原典の日本語のままで Parquet にし、型と列名は 
 19.0b はどちらも令和6年度（CSV のファイル名は <都道府県コード>_2025.csv）。
 
 街区レベルは過去の版（10.0a〜23.0a、CSV のファイル名は <都道府県コード>_2011.csv
-〜_2024.csv）も、isj.block_history がまだ無いときだけ block_history/ に取り込む。
+〜_2024.csv）も、location_reference.blocks_history がまだ無いときだけ block_history/ に取り込む。
 15.0a までは「小字・通称名」の列が無く、「大字・町丁目名」に小字まで続けて書く版がある。列をそろえるため、その版には
 空の「小字・通称名」を足す。
 
@@ -164,7 +164,7 @@ def _download_version(dest: Path, level: str, version: str, parquet_dir: Path) -
 
 
 def _block_history_built() -> bool:
-    """ビルドが書くカタログ（profiles.yml の FDL_WORKING）に isj.block_history があるか。"""
+    """ビルドが書くカタログ（profiles.yml の FDL_WORKING）に location_reference.blocks_history があるか。"""
     catalog = os.environ.get("FDL_WORKING")
     if not catalog or not Path(catalog).exists():
         return False
@@ -178,7 +178,7 @@ def _block_history_built() -> bool:
         )
         found = con.execute(
             "SELECT count(*) FROM duckdb_tables() "
-            "WHERE database_name = 'catalog' AND schema_name = 'isj' AND table_name = 'block_history'"
+            "WHERE database_name = 'catalog' AND schema_name = 'location_reference' AND table_name = 'blocks_history'"
         ).fetchone()[0]
         return found > 0
     finally:
@@ -194,10 +194,10 @@ def download_isj(dest_dir: str) -> None:
     dest = Path(dest_dir)
     for level in VERSIONS:
         _download_level(dest, level)
-    # 過去の版は変わらないので、block_history がまだ無いとき（最初のビルド）だけ取る。
-    # 表があれば dbt は今の版だけを merge する（models/isj/mart/block_history.sql）
+    # 過去の版は変わらないので、blocks_history がまだ無いとき（最初のビルド）だけ取る。
+    # 表があれば dbt は今の版だけを merge する（models/location_reference/mart/mart_location_reference_blocks_history.sql）
     if _block_history_built():
-        logger.info("  skip block history (isj.block_history is already built)")
+        logger.info("  skip block history (location_reference.blocks_history is already built)")
     else:
         history_dir = dest / "block_history" / "parquet"
         history_dir.mkdir(parents=True, exist_ok=True)
