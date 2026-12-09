@@ -1,9 +1,9 @@
 SELECT
-    d.admin_code,
+    d.admin_code AS city_code,
     left(d.admin_code, 2) AS prefecture_code,
-    {{ prefecture_name_from_code('left(d.admin_code, 2)') }} AS prefecture_name,
+    {{ prefecture_name_from_code('left(d.admin_code, 2)') }} AS prefecture,
     -- 原典に市区町村名の属性が無いので、利用条件一覧の自治体名を使う
-    t.municipality_name,
+    t.municipality_name AS city_and_county,
     -- 学校コードは英字1桁 + 数字12桁。原典には「閉校」のようにコードでない値も
     -- 混じるので、結合キーとして使えない値は NULL にする
     CASE WHEN regexp_matches(d.school_code, '^[A-Z][0-9]{12}$') THEN d.school_code END

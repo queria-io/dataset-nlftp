@@ -1,10 +1,10 @@
 version: 2
 
 models:
-  - name: elevation_slope_mesh
+  - name: mart_terrain_elevation_slope_by_mesh_1km
     access: public
     columns:
-      - name: mesh_id
+      - name: mesh_code
       - name: mean_elevation_m
       - name: max_elevation_m
       - name: min_elevation_m
@@ -18,7 +18,7 @@ models:
       - name: geometry
       - name: source_sha256
 
-  - name: terrain_source_file
+  - name: mart_terrain_source_file
     access: public
     columns:
       - name: url

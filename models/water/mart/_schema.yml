@@ -1,12 +1,12 @@
 version: 2
 
 models:
-  - name: lake
+  - name: mart_water_lakes
     access: public
     columns:
       - name: record_number
       - name: lake_name
-      - name: lg_codes
+      - name: city_codes
       - name: prefecture_codes
       - name: max_depth_m
       - name: water_surface_elevation_m
@@ -14,7 +14,7 @@ models:
       - name: geometry
       - name: source_sha256
 
-  - name: water_source_file
+  - name: mart_water_source_file
     access: public
     columns:
       - name: url

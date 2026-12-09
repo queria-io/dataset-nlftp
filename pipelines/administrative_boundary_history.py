@@ -2,7 +2,7 @@
 
 N03 は年ごとに全国版が配布されている。令和 7 年（2025）の版は administrative_boundary.py が
 取り込み、ここでは 2015〜2025 の各年を、市区町村ごとに 1 行へまとめた Parquet にして配置する
-（boundary.municipality_history の元になる）。
+（boundary.municipalities_history の元になる）。
 
 年ごとの zip は 240〜760MB あり、展開後の GML は取り込まず Shapefile だけを使う。
 Shapefile は 1 年あたり 12 万行のポリゴンなので、1 年ずつ DuckDB (spatial) で市区町村ごとに
@@ -104,7 +104,7 @@ def _convert(
 ) -> None:
     """Shapefile を市区町村（全国地方公共団体コード × 名称）ごとにまとめ、簡略化して Parquet に書く。
 
-    boundary.municipality と同じ手順（まとめる、小島を除く、全市区町村を一括で簡略化する）を、
+    boundary.municipalities と同じ手順（まとめる、小島を除く、全市区町村を一括で簡略化する）を、
     年ごとにここで行う。11 年分を dbt で一度に処理するとメモリが足りないため。
 
     2025 の版は市（N03_004）と区（N03_005）を分けて持つが、それ以前の版は N03_005 が無い。

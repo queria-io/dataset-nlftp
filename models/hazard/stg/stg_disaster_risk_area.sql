@@ -2,8 +2,8 @@
 
 SELECT
     prefecture_code,
-    municipality_code,
-    municipality_name,
+    municipality_code AS city_code,
+    municipality_name AS city_and_county,
     designating_body_code,
     NULLIF(zone_name, '') AS zone_name,
     NULLIF(address, '') AS address,

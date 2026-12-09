@@ -3,7 +3,7 @@
 -- 圏域・区域区分・区域コード・陸水等区分がすべて名称に変換できていることを検査する。
 -- 2 つのコードが入る区域コードは、片方でも変換できなければ stg で名称を NULL にしている。
 SELECT metropolitan_area_code, section_type_code, section_code, surface_type_code, count(*) AS row_count
-FROM {{ ref('metropolitan_area') }}
+FROM {{ ref('mart_region_metropolitan_areas') }}
 WHERE metropolitan_area IS NULL
    OR section_type IS NULL
    OR surface_type IS NULL

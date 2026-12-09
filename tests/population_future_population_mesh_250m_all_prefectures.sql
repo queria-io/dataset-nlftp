@@ -2,5 +2,5 @@
 -- Shapefile を UNION ALL して作る。どれかの展開や ST_Read が欠けても行数が
 -- 減るだけでビルドは通ってしまうため、47 都道府県が揃っていることを検査する。
 SELECT count(DISTINCT substr(city_code, 1, 2)) AS prefecture_count
-FROM {{ ref('future_population_mesh_250m') }}
+FROM {{ ref('mart_population_future_population_by_mesh_250m') }}
 HAVING count(DISTINCT substr(city_code, 1, 2)) <> 47

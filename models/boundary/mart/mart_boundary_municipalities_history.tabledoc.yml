@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村境界（過去年）
+  en: Municipality boundaries (past years)
+description:
+  ja: |-
+    市区町村の境界ポリゴンの各年版です。国土数値情報の行政区域データ（N03）の 2015 年から 2025 年までの各年 1 月 1 日時点を、市区町村ごとにまとめ、飛び地も 1 行にしています。1 行が 1 年の 1 市区町村です。
+
+    - 令和7年（2025 年）の行は boundary.municipalities と同じ作り方です。政令指定都市は区ごとの行です
+    - 合併などで全国地方公共団体コードが変わった市区町村は、年ごとに別のコードの行になります。コードの対応は geocoder の code.city_history と、その API の /v1/codes/city にあります。このテーブルでは持ちません
+    - 年ごとに全国の境界を一括で簡略化しているので、隣り合う市区町村の境界は年の中でそろっています。年をまたぐ境界の重なりは、簡略化の分だけずれます
+    - 所属未定地（境界が確定していない水域）は含みません
+  en: |-
+    The boundary polygons of municipalities for each year. They are built from the administrative area data of the National Land Numerical Information (N03) as of January 1 of each year from 2015 to 2025, grouped by municipality, with enclaves kept in the same row. One row is one municipality in one year.
+
+    - The rows for 2025 are built in the same way as boundary.municipalities. Designated cities have one row for each ward.
+    - A municipality whose local government code changed, for example through a merger, has rows with different codes in different years. The mapping between codes is in code.city_history of the geocoder dataset and in the /v1/codes/city endpoint of its API. This table does not have it.
+    - The boundaries of the whole country are simplified together for each year, so adjacent municipalities have matching boundaries within a year. Boundaries of different years overlap with a gap of the simplification tolerance.
+    - Areas of undetermined jurisdiction (water areas without a settled boundary) are not included.
+topics:
+  - 国土数値情報
+  - 行政区域
+  - GIS
+  - 境界
+  - 履歴
+sources:
+  - KsjTmplt-N03-2025
+  - KsjTmplt-N03-2024
+  - KsjTmplt-N03-2023
+  - KsjTmplt-N03-2022
+  - KsjTmplt-N03-2021
+  - KsjTmplt-N03-2020
+  - KsjTmplt-N03-2019
+  - KsjTmplt-N03-2018
+  - KsjTmplt-N03-2017
+  - KsjTmplt-N03-2016
+  - KsjTmplt-N03-2015
+columns:
+  - name: year
+    title: 年
+    description: 西暦。その年の 1 月 1 日時点の境界です
+  - name: reference_date
+    title: 基準日
+    description: 境界の時点（その年の 1 月 1 日）
+  - name: city_code
+    title: 全国地方公共団体コード
+    description: 5桁（都道府県2桁 + 市区町村3桁）。その年のコードです
+    entity: city
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 2桁
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+  - name: county
+    title: 郡名
+  - name: city_and_county
+    title: 市区町村名
+    description: 政令指定都市の区は、市の名前（ward に区の名前）。東京都の特別区は区の名前
+  - name: ward
+    title: 行政区名
+    description: 政令指定都市のみ（他は NULL）
+  - name: geometry
+    title: 境界ポリゴン
+    description: 'CRS: EPSG:4612 (JGD2011)'
+  - name: source_url
+    title: 元のファイルの URL
+    description: この行を読んだ zip ファイルの URL です。国土数値情報ダウンロードサイトから取得し直せます
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を読んだ zip ファイルの SHA-256 です。boundary.source_file には載せていません

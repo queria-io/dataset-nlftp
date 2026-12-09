@@ -3,6 +3,6 @@
 -- 表記が揺れる経路があるため、揺れたまま下限・上限とも NULL の行が公開される
 -- のを防ぐ。
 SELECT depth_label, count(*) AS row_count
-FROM {{ ref('pluvial_flood_inundation') }}
+FROM {{ ref('mart_hazard_pluvial_flood_inundation_areas') }}
 WHERE depth_min_m IS NULL AND depth_max_m IS NULL
 GROUP BY depth_label

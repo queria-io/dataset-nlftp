@@ -5,8 +5,8 @@
 -- 都道府県コードと名称の組で集約する
 SELECT
     prefecture_code,
-    {{ prefecture_name_from_code('prefecture_code') }} AS prefecture_name,
-    area_name,
+    {{ prefecture_name_from_code('prefecture_code') }} AS prefecture,
+    area_name AS tertiary_area_name,
     ST_CollectionExtract(
         ST_MakeValid(ST_Union_Agg(ST_MakeValid(ST_GeomFromWKB(geom)))), 3
     ) AS geometry

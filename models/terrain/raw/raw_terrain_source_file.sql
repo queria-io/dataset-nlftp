@@ -1,3 +1,3 @@
-{{ config(materialized='table', tags=['terrain']) }}
+{{ config(tags=['terrain']) }}
 
 {{ source_file_raw(['terrain']) }}

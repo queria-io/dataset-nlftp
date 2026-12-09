@@ -1,58 +1,58 @@
 version: 2
 
 models:
-  - name: depopulated_area
+  - name: mart_region_depopulated_areas
     access: public
     columns:
-      - name: area_code
-      - name: lg_code
+      - name: depopulated_area_code
+      - name: city_code
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: subprefecture_name
       - name: district_name
-      - name: municipality_name
-      - name: former_municipality_name
+      - name: city_and_county
+      - name: former_city_and_county
       - name: category_code
       - name: category
       - name: geometry
-  - name: special_soil_area
+  - name: mart_region_special_soil_areas
     access: public
     columns:
-      - name: area_code
-      - name: lg_code
+      - name: special_soil_area_code
+      - name: city_code
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: subprefecture_name
       - name: district_name
-      - name: municipality_name
-      - name: source_municipality_name
-      - name: former_municipality_name
+      - name: city_and_county
+      - name: source_city_and_county
+      - name: former_city_and_county
       - name: category_code
       - name: category
       - name: geometry
-  - name: specified_rural_area
+  - name: mart_region_specified_rural_areas
     access: public
     columns:
-      - name: area_code
-      - name: lg_code
+      - name: specified_rural_area_code
+      - name: city_code
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: subprefecture_name
       - name: district_name
-      - name: municipality_name
-      - name: source_municipality_name
-      - name: former_municipality_name
+      - name: city_and_county
+      - name: source_city_and_county
+      - name: former_city_and_county
       - name: geometry
-  - name: metropolitan_area
+  - name: mart_region_metropolitan_areas
     access: public
     columns:
       - name: metropolitan_area_code
       - name: metropolitan_area
-      - name: lg_code
+      - name: city_code
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: district_name
-      - name: municipality_name
+      - name: city_and_county
       - name: section_type_code
       - name: section_type
       - name: section_code
@@ -62,11 +62,11 @@ models:
       - name: note
       - name: area_km2
       - name: geometry
-  - name: natural_park_area
+  - name: mart_region_natural_park_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: zone_code
       - name: zone
       - name: data_year

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: bus_stop
+  - name: mart_transit_bus_stops
     access: public
     columns:
       - name: prefecture_code
@@ -15,13 +15,13 @@ models:
       - name: geometry
       - name: source_sha256
 
-  - name: bus_route
+  - name: mart_transit_bus_routes
     access: public
     columns:
       - name: operator
       - name: geometry
 
-  - name: transit_source_file
+  - name: mart_transit_source_file
     access: public
     columns:
       - name: url

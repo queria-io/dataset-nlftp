@@ -10,80 +10,114 @@ clean-targets: ["target", "dbt_packages"]
 models:
   nlftp:
     +database: nlftp
-    +materialized: view
-    boundary:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
-    population:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
-    railway:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
+    # raw と stg は ephemeral にして出荷しない。公開する表は mart にテーブルとして置く。
+    # 取り直しが重く CI で取得しない raw（洪水浸水想定と行政区域の過去年）だけは
+    # モデルの config でテーブルに残し、tabledoc に hidden: true を書く
     airport:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    boundary:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    education:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
     facility:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    hazard:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    landuse:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    location_reference:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    medical:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    population:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    railway:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    region:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    terrain:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
     transit:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
-    hazard:
-      # raw と stg を実体化し、mart は view にする。ST_MakeValid などの spatial の
-      # 関数は stg に寄せてあり、stg が view だと spatial 拡張を読み込んでいない
-      # ブラウザの DuckDB からは stg も mart も読めない。mart まで実体化すると
-      # 数百万ポリゴンを 3 重に持つので、mart は view のままにする
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
-    landuse:
-      # raw のみ実体化する（100mメッシュが数百万ポリゴン）。stg / mart の
-      # ST_GeomFromWKB は DuckDB 本体にあるので、view でも spatial なしで読める
-      raw:
-        +materialized: table
-    zoning:
-      # hazard と同じく raw と stg を実体化し、mart は view にする
-      raw:
-        +materialized: table
-      stg:
-        +materialized: table
-    education:
-      # 公開する mart は実体化する（ジオメトリの補正をブラウザ側で毎回やらせない）。
-      # stg は view のままにして同じポリゴンを 3 重に持たない
-      raw:
-        +materialized: table
-    medical:
-      # education と同じく raw と mart だけを実体化する
-      raw:
-        +materialized: table
-    region:
-      # 指定区域のポリゴンは行政区域から切り出したもので数が限られるため、
-      # raw と mart を実体化して stg は view のままにする
-      raw:
+        +materialized: ephemeral
+      mart:
         +materialized: table
     water:
-      # region と同じく raw と mart を実体化して stg は view のままにする
       raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
-    isj:
-      # 点だけの表なので raw と mart を実体化して stg は view のままにする
+    zoning:
       raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
         +materialized: table
-    terrain:
-      # 約 49 万ポリゴンの mart を実体化する。raw も実体化し、stg は view のままにする
-      raw:
-        +materialized: table
+
+vars:
+  public_names: true

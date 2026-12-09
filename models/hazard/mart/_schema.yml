@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: flood_inundation
+  - name: mart_hazard_flood_inundation_areas
     access: public
     columns:
       - name: region_code
@@ -16,7 +16,7 @@ models:
       - name: ymax
       - name: geometry
 
-  - name: flood_duration
+  - name: mart_hazard_flood_duration_areas
     access: public
     columns:
       - name: region_code
@@ -31,7 +31,7 @@ models:
       - name: ymax
       - name: geometry
 
-  - name: flood_collapse_area
+  - name: mart_hazard_flood_collapse_areas
     access: public
     columns:
       - name: region_code
@@ -46,22 +46,22 @@ models:
       - name: ymax
       - name: geometry
 
-  - name: tsunami_inundation
+  - name: mart_hazard_tsunami_inundation_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: data_year
       - name: depth_label
       - name: depth_min_m
       - name: depth_max_m
       - name: geometry
 
-  - name: landslide_hazard_area
+  - name: mart_hazard_landslide_hazard_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: phenomenon_code
       - name: phenomenon
       - name: zone_code
@@ -74,31 +74,31 @@ models:
       - name: special_zone_unspecified
       - name: geometry
 
-  - name: storm_surge_inundation
+  - name: mart_hazard_storm_surge_inundation_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: data_year
       - name: depth_label
       - name: depth_min_m
       - name: depth_max_m
       - name: geometry
 
-  - name: pluvial_flood_inundation
+  - name: mart_hazard_pluvial_flood_inundation_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
-      - name: admin_code
-      - name: municipality_name
+      - name: prefecture
+      - name: city_code
+      - name: city_and_county
       - name: data_year
       - name: depth_label
       - name: depth_min_m
       - name: depth_max_m
       - name: geometry
 
-  - name: multi_stage_flood_inundation
+  - name: mart_hazard_multi_stage_flood_inundation_areas
     access: public
     columns:
       - name: bureau_code
@@ -115,13 +115,13 @@ models:
       - name: depth_max_m
       - name: geometry
 
-  - name: steep_slope_hazard_zone
+  - name: mart_hazard_steep_slope_hazard_zones
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
-      - name: municipality_code
-      - name: municipality_name
+      - name: prefecture
+      - name: city_code
+      - name: city_and_county
       - name: zone_name
       - name: address
       - name: notice_date
@@ -129,13 +129,13 @@ models:
       - name: designated_area_ha
       - name: geometry
 
-  - name: landslide_prevention_zone
+  - name: mart_hazard_landslide_prevention_zones
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
-      - name: municipality_code
-      - name: municipality_name
+      - name: prefecture
+      - name: city_code
+      - name: city_and_county
       - name: zone_name
       - name: address
       - name: notice_date
@@ -144,13 +144,13 @@ models:
       - name: competent_agency
       - name: geometry
 
-  - name: sabo_designated_area
+  - name: mart_hazard_sabo_designated_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
-      - name: municipality_code
-      - name: municipality_name
+      - name: prefecture
+      - name: city_code
+      - name: city_and_county
       - name: river_name
       - name: tributary_name
       - name: notice_date
@@ -162,13 +162,13 @@ models:
       - name: data_as_of
       - name: geometry
 
-  - name: disaster_risk_area
+  - name: mart_hazard_disaster_risk_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
-      - name: municipality_code
-      - name: municipality_name
+      - name: prefecture
+      - name: city_code
+      - name: city_and_county
       - name: designating_body
       - name: zone_name
       - name: address
@@ -182,24 +182,24 @@ models:
       - name: remarks
       - name: geometry
 
-  - name: low_lying_area
+  - name: mart_hazard_low_lying_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: area_ha
       - name: max_inundation_depth_m
       - name: reference_data_code
       - name: reference_data
       - name: geometry
 
-  - name: large_fill_area
+  - name: mart_hazard_large_fill_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
-      - name: municipality_code
-      - name: municipality_name
+      - name: prefecture
+      - name: city_code
+      - name: city_and_county
       - name: fill_type_code
       - name: fill_type
       - name: fill_number

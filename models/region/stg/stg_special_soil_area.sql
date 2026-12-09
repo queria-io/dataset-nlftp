@@ -2,13 +2,13 @@
 -- 形で入り、市区町村名とは一致しないので残す
 SELECT
     prefecture_code,
-    area_code,
-    lg_code,
+    area_code AS special_soil_area_code,
+    lg_code AS city_code,
     subprefecture_name,
     district_name,
-    municipality_name,
-    source_municipality_name,
-    former_municipality_name,
+    municipality_name AS city_and_county,
+    source_municipality_name AS source_city_and_county,
+    former_municipality_name AS former_city_and_county,
     category_code,
     -- 面だけを取り出して型を揃える（ST_MakeValid が線分や点を含む
     -- GEOMETRYCOLLECTION を返すことがある）

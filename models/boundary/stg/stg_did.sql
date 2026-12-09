@@ -2,10 +2,10 @@
 -- -99999 が入る（原典の欠測値）。NULL に直してから公開する
 SELECT
     A16_001 AS did_code,
-    A16_002 AS lg_code,
+    A16_002 AS city_code,
     LEFT(A16_002, 2) AS prefecture_code,
-    {{ prefecture_name_from_code('LEFT(A16_002, 2)') }} AS prefecture_name,
-    A16_003 AS municipality_name,
+    {{ prefecture_name_from_code('LEFT(A16_002, 2)') }} AS prefecture,
+    A16_003 AS city_and_county,
     A16_004 AS did_number,
     A16_005 AS population,
     A16_006 AS area_km2,

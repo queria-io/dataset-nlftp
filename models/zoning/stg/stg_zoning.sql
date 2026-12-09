@@ -1,8 +1,8 @@
 SELECT
-    admin_code,
+    admin_code AS city_code,
     left(admin_code, 2) AS prefecture_code,
-    {{ prefecture_name_from_code('left(admin_code, 2)') }} AS prefecture_name,
-    municipality_name,
+    {{ prefecture_name_from_code('left(admin_code, 2)') }} AS prefecture,
+    municipality_name AS city_and_county,
     zoning_code,
     {{ use_district_name('zoning_code') }} AS zoning_name,
     -- 建ぺい率・容積率は原典で不明のとき 9999。指定値としてありえない 0 も
