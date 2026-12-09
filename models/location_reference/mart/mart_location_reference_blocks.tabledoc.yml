@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 街区レベル位置参照情報
-description: |-
-  街区符号（住居表示の地域）または地番（それ以外の地域）ごとの代表点の緯度経度です（国土交通省 街区レベル位置参照情報、令和6年度）。
+title:
+  ja: 街区レベル位置参照情報
+  en: Block-level location reference information
+description:
+  ja: |-
+    街区符号（住居表示の地域）または地番（それ以外の地域）ごとの代表点の緯度経度です（国土交通省 街区レベル位置参照情報、令和6年度）。
 
-  - 整備の範囲は都市計画区域に相当する範囲だけで、市区町村の全域ではありません
-  - 同じ街区符号・地番が離れた複数の地点に分かれることがあります。1 地点に絞るときは is_representative で絞ってください
+    - 整備の範囲は都市計画区域に相当する範囲だけで、市区町村の全域ではありません
+    - 同じ街区符号・地番が離れた複数の地点に分かれることがあります。1 地点に絞るときは is_representative で絞ってください
+  en: |-
+    The latitude and longitude of the representative point of each block number (in areas with address labeling) or lot number (elsewhere) (Block-Level Location Reference Information of the Ministry of Land, Infrastructure, Transport and Tourism, fiscal year 2024).
+
+    - Coverage is limited to the range equivalent to city planning areas and does not extend to the whole of each municipality.
+    - The same block number or lot number can be split across several distant points. Filter by is_representative to get a single point.
 topics:
   - 位置参照情報
   - 街区レベル位置参照情報

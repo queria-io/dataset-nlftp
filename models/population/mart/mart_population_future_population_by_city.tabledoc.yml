@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 将来推計人口（市区町村別）
-description: |-
-  市区町村ごとの将来推計人口（2020〜2070 年、5 年ごと）です。1km メッシュの推計を市区町村に集計したものです。
+title:
+  ja: 将来推計人口（市区町村別）
+  en: Projected population by municipality
+description:
+  ja: |-
+    市区町村ごとの将来推計人口（2020〜2070 年、5 年ごと）です。1km メッシュの推計を市区町村に集計したものです。
 
-  - 複数の市区町村にまたがるメッシュの人口は均等に按分しています
-  - 政令指定都市は区ごとの行です
+    - 複数の市区町村にまたがるメッシュの人口は均等に按分しています
+    - 政令指定都市は区ごとの行です
+  en: |-
+    The projected population of each municipality (2020 to 2070, every 5 years). It aggregates the 1 km mesh projections by municipality.
+
+    - The population of a mesh that spans several municipalities is apportioned equally.
+    - Designated cities have one row for each ward.
 topics:
   - 国土数値情報
   - 将来推計人口

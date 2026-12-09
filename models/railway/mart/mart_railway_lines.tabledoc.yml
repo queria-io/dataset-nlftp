@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 鉄道路線
-description: 鉄道路線のラインです。路線名・運営会社・鉄道区分ごとに 1 行にまとめています（国土数値情報 N02、令和6年）。
+title:
+  ja: 鉄道路線
+  en: Railway lines
+description:
+  ja: |-
+    鉄道路線のラインです。路線名・運営会社・鉄道区分ごとに 1 行にまとめています（国土数値情報 N02、令和6年）。
+  en: |-
+    The lines of railway routes. One row is one combination of line name, operator, and railway category (National Land Numerical Information N02, 2024).
 topics:
   - 国土数値情報
   - 鉄道

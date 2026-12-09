@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 医療機関
-description: 病院・診療所・歯科診療所の位置と、名称・所在地・診療科目・病床数・開設者分類です（国土数値情報 P04、令和2年）。
+title:
+  ja: 医療機関
+  en: Medical institutions
+description:
+  ja: |-
+    病院・診療所・歯科診療所の位置と、名称・所在地・診療科目・病床数・開設者分類です（国土数値情報 P04、令和2年）。
+  en: |-
+    The locations of hospitals, clinics, and dental clinics, with their names, addresses, medical departments, number of beds, and ownership categories (National Land Numerical Information P04, 2020).
 topics:
   - 国土数値情報
   - 医療機関

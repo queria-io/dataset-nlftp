@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市町村役場等及び公的集会施設
-description: |-
-  市区町村の役場（本庁・支所・出張所など）と公立公民館・集会施設の位置と、名称・所在地・施設分類です（国土数値情報 P05、2022 年）。
+title:
+  ja: 市町村役場等及び公的集会施設
+  en: Municipal offices and public community facilities
+description:
+  ja: |-
+    市区町村の役場（本庁・支所・出張所など）と公立公民館・集会施設の位置と、名称・所在地・施設分類です（国土数値情報 P05、2022 年）。
 
-  - 政令指定都市は区役所も本庁なので、本庁と行政区域は 1 対 1 ではありません
-  - 原典はすべての施設を網羅していない可能性があります
+    - 政令指定都市は区役所も本庁なので、本庁と行政区域は 1 対 1 ではありません
+    - 原典はすべての施設を網羅していない可能性があります
+  en: |-
+    The locations of municipal offices (main offices, branch offices, and sub-offices) and public community centers and meeting facilities, with their names, addresses, and facility categories (National Land Numerical Information P05, 2022).
+
+    - Ward offices of designated cities also count as main offices, so main offices and administrative areas are not one-to-one.
+    - The source may not cover every facility.
 topics:
   - 国土数値情報
   - 市町村役場

@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 医療圏の構成市区町村
-description: |-
-  市区町村がどの二次医療圏に属するかの対応表です。1 行が 1 市区町村です（国土数値情報 A38、2020 年度）。
+title:
+  ja: 医療圏の構成市区町村
+  en: Municipalities in medical areas
+description:
+  ja: |-
+    市区町村がどの二次医療圏に属するかの対応表です。1 行が 1 市区町村です（国土数値情報 A38、2020 年度）。
 
-  - 市区町村のコードは 2020 年度時点の 5 桁です。その後の合併は反映していません
+    - 市区町村のコードは 2020 年度時点の 5 桁です。その後の合併は反映していません
+  en: |-
+    A mapping table from municipalities to the secondary medical areas they belong to. One row is one municipality (National Land Numerical Information A38, fiscal year 2020).
+
+    - Municipality codes are the 5-digit codes as of fiscal year 2020. Later mergers are not reflected.
 topics:
   - 国土数値情報
   - 医療圏

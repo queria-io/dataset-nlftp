@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 標高・傾斜度メッシュデータの取得ファイル
-description: |-
-  国土数値情報ダウンロードサイトから取得した zip ファイルの一覧です。1 行が 1 つのファイルです。
+title:
+  ja: 標高・傾斜度メッシュデータの取得ファイル
+  en: Source files for elevation and slope mesh data
+description:
+  ja: |-
+    国土数値情報ダウンロードサイトから取得した zip ファイルの一覧です。1 行が 1 つのファイルです。
 
-  - elevation_slope_by_mesh_1km の source_sha256 が、この表の sha256 に当たります
-  - ファイル本体は保存していません。url から取得し直せます
+    - elevation_slope_by_mesh_1km の source_sha256 が、このテーブルの sha256 に当たります
+    - ファイル本体は保存していません。url から取得し直せます
+  en: |-
+    A list of the zip files fetched from the National Land Numerical Information download site. One row is one file.
+
+    - The source_sha256 column of elevation_slope_by_mesh_1km matches sha256 in this table.
+    - The files themselves are not stored. You can fetch them again from url.
 topics:
   - 国土数値情報
   - 標高

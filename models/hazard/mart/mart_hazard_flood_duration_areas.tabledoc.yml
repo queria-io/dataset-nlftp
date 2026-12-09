@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 洪水浸水想定区域（浸水継続時間）
-description: |-
-  河川ごとの浸水継続時間のポリゴンを、継続時間のランク別に持ちます（国土数値情報 A31a、2025 年度）。浸水継続時間は、浸水深が 0.5m に達してから 0.5m を下回るまでの時間で、想定最大規模の降雨による値です
+title:
+  ja: 洪水浸水想定区域（浸水継続時間）
+  en: Flood inundation areas (inundation duration)
+description:
+  ja: |-
+    河川ごとの浸水継続時間のポリゴンを、継続時間のランク別に持ちます（国土数値情報 A31a、2025 年度）。浸水継続時間は、浸水深が 0.5m に達してから 0.5m を下回るまでの時間で、想定最大規模の降雨による値です。
 
-  - 浸水深は hazard.flood_inundation_areas、家屋倒壊等氾濫想定区域は hazard.flood_collapse_areas にあります
-  - 河川ごとに作られたポリゴンなので、同じ場所が複数の河川で重なります。ランクを 1 つに決めるときは重なった行の最大値を取ります
+    - 浸水深は hazard.flood_inundation_areas、家屋倒壊等氾濫想定区域は hazard.flood_collapse_areas にあります
+    - 河川ごとに作られたポリゴンなので、同じ場所が複数の河川で重なります。ランクを 1 つに決めるときは重なった行の最大値を取ります
+  en: |-
+    The polygons of the inundation duration for each river, by duration rank (National Land Numerical Information A31a, fiscal year 2025). The inundation duration is the time from when the inundation depth reaches 0.5 m until it falls below 0.5 m, based on the maximum assumed rainfall.
+
+    - Inundation depth is in hazard.flood_inundation_areas and house collapse hazard areas are in hazard.flood_collapse_areas.
+    - The polygons are made for each river, so the same place can overlap across rivers. To assign a single rank to a place, take the maximum of the overlapping rows.
 topics:
   - 国土数値情報
   - 洪水

@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 将来推計人口（250mメッシュ）
-description: |-
-  250m メッシュごとの将来推計人口（2020〜2070 年、5 年ごと）です（国土数値情報 R6 国政局推計）。1km メッシュと同じ推計を細かく集計し直したものです。
+title:
+  ja: 将来推計人口（250mメッシュ）
+  en: Projected population (250 m mesh)
+description:
+  ja: |-
+    250m メッシュごとの将来推計人口（2020〜2070 年、5 年ごと）です（国土数値情報 R6 国政局推計）。1km メッシュと同じ推計を細かく集計し直したものです。
 
-  - 都府県境をまたぐメッシュは県ごとに行が分かれ、mesh_code は一意ではありません
+    - 都府県境をまたぐメッシュは県ごとに行が分かれ、mesh_code は一意ではありません
+  en: |-
+    The projected population of each 250 m mesh (2020 to 2070, every 5 years) (National Land Numerical Information R6 projection by the National Land Policy Bureau). It is the same projection as the 1 km mesh, aggregated again at a finer resolution.
+
+    - A mesh that spans a prefectural boundary has a separate row for each prefecture, so mesh_code is not unique.
 topics:
   - 国土数値情報
   - 将来推計人口

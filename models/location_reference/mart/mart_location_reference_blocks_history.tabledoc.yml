@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 街区レベル位置参照情報（過去の版を含む）
-description: |-
-  平成22年度から令和6年度までの街区レベル位置参照情報を、名前と番号ごとに 1 行にまとめたものです。町名の変更や区画整理で最新の位置参照情報から消えた名前と番号も、最後に載った時点の点で残ります。
+title:
+  ja: 街区レベル位置参照情報（過去の版を含む）
+  en: Block-level location reference information (including past editions)
+description:
+  ja: |-
+    平成22年度から令和6年度までの街区レベル位置参照情報を、名前と番号ごとに 1 行にまとめたものです。町名の変更や区画整理で最新の位置参照情報から消えた名前と番号も、最後に載った時点の点で残ります。
 
-  - first_edition_year・last_edition_year が、その名前と番号が最初と最後に載った年です
-  - 平成27年度までの行は小字・通称名を持たず、今の同じ場所とは別の行になります
+    - first_edition_year・last_edition_year が、その名前と番号が最初と最後に載った年です
+    - 平成27年度までの行は小字・通称名を持たず、今の同じ場所とは別の行になります
+  en: |-
+    The block-level location reference information from fiscal year 2010 to fiscal year 2024, combined into one row for each name and number. A name and number that disappeared from the latest data because of a town name change or land readjustment remains with the point from the last edition in which it appeared.
+
+    - first_edition_year and last_edition_year are the first and last years in which the name and number appeared.
+    - Rows up to fiscal year 2015 have no small district or common name, so they are separate rows from the same place today.
 topics:
   - 位置参照情報
   - 街区レベル位置参照情報

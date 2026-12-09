@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 駅
-description: |-
-  駅の代表点です（国土数値情報 N02、令和6年）。原典の駅のラインの重心を代表点にしています。
+title:
+  ja: 駅
+  en: Stations
+description:
+  ja: |-
+    駅の代表点です（国土数値情報 N02、令和6年）。原典の駅のラインの重心を代表点にしています。
 
-  - 複数の路線に属する駅は路線ごとに行が分かれます
+    - 複数の路線に属する駅は路線ごとに行が分かれます
+  en: |-
+    The representative points of stations (National Land Numerical Information N02, 2024). The representative point is the centroid of the station line in the source.
+
+    - A station that belongs to several lines has a separate row for each line.
 topics:
   - 国土数値情報
   - 鉄道

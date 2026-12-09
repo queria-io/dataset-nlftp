@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 多段階浸水想定
-description: |-
-  河川の対象区間ごとに、降雨規模（1/10・1/30・1/50・1/100・計画規模）別の浸水想定のポリゴンを浸水深の区分ごとに持ちます（国土数値情報 A53、2025 年度）。
+title:
+  ja: 多段階浸水想定
+  en: Multi-stage flood inundation assumptions
+description:
+  ja: |-
+    河川の対象区間ごとに、降雨規模（1/10・1/30・1/50・1/100・計画規模）別の浸水想定のポリゴンを浸水深の区分ごとに持ちます（国土数値情報 A53、2025 年度）。
 
-  - 同じ場所が降雨規模の数だけ重なります。面積や件数を出すときは降雨規模を 1 つに絞ってください
-  - 収録される降雨規模は区間ごとに違います
-  - 想定図が作られた 105 区間だけで、全国の河川を網羅していません
+    - 同じ場所が降雨規模の数だけ重なります。面積や件数を出すときは降雨規模を 1 つに絞ってください
+    - 収録される降雨規模は区間ごとに違います
+    - 想定図が作られた 105 区間だけで、全国の河川を網羅していません
+  en: |-
+    The inundation assumption polygons for each target river section, by rainfall scale (1/10, 1/30, 1/50, 1/100, and planned scale) and by inundation depth category (National Land Numerical Information A53, fiscal year 2025).
+
+    - The same place overlaps as many times as there are rainfall scales. Filter to one rainfall scale when you calculate areas or counts.
+    - The rainfall scales included differ by section.
+    - Only the 105 sections for which assumption maps were made are included. The table does not cover all rivers in Japan.
 topics:
   - 国土数値情報
   - 多段階浸水想定

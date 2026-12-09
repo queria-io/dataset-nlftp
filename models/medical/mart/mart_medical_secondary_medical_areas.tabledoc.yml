@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 二次医療圏
-description: |-
-  二次医療圏の区域ポリゴンと、面積・人口です。1 行が 1 医療圏です（国土数値情報 A38、2020 年度）。
+title:
+  ja: 二次医療圏
+  en: Secondary medical areas
+description:
+  ja: |-
+    二次医療圏の区域ポリゴンと、面積・人口です。1 行が 1 医療圏です（国土数値情報 A38、2020 年度）。
 
-  - 医療圏をまたいで比べるときは、基準日のそろった surveyed_area_km2 と population 以下の列を使ってください
-  - 区域は 2020 年度時点の医療計画に基づきます
+    - 医療圏をまたいで比べるときは、基準日のそろった surveyed_area_km2 と population 以下の列を使ってください
+    - 区域は 2020 年度時点の医療計画に基づきます
+  en: |-
+    The area polygons of secondary medical areas, with their areas and populations. One row is one medical area (National Land Numerical Information A38, fiscal year 2020).
+
+    - To compare across medical areas, use surveyed_area_km2 and the columns from population onward, which have the same reference date.
+    - The areas are based on the medical plans as of fiscal year 2020.
 topics:
   - 国土数値情報
   - 医療圏

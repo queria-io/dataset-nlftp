@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: バス停留所
-description: |-
-  路線バスとコミュニティバスの停留所の位置です（国土数値情報 P11、令和4年度）。
+title:
+  ja: バス停留所
+  en: Bus stops
+description:
+  ja: |-
+    路線バスとコミュニティバスの停留所の位置です（国土数値情報 P11、令和4年度）。
 
-  - 高速バス・デマンドバス・貸切バス・スクールバスは含みません
+    - 高速バス・デマンドバス・貸切バス・スクールバスは含みません
+  en: |-
+    The locations of the stops of route buses and community buses (National Land Numerical Information P11, fiscal year 2022).
+
+    - Express buses, demand-responsive buses, chartered buses, and school buses are not included.
 topics:
   - 国土数値情報
   - バス

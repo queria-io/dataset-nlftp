@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 低位地帯
-description: |-
-  周辺よりも標高が低く凹んでいる土地（1ha 以上）のポリゴンです。数値標高モデルから地形だけで抽出したもので、内水氾濫が想定される場所の目安になります（国土数値情報 G08、2015 年度）。
+title:
+  ja: 低位地帯
+  en: Low-lying areas
+description:
+  ja: |-
+    周辺よりも標高が低く凹んでいる土地（1ha 以上）のポリゴンです。数値標高モデルから地形だけで抽出したもので、内水氾濫が想定される場所の目安になります（国土数値情報 G08、2015 年度）。
 
-  - 海面より低い土地（ゼロメートル地帯）のデータではありません。湖沼やカルデラも凹地として入ります
-  - 面積は各行に同じ値が入ることがあり、原典の値に誤りもあります。面積は geometry から計算してください
+    - 海面より低い土地（ゼロメートル地帯）のデータではありません。湖沼やカルデラも凹地として入ります
+    - 面積は各行に同じ値が入ることがあり、原典の値に誤りもあります。面積は geometry から計算してください
+  en: |-
+    The polygons of land that is lower than its surroundings and forms a depression (1 ha or larger). They were extracted from a digital elevation model by terrain alone and serve as a guide to places where pluvial flooding is expected (National Land Numerical Information G08, fiscal year 2015).
+
+    - This is not data on land below sea level (zero-meter zones). Lakes and calderas are also included as depressions.
+    - The same area value can appear in every row, and the source values contain some errors. Calculate areas from geometry.
 topics:
   - 国土数値情報
   - 低位地帯

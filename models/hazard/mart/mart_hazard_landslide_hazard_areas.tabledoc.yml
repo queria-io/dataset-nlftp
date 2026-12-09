@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 土砂災害警戒区域
-description: |-
-  土砂災害防止法に基づいて都道府県が指定した土砂災害警戒区域・特別警戒区域のポリゴンを、急傾斜地の崩壊・土石流・地滑りの現象ごとに持ちます（国土数値情報 A33、2025 年度）。
+title:
+  ja: 土砂災害警戒区域
+  en: Sediment disaster warning areas
+description:
+  ja: |-
+    土砂災害防止法に基づいて都道府県が指定した土砂災害警戒区域・特別警戒区域のポリゴンを、急傾斜地の崩壊・土石流・地滑りの現象ごとに持ちます（国土数値情報 A33、2025 年度）。
 
-  - 京都府を除く 46 都道府県を収録しています（京都府は商用利用不可のため）。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
-  - 神奈川・和歌山の区域は、土砂災害防止法に基づく申請などの根拠資料に使えません
-  - 警戒区域と特別警戒区域は同じ場所に重なります。面積を合計するときは zone_type で絞ってください
-  - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
+    - 京都府を除く 46 都道府県を収録しています（京都府は商用利用不可のため）。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
+    - 神奈川・和歌山の区域は、土砂災害防止法に基づく申請などの根拠資料に使えません
+    - 警戒区域と特別警戒区域は同じ場所に重なります。面積を合計するときは zone_type で絞ってください
+    - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
+  en: |-
+    The polygons of the sediment disaster warning areas and special warning areas that prefectures designated under the Sediment Disaster Prevention Act, for each phenomenon: steep slope failure, debris flow, and landslide (National Land Numerical Information A33, fiscal year 2025).
+
+    - 46 prefectures are included, excluding Kyoto Prefecture because its data cannot be used commercially. Where there are no rows, the area may be not included in the data rather than having no hazard area.
+    - The areas of Kanagawa and Wakayama cannot be used as supporting documents for applications under the Sediment Disaster Prevention Act.
+    - Warning areas and special warning areas overlap in the same place. Filter by zone_type when you sum areas.
+    - Locations are approximate and are not legal documents. They cannot be used as a basis for important matters explanations in real estate transactions.
 topics:
   - 国土数値情報
   - 土砂災害

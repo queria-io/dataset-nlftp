@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 高潮浸水想定区域
-description: |-
-  水防法に基づいて都道府県が設定した、想定最大規模の高潮による浸水域のポリゴンを浸水深の区分ごとに持ちます（国土数値情報 A49、2024 年度）。
+title:
+  ja: 高潮浸水想定区域
+  en: Storm surge inundation areas
+description:
+  ja: |-
+    水防法に基づいて都道府県が設定した、想定最大規模の高潮による浸水域のポリゴンを浸水深の区分ごとに持ちます（国土数値情報 A49、2024 年度）。
 
-  - 提供元がオープンデータとした都道府県だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
-  - 浸水深の区分は都道府県が公開している区域図と異なることがあります
+    - 提供元がオープンデータとした都道府県だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
+    - 浸水深の区分は都道府県が公開している区域図と異なることがあります
+  en: |-
+    The polygons of the areas inundated by the maximum assumed storm surge, which prefectures set under the Flood Control Act, by inundation depth category (National Land Numerical Information A49, fiscal year 2024).
+
+    - Only prefectures that the provider published as open data are included. Where there are no rows, the area may be not included in the data rather than having no inundation area.
+    - The inundation depth categories can differ from those of the area maps that the prefectures publish.
 topics:
   - 国土数値情報
   - 高潮

@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 学校
-description: 小学校・中学校・高等学校・大学・幼稚園・特別支援学校・認定こども園・専修学校などの位置と、名称・所在地・学校分類・管理者です（国土数値情報 P29、令和3年）。
+title:
+  ja: 学校
+  en: Schools
+description:
+  ja: |-
+    小学校・中学校・高等学校・大学・幼稚園・特別支援学校・認定こども園・専修学校などの位置と、名称・所在地・学校分類・管理者です（国土数値情報 P29、令和3年）。
+  en: |-
+    The locations of elementary schools, junior high schools, high schools, universities, kindergartens, special needs schools, centers for early childhood education and care, specialized training colleges, and others, with their names, addresses, school categories, and administrators (National Land Numerical Information P29, 2021).
 topics:
   - 国土数値情報
   - 医療機関
