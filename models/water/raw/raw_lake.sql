@@ -1,4 +1,4 @@
-{{ config(materialized='table', tags=['lake']) }}
+{{ config(tags=['lake']) }}
 
 -- source_path は source_file の paths と突き合わせる
 SELECT * EXCLUDE (filename), filename AS source_path

@@ -6,12 +6,12 @@ WITH designated AS (
     SELECT DISTINCT
         CASE
             WHEN designating_body = '都道府県' THEN prefecture_code || '000'
-            ELSE municipality_code
-        END AS admin_code
-    FROM {{ ref('disaster_risk_area') }}
+            ELSE city_code
+        END AS city_code
+    FROM {{ ref('mart_hazard_disaster_risk_areas') }}
 )
-SELECT d.admin_code
+SELECT d.city_code
 FROM designated AS d
 LEFT JOIN {{ ref('raw_disaster_risk_area_terms') }} AS t
-    ON d.admin_code = t.admin_code
+    ON d.city_code = t.admin_code
 WHERE t.disclosure IS DISTINCT FROM 'オープンデータにて公開'

@@ -2,7 +2,7 @@
 -- 持ち、属性だけを一意にして作るので、市区町村名や医療圏の表記がポリゴン間で
 -- 揺れると 1 つの市区町村が複数行に分かれる。結合したときに二重に数えるので、
 -- 行政区域コードが重複していないことを確かめる。
-SELECT admin_code
-FROM {{ ref('medical_area_municipality') }}
-GROUP BY admin_code
+SELECT city_code
+FROM {{ ref('mart_medical_municipality_medical_areas') }}
+GROUP BY city_code
 HAVING count(*) > 1

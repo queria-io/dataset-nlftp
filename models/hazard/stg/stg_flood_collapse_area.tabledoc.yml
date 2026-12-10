@@ -1,3 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 家屋倒壊等氾濫想定区域のステージング。列名を付け替え、 WKB からジオメトリを復元して ST_MakeValid で修復する。
-hidden: true

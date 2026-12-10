@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: nlftp
-title: 国土数値情報
-description: |-
-  国土交通省の国土数値情報の GIS データです。行政区域の境界、人口集中地区、将来推計人口のメッシュ、鉄道・駅・バス、医療機関・学校・福祉施設、洪水・津波・土砂災害などのハザード、用途地域・通学区域・医療圏、街区と大字・町丁目の位置参照情報を収録しています。
+title:
+  ja: 国土数値情報
+  en: National Land Numerical Information
+description:
+  ja: |-
+    国土交通省の国土数値情報の GIS データです。行政区域の境界、人口集中地区、将来推計人口のメッシュ、鉄道・駅・バス、医療機関・学校・福祉施設、洪水・津波・土砂災害などのハザード、用途地域・通学区域・医療圏、街区と大字・町丁目の位置参照情報を収録しています。
 
-  出典：国土交通省「国土数値情報」「位置参照情報」を加工して作成。
+    出典：国土交通省「国土数値情報」「位置参照情報」を加工して作成。
+  en: |-
+    GIS data from the National Land Numerical Information of the Ministry of Land, Infrastructure, Transport and Tourism. It has administrative area boundaries, densely inhabited districts, projected population meshes, railways, stations, and buses, medical institutions, schools, and welfare facilities, hazards such as floods, tsunamis, and sediment disasters, use districts, school districts, and medical areas, and location reference information for blocks and for large sections and towns.
+
+    Source: Created by processing the Ministry of Land, Infrastructure, Transport and Tourism "National Land Numerical Information" and "Location Reference Information".
 image: cover.png
 topics:
   - GIS
@@ -295,7 +302,7 @@ schemas:
     title: 地域指定
   - name: water
     title: 水域
-  - name: isj
+  - name: location_reference
     title: 位置参照情報
   - name: terrain
     title: 地形

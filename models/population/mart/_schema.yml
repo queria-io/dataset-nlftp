@@ -1,15 +1,15 @@
 version: 2
 
 models:
-  - name: future_population_municipality
+  - name: mart_population_future_population_by_city
     access: public
     columns:
       - name: city_code
       - name: prefecture_code
-      - name: prefecture_name
-      - name: county_name
-      - name: city_name
-      - name: ward_name
+      - name: prefecture
+      - name: county
+      - name: city_and_county
+      - name: ward
       - name: population_2025
       - name: population_2035
       - name: population_2050
@@ -19,10 +19,10 @@ models:
       - name: elderly_ratio_2025
       - name: elderly_ratio_2050
 
-  - name: future_population_mesh
+  - name: mart_population_future_population_by_mesh_1km
     access: public
     columns:
-      - name: mesh_id
+      - name: mesh_code
       - name: city_code
       - name: population_2025
       - name: population_2035
@@ -32,10 +32,10 @@ models:
       - name: elderly_ratio_2050
       - name: geometry
 
-  - name: future_population_mesh_250m
+  - name: mart_population_future_population_by_mesh_250m
     access: public
     columns:
-      - name: mesh_id
+      - name: mesh_code
       - name: city_code
       - name: population_2025
       - name: population_2035
@@ -45,10 +45,10 @@ models:
       - name: elderly_ratio_2050
       - name: geometry
 
-  - name: future_population_mesh_500m
+  - name: mart_population_future_population_by_mesh_500m
     access: public
     columns:
-      - name: mesh_id
+      - name: mesh_code
       - name: city_code
       - name: population_2025
       - name: population_2035

@@ -2,8 +2,8 @@
 
 SELECT
     prefecture_code,
-    municipality_code,
-    municipality_name,
+    municipality_code AS city_code,
+    municipality_name AS city_and_county,
     fill_type_code,
     -- 豊田市は全行の盛土番号が '-' で、番号を持たない
     NULLIF(fill_number, '-') AS fill_number,

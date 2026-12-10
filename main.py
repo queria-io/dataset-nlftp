@@ -78,6 +78,7 @@ from pipelines.natural_park import download_natural_park
 from pipelines.pluvial_flood import download_pluvial_flood
 from pipelines.public_facility import download_public_facility
 from pipelines.railway import download_railway
+from pipelines.rename_published import rename_published
 from pipelines.region_designation import (
     download_special_soil_area,
     download_specified_rural_area,
@@ -126,6 +127,9 @@ def dbt_build():
 
 
 def main():
+    # 公開中の isj.block_history を新しい名前で写し、過去の版の取り直しを省く。初回の公開の後に消す
+    rename_published()
+
     # 1. 行政区域データ (国土数値情報 N03)
     logger.info("1/40: administrative_boundary (行政区域データ)")
     download_administrative_boundary("data/administrative_boundary")

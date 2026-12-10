@@ -2,8 +2,8 @@
 
 SELECT
     prefecture_code,
-    NULLIF(municipality_code, '') AS municipality_code,
-    NULLIF(municipality_name, '') AS municipality_name,
+    NULLIF(municipality_code, '') AS city_code,
+    NULLIF(municipality_name, '') AS city_and_county,
     NULLIF(zone_name, '') AS zone_name,
     NULLIF(address, '') AS address,
     -- 告示年月日の不明は 9999/1/1 で入っているので日付には残さない

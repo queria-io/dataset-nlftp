@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 -- バス停留所は都道府県別の GeoJSON で配布されるため、ST_Read を 47 本 UNION ALL する
 -- （ST_Read は glob 非対応）。都道府県コードはファイル名にしか無いのでここで列にする。
 -- source_path は source_file の paths と突き合わせる。

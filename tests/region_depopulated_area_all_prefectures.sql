@@ -3,5 +3,5 @@
 -- ビルドは通ってしまう。46 都道府県が揃っていることを検査する
 -- （神奈川県には過疎地域の指定が無く、配布ファイルも存在しない）。
 SELECT count(DISTINCT prefecture_code) AS prefecture_count
-FROM {{ ref('depopulated_area') }}
+FROM {{ ref('mart_region_depopulated_areas') }}
 HAVING count(DISTINCT prefecture_code) <> 46

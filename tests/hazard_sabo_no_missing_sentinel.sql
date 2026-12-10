@@ -2,7 +2,7 @@
 -- 面積の合計や未記載の数え方が静かに狂う。センチネルが NULL に直っている
 -- ことを検査する。
 SELECT prefecture_code, reference_number
-FROM {{ ref('sabo_designated_area') }}
+FROM {{ ref('mart_hazard_sabo_designated_areas') }}
 WHERE designated_area_ha = 0
     OR TRIM(COALESCE(river_name, 'x')) = ''
     OR TRIM(COALESCE(notice_date_text, 'x')) = ''

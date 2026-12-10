@@ -1,5 +1,5 @@
 SELECT
-    P29_001 AS admin_code,
+    P29_001 AS city_code,
     P29_002 AS school_code,
     P29_003 AS school_class_code,
     {{ school_class_name('P29_003') }} AS school_class,

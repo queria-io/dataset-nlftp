@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: railway_line
+  - name: mart_railway_lines
     access: public
     columns:
       - name: railway_class_code
@@ -12,7 +12,7 @@ models:
       - name: operator
       - name: geometry
 
-  - name: station
+  - name: mart_railway_stations
     access: public
     columns:
       - name: railway_class_code
@@ -27,7 +27,7 @@ models:
       - name: geometry
       - name: source_sha256
 
-  - name: station_passenger
+  - name: mart_railway_passengers_by_station_annual
     access: public
     columns:
       - name: station_code
@@ -48,7 +48,7 @@ models:
       - name: note
       - name: geometry
 
-  - name: railway_source_file
+  - name: mart_railway_source_file
     access: public
     columns:
       - name: url

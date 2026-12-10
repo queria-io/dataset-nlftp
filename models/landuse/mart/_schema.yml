@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: mesh_100m
+  - name: mart_landuse_land_use_by_mesh_100m
     access: public
     columns:
       - name: mesh_code

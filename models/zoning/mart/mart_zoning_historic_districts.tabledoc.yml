@@ -1,0 +1,61 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 伝統的建造物群保存地区
+description: |-
+  城下町・宿場町・門前町など、歴史的な集落や町並みを保存するために市町村が定めた伝統的建造物群保存地区の範囲のポリゴンです（国土数値情報 A43、2018 年度。データ基準日は 2019 年 1 月 1 日）。
+
+  - 基準日より後に選定された地区と、変更された範囲は含みません
+  - 1 つの地区が複数の行に分かれることがあり、行の数は地区の数ではありません（地区の数は 地区名称 と 市区町村コード の組で数えます）
+topics:
+  - 国土数値情報
+  - 伝統的建造物群保存地区
+  - 重要伝統的建造物群保存地区
+  - 文化財
+  - 歴史的町並み
+  - 城下町
+  - 宿場町
+  - 都市計画
+  - GIS
+sources:
+  - KsjTmplt-A43
+columns:
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 市区町村コードの上2桁
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+    description: 都道府県コードから引いた名称
+  - name: city_code
+    title: 市区町村コード
+    description: A43_003。保存地区がある市区町村の5桁のコード
+    entity: city
+  - name: city_and_county
+    title: 市区町村名
+    description: A43_002。保存地区を定めた市区町村名
+  - name: district_name
+    title: 地区名称
+    description: A43_004。保存地区の名称。同じ名称の行は1つの地区が分かれたもの
+  - name: designation_code
+    title: 指定コード
+    description: A43_005。1 / 2
+  - name: designation
+    title: 指定
+    description: 指定コードの名称。国指定 / 県指定
+  - name: district_type
+    title: 種別
+    description: A43_007。城下町・宿場町・港町など、保存地区の歴史的な性格。複数の種別を持つ地区は「,」または「・」でつなぐ。県指定の1地区は NULL
+  - name: address
+    title: 所在地
+    description: A43_006。都道府県から大字・おおむねの地番までの表記。「他」で終わるものは一部だけを書いたもの
+  - name: selected_date
+    title: 選定日
+    description: A43_008。保存地区として選定された日
+  - name: area_ha
+    title: 面積（ha）
+    description: A43_009。地区全体の面積（ヘクタール、小数点2桁）。地区が複数の行に分かれるときは各行に同じ値が入る
+  - name: heritage_url
+    title: 文化遺産オンラインURL
+    description: A43_010。文化遺産オンラインの該当ページ。2地区は NULL
+  - name: geometry
+    title: 保存地区ポリゴン
+    description: 'CRS: EPSG:6668 (JGD2011)'

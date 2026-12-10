@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: medical_institution
+  - name: mart_facility_medical_institutions
     access: public
     columns:
       - name: medical_class_code
@@ -17,10 +17,10 @@ models:
       - name: geometry
       - name: source_sha256
 
-  - name: school
+  - name: mart_facility_schools
     access: public
     columns:
-      - name: admin_code
+      - name: city_code
       - name: school_code
       - name: school_class_code
       - name: school_class
@@ -33,12 +33,12 @@ models:
       - name: geometry
       - name: source_sha256
 
-  - name: welfare
+  - name: mart_facility_welfare_facilities
     access: public
     columns:
       - name: prefecture
       - name: city
-      - name: admin_code
+      - name: city_code
       - name: address
       - name: major_class_code
       - name: major_class
@@ -54,14 +54,14 @@ models:
       - name: geometry
       - name: source_sha256
 
-  - name: public_facility
+  - name: mart_facility_public_facilities
     access: public
     columns:
-      - name: admin_code
+      - name: city_code
       - name: prefecture_code
-      - name: prefecture_name
-      - name: city_name
-      - name: ward_name
+      - name: prefecture
+      - name: city_and_county
+      - name: ward
       - name: facility_class_code
       - name: facility_class
       - name: facility_name
@@ -69,7 +69,7 @@ models:
       - name: geometry
       - name: source_sha256
 
-  - name: facility_source_file
+  - name: mart_facility_source_file
     access: public
     columns:
       - name: url

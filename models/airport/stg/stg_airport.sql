@@ -3,7 +3,7 @@
 -- 部品の面を 1 つにまとめる。ターミナルビルも C28_102 の「#」を除いた ID で引く
 SELECT
     ltrim(a.C28_101, '#') AS airport_id,
-    a.C28_001 AS municipality_code,
+    a.C28_001 AS city_code,
     a.C28_003 AS airport_class_code,
     {{ airport_class_name('a.C28_003') }} AS airport_class,
     a.C28_004 AS service_status,

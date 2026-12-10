@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: mart_location_reference_blocks
+    access: public
+    columns:
+      - name: local_government_code
+      - name: prefecture
+      - name: city_and_county
+      - name: larger_section_town_and_chome
+      - name: small_administrative_unit
+      - name: block_number
+      - name: plane_rectangular_zone
+      - name: x
+      - name: y
+      - name: latitude
+      - name: longitude
+      - name: is_residential_address
+      - name: is_representative
+      - name: before_update_flag
+      - name: after_update_flag
+      - name: geometry
+  - name: mart_location_reference_blocks_history
+    access: public
+    columns:
+      - name: local_government_code
+      - name: prefecture
+      - name: city_and_county
+      - name: larger_section_town_and_chome
+      - name: small_administrative_unit
+      - name: block_number
+      - name: first_edition_year
+      - name: last_edition_year
+      - name: is_residential_address
+      - name: latitude
+      - name: longitude
+      - name: geometry
+  - name: mart_location_reference_larger_section_towns
+    access: public
+    columns:
+      - name: local_government_code
+      - name: prefecture_code
+      - name: prefecture
+      - name: city_and_county
+      - name: larger_section_town_and_chome_code
+      - name: larger_section_town_and_chome
+      - name: larger_section_town_and_chome_class_code
+      - name: source_material_code
+      - name: latitude
+      - name: longitude
+      - name: geometry

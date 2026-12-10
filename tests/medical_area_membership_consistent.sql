@@ -3,17 +3,17 @@
 -- 後者から作るので、前者と食い違いが無いことを確かめる。
 WITH from_secondary AS (
     SELECT DISTINCT
-        area_code,
-        trim(member_code) AS admin_code
+        area_code AS secondary_area_code,
+        trim(member_code) AS city_code
     FROM {{ ref('raw_secondary_medical_area') }},
         unnest(string_split(member_admin_codes, ',')) AS t(member_code)
 ),
 
 from_primary AS (
     SELECT DISTINCT
-        secondary_area_code AS area_code,
-        admin_code
-    FROM {{ ref('medical_area_municipality') }}
+        secondary_area_code,
+        city_code
+    FROM {{ ref('mart_medical_municipality_medical_areas') }}
 ),
 
 missing_in_primary AS (

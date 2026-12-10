@@ -2,8 +2,8 @@
 
 SELECT
     prefecture_code,
-    admin_code,
-    municipality_name,
+    admin_code AS city_code,
+    municipality_name AS city_and_county,
     data_year,
     depth_label,
     ST_MakeValid(ST_GeomFromWKB(geom)) AS geometry

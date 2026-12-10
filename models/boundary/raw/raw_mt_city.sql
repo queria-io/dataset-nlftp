@@ -2,12 +2,6 @@
    政令指定都市の区→市コード対応に使用
    元データ: https://data.address-br.digital.go.jp/mt_city/mt_city_all.csv.zip #}
 
-{{
-    config(
-        materialized='table'
-    )
-}}
-
 select *
 from read_csv(
     'data/mt_city/mt_city_all.csv',

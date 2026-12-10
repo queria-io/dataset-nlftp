@@ -1,0 +1,39 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村境界（政令市統合）
+  en: Municipality boundaries (designated city wards merged)
+description:
+  ja: |-
+    市区町村の境界ポリゴンで、政令指定都市の区を市にまとめたものです。
+
+    - 東京 23 区は独立した地方公共団体なのでまとめていません
+    - 区から市へのコードの対応は、アドレス・ベース・レジストリの市区町村マスタを使っています
+  en: |-
+    The boundary polygons of municipalities, with the wards of designated cities merged into their city.
+
+    - The 23 special wards of Tokyo are not merged, because each is an independent local government.
+    - The mapping from wards to cities uses the municipality master of the Address Base Registry.
+topics:
+  - 国土数値情報
+  - 行政区域
+  - GIS
+  - 境界
+sources:
+  - KsjTmplt-N03-2025
+columns:
+  - name: city_code
+    title: 全国地方公共団体コード
+    description: 5桁（政令指定都市は市レベルのコード）
+    entity: city
+  - name: prefecture_code
+    title: 都道府県コード
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+  - name: county
+    title: 郡名
+  - name: city_and_county
+    title: 市区町村名
+  - name: geometry
+    title: 境界ポリゴン
+    description: 'CRS: EPSG:4612 (JGD2011)'

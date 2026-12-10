@@ -1,13 +1,13 @@
 version: 2
 
 models:
-  - name: secondary_medical_area
+  - name: mart_medical_secondary_medical_areas
     access: public
     columns:
-      - name: area_code
-      - name: area_name
+      - name: secondary_area_code
+      - name: secondary_area_name
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: planned_area_km2
       - name: surveyed_area_km2
       - name: planned_population
@@ -17,21 +17,21 @@ models:
       - name: population_65_and_over
       - name: geometry
 
-  - name: tertiary_medical_area
+  - name: mart_medical_tertiary_medical_areas
     access: public
     columns:
       - name: prefecture_code
-      - name: prefecture_name
-      - name: area_name
+      - name: prefecture
+      - name: tertiary_area_name
       - name: geometry
 
-  - name: medical_area_municipality
+  - name: mart_medical_municipality_medical_areas
     access: public
     columns:
-      - name: admin_code
-      - name: municipality_name
+      - name: city_code
+      - name: city_and_county
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: secondary_area_code
       - name: secondary_area_name
       - name: primary_area_defined

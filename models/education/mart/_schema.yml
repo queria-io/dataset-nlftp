@@ -1,26 +1,26 @@
 version: 2
 
 models:
-  - name: elementary_school_district
+  - name: mart_education_elementary_school_districts
     access: public
     columns:
-      - name: admin_code
+      - name: city_code
       - name: prefecture_code
-      - name: prefecture_name
-      - name: municipality_name
+      - name: prefecture
+      - name: city_and_county
       - name: school_code
       - name: school_name
       - name: establisher
       - name: address
       - name: geometry
 
-  - name: junior_high_school_district
+  - name: mart_education_junior_high_school_districts
     access: public
     columns:
-      - name: admin_code
+      - name: city_code
       - name: prefecture_code
-      - name: prefecture_name
-      - name: municipality_name
+      - name: prefecture
+      - name: city_and_county
       - name: school_code
       - name: school_name
       - name: establisher

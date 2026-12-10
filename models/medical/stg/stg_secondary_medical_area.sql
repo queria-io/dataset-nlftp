@@ -6,9 +6,9 @@
 -- 確かめる）
 SELECT
     prefecture_code,
-    {{ prefecture_name_from_code('prefecture_code') }} AS prefecture_name,
-    area_code,
-    max(area_name) AS area_name,
+    {{ prefecture_name_from_code('prefecture_code') }} AS prefecture,
+    area_code AS secondary_area_code,
+    max(area_name) AS secondary_area_name,
     max(planned_area_km2) AS planned_area_km2,
     max(surveyed_area_km2) AS surveyed_area_km2,
     max(planned_population) AS planned_population,

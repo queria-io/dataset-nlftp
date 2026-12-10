@@ -45,10 +45,10 @@ WITH fixed AS (
 
 SELECT
     metropolitan_area_code,
-    lg_code,
-    prefecture_name,
+    lg_code AS city_code,
+    prefecture_name AS prefecture,
     district_name,
-    municipality_name,
+    municipality_name AS city_and_county,
     surface_type_code,
     section_type_code,
     section_code,
