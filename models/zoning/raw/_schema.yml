@@ -4,3 +4,5 @@ models:
   - name: raw_zoning
 
   - name: raw_zoning_license
+
+  - name: raw_historic_district
