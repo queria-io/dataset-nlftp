@@ -4,14 +4,14 @@ title:
   en: Tsunami inundation assumptions
 description:
   ja: |-
-    津波防災地域づくり法に基づいて都道府県が設定した、最大クラスの津波による浸水域のポリゴンを浸水深の区分ごとに持ちます（国土数値情報 A40、第2.1版）。
+    津波防災地域づくり法に基づいて都道府県が設定した、最大クラスの津波による浸水域のポリゴンを浸水深の区分ごとに持ちます（国土数値情報 A40、2024年度版と過年度版）。
 
-    - 提供元がオープンデータとした都道府県だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
+    - 商用利用・再配信の条件を確認した整備版を収録しています。行が無い地域には、区域が設定されていない場所と収録対象外の場所があります
     - 浸水深の区分の表記は県ごとに違います。県をまたいで比べるときは depth_min_m・depth_max_m を使ってください
   en: |-
-    The polygons of the areas inundated by the maximum-class tsunami, which prefectures set under the Act on Promotion of Tsunami Disaster Prevention, by inundation depth category (National Land Numerical Information A40, version 2.1).
+    The polygons of the areas inundated by the maximum-class tsunami, which prefectures set under the Act on Promotion of Tsunami Disaster Prevention, by inundation depth category (National Land Numerical Information A40, fiscal year 2024 and earlier editions).
 
-    - Only prefectures that the provider published as open data are included. Where there are no rows, the area may be not included in the data rather than having no inundation area.
+    - Includes files cleared for commercial use and redistribution. Areas without rows may be outside the dataset coverage.
     - The notation of the inundation depth categories differs by prefecture. Use depth_min_m and depth_max_m to compare across prefectures.
 topics:
   - 国土数値情報
@@ -21,6 +21,8 @@ topics:
   - 防災
   - GIS
 sources:
+  - KsjTmplt-A40-2024
+  - KsjTmplt-A40-2023
   - KsjTmplt-A40-v2_1
 columns:
   - name: prefecture_code

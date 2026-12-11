@@ -13,8 +13,8 @@
   1. オープンデータとして利用可（商用利用可・再配信可）
   2. 条件付き公開（原則として商用利用可・再配信可）
 
-の区分が示されている。ここでは 1 の都道府県のみを取り込む（2 は都道府県が
-公開する説明資料の確認が条件に付く）。判定は配布ページを毎回取得して行い、
+の区分が示されている。区分 1 と、説明資料を確認した千葉県の東京湾沿岸の
+ファイルを取り込む。判定は配布ページを毎回取得して行い、
 区分の記載を読み取れない場合はエラーで停止する。高潮浸水想定区域を設定して
 いるのは沿岸の一部の都道府県だけなので、区分に現れない都道府県がある。
 
@@ -46,6 +46,11 @@ logger = logging.getLogger("pipelines")
 # 追記されないので、年次更新のときはここを新しい年度のページに差し替える
 PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A49-2024.html"
 
+# 千葉県の条件は東京湾沿岸の説明資料を確認すること。許諾は確認したファイルに絞る。
+REVIEWED_CONDITIONS = {
+    "A49-20_12": "https://www.pref.chiba.lg.jp/kakan/shinsui/documents/setsumeisiryou.pdf",
+}
+
 # 使用許諾条件の区分（配布ページの見出しの記載順）
 DISCLOSURE_SECTIONS = (
     (1, "オープンデータとして利用可（商用利用可・再配信可）"),
@@ -53,6 +58,7 @@ DISCLOSURE_SECTIONS = (
 )
 DISCLOSURE_LABELS = dict(DISCLOSURE_SECTIONS)
 OPEN_CATEGORY = 1
+CONDITIONAL_CATEGORY = 2
 
 # 配布ページのパース結果が壊れていないことを確かめる下限
 # （2024年度版時点で区分の記載があるのは15都府県・うちオープンデータ利用可は14、
@@ -179,25 +185,29 @@ def _parse_files(html: str) -> list[tuple[str, str, int, str]]:
     return sorted(files)
 
 
-def _write_license(dest: Path, categories: dict[str, int]) -> None:
-    """都道府県別の利用条件区分を Parquet に書き出す。"""
+def _write_license(
+    dest: Path, approvals: list[tuple[str, int, int, str | None]]
+) -> None:
+    """収録できるファイルの都道府県・整備年度・利用条件を Parquet に書き出す。"""
     con = duckdb.connect()
     try:
         con.execute(
             "CREATE TEMP TABLE license (prefecture_code VARCHAR, "
-            "disclosure_category INTEGER, disclosure_label VARCHAR)"
+            "data_year INTEGER, disclosure_category INTEGER, disclosure_label VARCHAR, conditions_url VARCHAR)"
         )
         con.executemany(
-            "INSERT INTO license VALUES (?, ?, ?)",
+            "INSERT INTO license VALUES (?, ?, ?, ?, ?)",
             [
-                (code, category, DISCLOSURE_LABELS[category])
-                for code, category in sorted(categories.items())
+                (code, year, category, DISCLOSURE_LABELS[category], conditions_url)
+                for code, year, category, conditions_url in sorted(approvals)
             ],
         )
+        license_path = dest / "license.parquet"
+        tmp_path = license_path.with_suffix(".parquet.tmp")
         con.execute(
-            f"COPY license TO '{(dest / 'license.parquet').as_posix()}' "
-            "(FORMAT PARQUET, COMPRESSION ZSTD)"
+            f"COPY license TO '{tmp_path.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)"
         )
+        tmp_path.replace(license_path)
     finally:
         con.close()
 
@@ -260,8 +270,36 @@ def _convert(
     tmp_path.rename(parquet_path)
 
 
+def _select_files() -> tuple[
+    list[tuple[str, str, int, str]], list[tuple[str, int, int, str | None]]
+]:
+    html = _fetch_page()
+    categories = _parse_disclosure(html)
+    if sum(category == OPEN_CATEGORY for category in categories.values()) < MIN_OPEN_PREFECTURES:
+        raise SystemExit("disclosure terms parse looks broken")
+    files = _parse_files(html)
+    if len(files) < MIN_FILES:
+        raise SystemExit(f"download list parse looks broken: {len(files)} files")
+
+    approved_files = []
+    approvals = []
+    for stem, pref, year, url in files:
+        category = categories.get(pref)
+        conditions_url = REVIEWED_CONDITIONS.get(stem)
+        if category == OPEN_CATEGORY:
+            approvals.append((pref, year, OPEN_CATEGORY, None))
+        elif category == CONDITIONAL_CATEGORY and conditions_url and conditions_url in html:
+            approvals.append((pref, year, CONDITIONAL_CATEGORY, conditions_url))
+        else:
+            continue
+        approved_files.append((stem, pref, year, url))
+
+    logger.info("  %d of %d listed files fit the usage terms", len(approved_files), len(files))
+    return approved_files, approvals
+
+
 def download_storm_surge(dest_dir: str) -> None:
-    """高潮浸水想定区域データ（オープンデータ利用可の都道府県のみ）を Parquet 化する。
+    """高潮浸水想定区域データのうち商用利用・再配信が可能なファイルを Parquet 化する。
 
     都道府県 × 整備年度ごとに zip をダウンロードして Parquet に変換し、
     zip は変換後すぐ削除する。変換済みのファイルはスキップするため、
@@ -273,23 +311,12 @@ def download_storm_surge(dest_dir: str) -> None:
     for d in (parquet_dir, tmp_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    html = _fetch_page()
-    categories = _parse_disclosure(html)
-    open_codes = {c for c, v in categories.items() if v == OPEN_CATEGORY}
-    if len(open_codes) < MIN_OPEN_PREFECTURES:
-        raise SystemExit(
-            f"disclosure terms parse looks broken: {len(open_codes)} open prefectures"
-        )
-    _write_license(dest, categories)
-
-    files = _parse_files(html)
-    if len(files) < MIN_FILES:
-        raise SystemExit(f"download list parse looks broken: {len(files)} files")
-    logger.info(f"  {len(open_codes)} prefectures open data, {len(files)} files listed")
+    files, approvals = _select_files()
+    _write_license(dest, approvals)
 
     only = _prefectures()
     for stem, pref, year, url in files:
-        if pref not in open_codes or (only is not None and pref not in only):
+        if only is not None and pref not in only:
             continue
 
         parquet_path = parquet_dir / f"{stem}.parquet"
