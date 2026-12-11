@@ -14,9 +14,9 @@
 
   オープンデータにて公開 / 条件付き公開 / 非公開 / 未作成
 
-が食い違う。ここでは「オープンデータにて公開」の都道府県 × 所管省庁だけを
-取り込む（条件付き公開は成果物への特記事項の明記など県ごとの条件の承諾が
-前提になる）。zip には所管省庁ごとの GeoJSON が別ファイルで入っているので、
+が食い違う。オープンデータに加え、公開条件が精度・確認方法・収録範囲の
+注意事項に限られる組み合わせを取り込む。zip には所管省庁ごとの GeoJSON が
+別ファイルで入っているので、
 絞り込みはファイル単位でできる。判定は一覧を毎回取得して行い、列の並びが
 変わった場合・一覧に無い都道府県がある場合はエラーで停止する。
 
@@ -32,8 +32,8 @@ A46-b が農林水産省農村振興局、A46-c が林野庁）。シェープ�
 だけを取る。一覧には地方単位のまとめ（都道府県コードの範囲外の 52〜59）も
 並ぶが、これは都道府県の zip をまとめた zip なので都道府県コードの一致で落ちる。
 
-林野庁所管の区域には点形式で提供された県があるが、オープンデータにて公開の
-範囲はすべて面形式だった。面以外が混ざったらモデル側で気付けるよう、
+点形式の配布データもあるが、現在の収録範囲はすべて面形式。
+面以外が混ざったらモデル側で気付けるよう、
 変換では形状を絞り込まない。
 
 データソース: 地すべり防止区域（A46、2021年度）
@@ -80,8 +80,8 @@ AGENCY_SUFFIX = {
     "林野庁": "c",
 }
 
-# 取り込む使用許諾。これ以外（条件付き公開・非公開・未作成）は除外する
 OPEN_DISCLOSURE = "オープンデータにて公開"
+CONDITIONAL_DISCLOSURE = "条件付き公開"
 
 # 使用許諾が「オープンデータにて公開」の都道府県 × 所管省庁（令和6年度版の一覧）。
 # 収録範囲は README・テーブルの説明に都道府県名まで書いてあるので、
@@ -131,6 +131,33 @@ OPEN_PAIRS = {
     ("45", "c"),
     ("46", "a"), ("46", "c"),
     ("47", "a"), ("47", "b"),
+}
+
+# 2026-12-11 に配布元の公開条件表と確認した注意事項。利用条件欄に別の
+# 制限が加わった場合や条件詳細の文面が変わった場合は、対象から外して再確認する。
+REVIEWED_CONDITIONS = {
+    ("01", "c"): "概略図であることの承諾",
+    ("05", "a"): "区域の形状は、概略であるため、正式な区域の形状については、秋田県の各地域振興局建設部等で告示図書を参照するようにしてください。",
+    ("06", "a"): "概略位置を示した参考図であるため、正式な区域の形状等の詳細については、山形県の各関係事務所で確認すること",
+    ("10", "c"): "提供するデータは概略図であり、正確な位置及び形状を示すものではないことにご留意願います。",
+    ("11", "c"): "当該データは1/50,000程度の図面を基に、おおよその位置をデータ化したものです。精密作業には使用しないでください。",
+    ("12", "a"): "本データの情報は利用している地図及びデータ作成上の誤差を含んでいます。",
+    ("13", "a"): "平成29年5月19日現在のもので、これ以降に区域を指定している場合があります。なお、区域の形状は概略であるため、実際に告示している区域の位置等の詳細については、東京都にお問合せをお願いします。",
+    ("14", "a"): "区域の形状は概略であるため、正式な区域の形状については、神奈川県の各土木事務所等で確認するようにしてください。",
+    ("16", "a"): "概略位置を示した参考図であり、地すべり防止区域の境界を明示するものではありません。",
+    ("17", "a"): "区域の詳細な範囲については、土木事務所に確認すること。",
+    ("18", "b"): "区域の詳細な範囲については、所管する県出先機関に確認すること",
+    ("21", "c"): "この地図情報は地すべり防止区域（規制区域等）の境界を確定するものではありません。",
+    ("24", "a"): "区域の詳細な範囲については、建設事務所に確認すること",
+    ("25", "b"): "提供する情報はおよその区域を示しているものであり、境界を明示するものではありません。",
+    ("26", "c"): "オープンデータにて公開される情報は、正確な位置を示したものではないため、概略図であることを承諾ください。",
+    ("28", "a"): "各区域は概ねの位置を示しているものであるため、区域の確認は、本データで区域外であっても必ず兵庫県の所管土木事務所へ行うこと",
+    ("30", "b"): "概略位置を示した参考図であり地すべり防止区域の境界を明示するものではありません。",
+    ("34", "a"): "本データは概略位置を示した参考図であり，法指定区域等の境界を証明するものではありません。区域の詳細な範囲については広島県の各建設事務所（支所）へ確認してください。",
+    ("40", "b"): "公開しているデータは福岡県内にある農村振興局所管の地すべり防止区域27区域のうち、23区域であるため、利用の際は注意すること。",
+    ("42", "c"): "公開データは概ねの区域を示しているものであるため、正確な区域を確認する必要がある場合は担当課事務所にて確認してください。",
+    ("44", "b"): "概略位置を示した参考図であり地すべり防止区域の境界を明示するものではありません",
+    ("45", "b"): "公開しているデータは宮崎県内にある農村振興局所管の地すべり防止区域6区域のうち、5区域であるため、利用の際は注意すること。",
 }
 
 PREFECTURE_CODES = {f"{i:02d}" for i in range(1, 48)}
@@ -219,8 +246,12 @@ def _load_terms(dest: Path) -> list[dict[str, str]]:
         raise SystemExit(
             f"terms of use changed: open combinations added {added}, removed {removed}"
         )
+    approved_pairs = _approved_pairs(terms)
+    changed = sorted(REVIEWED_CONDITIONS.keys() - approved_pairs)
+    if changed:
+        raise SystemExit(f"reviewed conditional terms changed: {changed}")
     logger.info(
-        f"  terms of use: {len(open_pairs)} prefecture x agency combinations open data"
+        "  terms of use: %d licensed prefecture x agency combinations", len(approved_pairs)
     )
     return terms
 
@@ -234,19 +265,35 @@ def _open_pairs(terms: list[dict[str, str]]) -> set[tuple[str, str]]:
     }
 
 
+def _approved_pairs(terms: list[dict[str, str]]) -> set[tuple[str, str]]:
+    """商用利用・再配信の条件を確認した（都道府県、所管省庁）の組。"""
+    approved = _open_pairs(terms)
+    for term in terms:
+        if term["disclosure"] != CONDITIONAL_DISCLOSURE or term["condition"]:
+            continue
+        key = (term["prefecture_code"], AGENCY_SUFFIX[term["agency_name"]])
+        if " ".join(term["condition_detail"].split()) == REVIEWED_CONDITIONS.get(key):
+            approved.add(key)
+    return approved
+
+
 def _write_terms(dest: Path, terms: list[dict[str, str]]) -> None:
     """都道府県 × 所管省庁別の公開条件を Parquet に書き出す。"""
     columns = list(TERMS_COLUMNS)
+    approved = _approved_pairs(terms)
     con = duckdb.connect()
     try:
         con.execute(
             "CREATE TEMP TABLE terms ("
             + ", ".join(f"{name} VARCHAR" for name in columns)
-            + ")"
+            + ", redistribution_allowed BOOLEAN)"
         )
         con.executemany(
-            f"INSERT INTO terms VALUES ({', '.join('?' * len(columns))})",
-            [tuple(t[name] for name in columns) for t in terms],
+            f"INSERT INTO terms VALUES ({', '.join('?' * (len(columns) + 1))})",
+            [
+                (*[t[name] for name in columns], (t["prefecture_code"], AGENCY_SUFFIX[t["agency_name"]]) in approved)
+                for t in terms
+            ],
         )
         con.execute(
             f"COPY terms TO '{(dest / 'terms.parquet').as_posix()}' "
@@ -273,9 +320,9 @@ def _parse_files(html: str) -> list[tuple[str, str, str]]:
     # 都道府県の zip が一覧から消えたら止める（下限では、消えたのが公開対象の
     # 県でも件数が足りていれば通ってしまう）
     listed = {pref for _, pref, _ in files}
-    missing = sorted({pref for pref, _ in OPEN_PAIRS} - listed)
+    missing = sorted({pref for pref, _ in OPEN_PAIRS | REVIEWED_CONDITIONS.keys()} - listed)
     if missing:
-        raise SystemExit(f"download list is missing open prefectures: {missing}")
+        raise SystemExit(f"download list is missing licensed prefectures: {missing}")
     return sorted(files)
 
 
@@ -336,7 +383,7 @@ def _convert(geojson: Path, parquet_path: Path, pref: str, agency: str) -> None:
 
 
 def download_landslide_prevention(dest_dir: str) -> None:
-    """地すべり防止区域データ（オープンデータ公開の組み合わせのみ）を Parquet 化する。
+    """商用利用・再配信の条件を確認した地すべり防止区域を Parquet 化する。
 
     都道府県ごとに zip をダウンロードし、その中の所管省庁ごとの GeoJSON を
     Parquet に変換して zip は変換後すぐ削除する。変換済みのファイルはスキップ
@@ -349,7 +396,7 @@ def download_landslide_prevention(dest_dir: str) -> None:
         d.mkdir(parents=True, exist_ok=True)
 
     terms = _load_terms(dest)
-    open_pairs = _open_pairs(terms)
+    approved_pairs = _approved_pairs(terms)
     _write_terms(dest, terms)
 
     html = _fetch_page()
@@ -358,7 +405,7 @@ def download_landslide_prevention(dest_dir: str) -> None:
 
     only = _prefectures()
     for stem, pref, url in files:
-        agencies = sorted(a for p, a in open_pairs if p == pref)
+        agencies = sorted(a for p, a in approved_pairs if p == pref)
         if not agencies or (only is not None and pref not in only):
             continue
 

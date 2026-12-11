@@ -14,14 +14,13 @@
   オープンデータにて公開 / 条件付き公開 / 条件付き公開（独自の公開条件等） /
   非公開 / 未作成
 
-のいずれかで示されている。ここでは「オープンデータにて公開」の都道府県だけを
-取り込む（条件付き公開は成果物への特記事項の明記など県ごとの条件の承諾が前提に
-なる）。判定は一覧を毎回取得して行い、列の並びが変わった場合・zip の都道府県が
-一覧に無い場合はエラーで停止する。
+のいずれかで示される。オープンデータ公開と、追加条件が位置の概略・告示図書
+での確認・免責に限られると確認した都府県を取り込む。条件付き公開の内容が確認時
+から変わったら停止する。
 
 配布ファイルの形式
 ------------------
-zip には都道府県 1 ファイルの GeoJSON が入る。シェープファイルも同梱されるが、
+ポリゴンの GeoJSON を収録する。広島県の配布は点だけのため対象外。シェープファイルも同梱されるが、
 .dbf が CP932 で DuckDB の ST_Read が読めないため GeoJSON を使う。
 
 ダウンロード一覧には 2020 年度整備分と 2021 年度整備分が並ぶ。都道府県単位の
@@ -40,6 +39,7 @@ import os
 import re
 import shutil
 import zipfile
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -67,7 +67,7 @@ TERMS_COLUMNS = {
     "condition_detail": (4, "条件詳細"),
 }
 
-# 取り込む使用許諾。これ以外（条件付き公開・非公開・未作成）は除外する
+# 無条件で取り込む使用許諾
 OPEN_DISCLOSURE = "オープンデータにて公開"
 
 # オープンデータにて公開の都道府県（令和6年度版の一覧）。収録範囲は
@@ -98,6 +98,24 @@ OPEN_PREFECTURES = {
     "46",
     "47",
 }
+
+# 使用許諾・条件・条件詳細を NUL 区切りにして SHA-256 を照合する。
+# 条件書き換え後も旧承諾に基づいて取り込み続けないための確認。
+REVIEWED_CONDITIONS = {
+    "05": "69e75c62d3f9f00ce220261feee933d1a444bf24c6ed8b6bafe09985519a3d53",  # 秋田県
+    "06": "9000d0c6026f74419f54cd122ced634bb1ab8c1b8e0b6ac60513de8b8141692d",  # 山形県
+    "12": "b9b977b4cc1bc0f0b5c73119b02d6d44c707de615a80cefdf086191425f37b2a",  # 千葉県
+    "13": "26b265c93578018331a0055ce8cb0c538eb61cd354136e7e04827effa7723916",  # 東京都
+    "14": "deff48adc9a3c09ba3670e096140595dd03ac312bf672e885c22b73eb36e38da",  # 神奈川県
+    "16": "0865fb408befde79df4c455666a5be3ae71ffbef5e27809e267c19389ca11278",  # 富山県
+    "17": "a230cbb2fa56fe6e7b50b5ad3300e59bc9ac67120b9015762e19aac9885272eb",  # 石川県
+    "24": "1f18f5f6df0d46ca4deebed45fe5a14d56b2d1a0029758ebc1da6cedb3918315",  # 三重県
+    "27": "ce40354f5e4011cdb2f6975674e5c404ecb001befa10accb30482eb8604a1eb3",  # 大阪府
+    "28": "075e5bf93af8c2c1066a8026a3c14ef77327b301d347cb547abfbcec83eb72e9",  # 兵庫県
+    "38": "d794167e4e4f02d172175825110301f665df694c1061e2118bed722c078153ac",  # 愛媛県
+    "42": "e363063ab312c8ab0c9b5208edc507025522342bb75a93cc9baf11b33deb9d9d",  # 長崎県
+}
+ALLOWED_PREFECTURES = OPEN_PREFECTURES | REVIEWED_CONDITIONS.keys()
 
 PREFECTURE_CODES = {f"{i:02d}" for i in range(1, 48)}
 
@@ -176,7 +194,12 @@ def _load_terms(dest: Path) -> dict[str, dict[str, str]]:
         raise SystemExit(
             f"terms of use changed: open prefectures added {added}, removed {removed}"
         )
-    logger.info(f"  terms of use: {len(open_codes)} prefectures open data")
+    for code, expected in REVIEWED_CONDITIONS.items():
+        row = terms[code]
+        conditions = "\0".join(row[field] for field in ("disclosure", "condition", "condition_detail"))
+        if sha256(conditions.encode()).hexdigest() != expected:
+            raise SystemExit(f"terms of use changed for conditionally reusable prefecture {code}")
+    logger.info(f"  terms of use: {len(ALLOWED_PREFECTURES)} prefectures eligible for reuse")
     return terms
 
 
@@ -193,11 +216,15 @@ def _write_terms(dest: Path, terms: dict[str, dict[str, str]]) -> None:
         con.execute(
             "CREATE TEMP TABLE terms ("
             + ", ".join(f"{name} VARCHAR" for name in columns)
-            + ")"
+            + ", reusable BOOLEAN)"
         )
         con.executemany(
-            f"INSERT INTO terms VALUES ({', '.join('?' * len(columns))})",
-            [tuple(terms[code][name] for name in columns) for code in sorted(terms)],
+            f"INSERT INTO terms VALUES ({', '.join('?' * (len(columns) + 1))})",
+            [
+                tuple(terms[code][name] for name in columns)
+                + (code in ALLOWED_PREFECTURES,)
+                for code in sorted(terms)
+            ],
         )
         con.execute(
             f"COPY terms TO '{(dest / 'terms.parquet').as_posix()}' "
@@ -223,6 +250,9 @@ def _parse_files(html: str) -> list[tuple[str, str, str]]:
     # 一覧の読み取りが壊れたときに黙って収録が減らないよう下限で止める
     if len(files) < 30:
         raise SystemExit(f"download list parse looks broken: {len(files)} files")
+    missing = sorted(ALLOWED_PREFECTURES - {pref for _, pref, _ in files})
+    if missing:
+        raise SystemExit(f"prefectures missing from the download list: {missing}")
     return sorted(files)
 
 
@@ -281,7 +311,7 @@ def _convert(geojson: Path, parquet_path: Path, pref: str) -> None:
 
 
 def download_steep_slope(dest_dir: str) -> None:
-    """急傾斜地崩壊危険区域データ（オープンデータ公開の都道府県のみ）を Parquet 化する。
+    """急傾斜地崩壊危険区域データ（再利用条件を確認した都道府県）を Parquet 化する。
 
     都道府県ごとに zip をダウンロードして Parquet に変換し、zip は変換後すぐ
     削除する。変換済みのファイルはスキップするため、途中で中断しても再実行で
@@ -294,7 +324,6 @@ def download_steep_slope(dest_dir: str) -> None:
         d.mkdir(parents=True, exist_ok=True)
 
     terms = _load_terms(dest)
-    open_codes = _open_codes(terms)
     _write_terms(dest, terms)
 
     html = _fetch_page()
@@ -303,7 +332,7 @@ def download_steep_slope(dest_dir: str) -> None:
 
     only = _prefectures()
     for stem, pref, url in files:
-        if pref not in open_codes or (only is not None and pref not in only):
+        if pref not in ALLOWED_PREFECTURES or (only is not None and pref not in only):
             continue
 
         parquet_path = parquet_dir / f"{stem}.parquet"

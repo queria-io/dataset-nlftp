@@ -15,9 +15,8 @@
   3. 条件付公開（原則として商用利用不可・再配信可）
   4. 国土数値情報としてダウンロード提供不可
 
-の区分が示されている。ここでは 1 の都道府県のみを取り込む（2 は事前連絡や
-個別の利用規約の遵守が条件に付き、3 は商用利用不可）。判定は配布ページを
-毎回取得して行い、区分の記載を読み取れない場合はエラーで停止する。
+の区分が示されている。配布版ごとに許諾条件を確認し、商用利用・再配信が
+認められたファイルを収録する。条件付公開の収録対象は確認済みのファイルに限る。
 
 配布ファイルの形式
 ------------------
@@ -27,7 +26,7 @@ zip には GeoJSON・シェープファイル・GML が入るが、GeoJSON は
 読ませると文字化けするため、幾何は .shp から・属性は .dbf を
 自前でデコードして読み、レコード順で突き合わせる。
 
-データソース: 津波浸水想定（A40、第2.1版）
+データソース: 津波浸水想定（A40、2024年度版と過年度版）
 https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A40-v2_1.html
 """
 
@@ -46,7 +45,20 @@ from pipelines.download import download, fetch_text
 
 logger = logging.getLogger("pipelines")
 
-PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A40-v2_1.html"
+PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A40-2024.html"
+PAGE_2023_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A40-2023.html"
+LEGACY_PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A40-v2_1.html"
+
+# 配布ファイル単位で確認した、事前連絡を要しない条件付公開。
+# 千葉県は解説の確認、宮城・三重・島根・大分県は CC BY 4.0 の利用規約の遵守。
+REVIEWED_CONDITIONS = {
+    "A40-16_24": "https://odcs.bodik.jp/240001/tos/",
+    "A40-16_44": "https://odcs.bodik.jp/440001/tos/",
+    "A40-17_32": "https://shimane-opendata.jp/pages/terms",
+    "A40-18_12": "https://www.pref.chiba.lg.jp/kendosei/documents/tunami-kaisetusho.pdf",
+    "A40-22_04": "https://miyagi.dataeye.jp/pages/terms",
+    "A40-24_32": "https://shimane-opendata.jp/pages/terms",
+}
 
 # 使用許諾条件の区分（配布ページの見出しの記載順）
 DISCLOSURE_SECTIONS = (
@@ -57,6 +69,7 @@ DISCLOSURE_SECTIONS = (
 )
 DISCLOSURE_LABELS = dict(DISCLOSURE_SECTIONS)
 OPEN_CATEGORY = 1
+CONDITIONAL_CATEGORY = 2
 
 # 配布ページのパース結果が壊れていないことを確かめる下限
 # （第2.1版時点で設定済みは37道府県・うちオープンデータ利用可は28、
@@ -127,17 +140,17 @@ def _prefectures() -> set[str] | None:
     return {p.strip() for p in env.split(",") if p.strip()}
 
 
-def _fetch_page() -> str:
+def _fetch_page(url: str) -> str:
     """配布ページの HTML を取得する（HTML コメントは落とす）。
 
     コメントアウトされた記載（過去の但し書きが残っている）を利用条件の
     判定に拾わないようにする。
     """
-    html = fetch_text(PAGE_URL)
+    html = fetch_text(url)
     return re.sub(r"<!--.*?-->", "", html, flags=re.DOTALL)
 
 
-def _parse_disclosure(html: str) -> dict[str, int]:
+def _parse_disclosure(html: str, *, has_noncommercial_section: bool = True) -> dict[str, int]:
     """使用許諾条件の記載を都道府県コード → 区分の辞書にする。
 
     記載は 1 つの表のセルにまとまっている。そのセルを区分の見出しで区切り、
@@ -146,6 +159,8 @@ def _parse_disclosure(html: str) -> dict[str, int]:
     """
     positions = []
     for category, heading in DISCLOSURE_SECTIONS:
+        if category == 3 and not has_noncommercial_section:
+            continue
         index = html.find(f"＜{heading}＞")
         if index < 0:
             raise SystemExit(f"disclosure heading not found: {heading}")
@@ -186,25 +201,29 @@ def _parse_files(html: str) -> list[tuple[str, str, int, str]]:
     return sorted(files)
 
 
-def _write_license(dest: Path, categories: dict[str, int]) -> None:
-    """都道府県別の利用条件区分を Parquet に書き出す。"""
+def _write_license(
+    dest: Path, approvals: list[tuple[str, int, int, str | None]]
+) -> None:
+    """収録できるファイルの都道府県・整備年度・利用条件を Parquet に書き出す。"""
     con = duckdb.connect()
     try:
         con.execute(
             "CREATE TEMP TABLE license (prefecture_code VARCHAR, "
-            "disclosure_category INTEGER, disclosure_label VARCHAR)"
+            "data_year INTEGER, disclosure_category INTEGER, disclosure_label VARCHAR, conditions_url VARCHAR)"
         )
         con.executemany(
-            "INSERT INTO license VALUES (?, ?, ?)",
+            "INSERT INTO license VALUES (?, ?, ?, ?, ?)",
             [
-                (code, category, DISCLOSURE_LABELS[category])
-                for code, category in sorted(categories.items())
+                (code, year, category, DISCLOSURE_LABELS[category], conditions_url)
+                for code, year, category, conditions_url in sorted(approvals)
             ],
         )
+        license_path = dest / "license.parquet"
+        tmp_path = license_path.with_suffix(".parquet.tmp")
         con.execute(
-            f"COPY license TO '{(dest / 'license.parquet').as_posix()}' "
-            "(FORMAT PARQUET, COMPRESSION ZSTD)"
+            f"COPY license TO '{tmp_path.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)"
         )
+        tmp_path.replace(license_path)
     finally:
         con.close()
 
@@ -377,8 +396,61 @@ def _convert(
     tmp_path.rename(parquet_path)
 
 
+def _select_files() -> tuple[
+    list[tuple[str, str, int, str]], list[tuple[str, int, int, str | None]]
+]:
+    latest_html = _fetch_page(PAGE_URL)
+    latest_categories = _parse_disclosure(latest_html, has_noncommercial_section=False)
+    if sum(category == OPEN_CATEGORY for category in latest_categories.values()) < MIN_OPEN_PREFECTURES:
+        raise SystemExit("disclosure terms parse looks broken")
+    files = _parse_files(latest_html)
+    if len(files) < MIN_FILES:
+        raise SystemExit(f"download list parse looks broken: {len(files)} files")
+
+    # 2024 年度版は過年度の条件を各整備版に委ねている。現行版でオープンでも
+    # 過年度版では条件が異なる場合がある（宮崎県・愛媛県等）。
+    edition_pages = {
+        2022: _fetch_page(LEGACY_PAGE_URL),
+        2023: _fetch_page(PAGE_2023_URL),
+        2024: latest_html,
+    }
+    edition_categories = {
+        2022: _parse_disclosure(edition_pages[2022]),
+        2023: _parse_disclosure(edition_pages[2023]),
+        2024: latest_categories,
+    }
+    edition_files = {
+        edition: {stem for stem, *_ in _parse_files(html)}
+        for edition, html in edition_pages.items()
+    }
+    approved_files = []
+    approvals = []
+    for stem, pref, year, url in files:
+        edition = max(year, 2022)
+        if stem not in edition_files.get(edition, set()):
+            continue
+        category = edition_categories[edition].get(pref)
+        conditions_url = REVIEWED_CONDITIONS.get(stem)
+        if category == OPEN_CATEGORY and latest_categories.get(pref) == OPEN_CATEGORY:
+            approvals.append((pref, year, OPEN_CATEGORY, None))
+        elif (
+            category == CONDITIONAL_CATEGORY
+            and latest_categories.get(pref) == CONDITIONAL_CATEGORY
+            and conditions_url
+            and conditions_url in edition_pages[edition]
+            and conditions_url in latest_html
+        ):
+            approvals.append((pref, year, CONDITIONAL_CATEGORY, conditions_url))
+        else:
+            continue
+        approved_files.append((stem, pref, year, url))
+
+    logger.info("  %d of %d listed files fit the usage terms", len(approved_files), len(files))
+    return approved_files, approvals
+
+
 def download_tsunami(dest_dir: str) -> None:
-    """津波浸水想定データ（オープンデータ利用可の都道府県のみ）を Parquet 化する。
+    """津波浸水想定データのうち商用利用・再配信が可能なファイルを Parquet 化する。
 
     都道府県 × 整備年度ごとに zip をダウンロードして Parquet に変換し、
     zip は変換後すぐ削除する。変換済みのファイルはスキップするため、
@@ -390,23 +462,12 @@ def download_tsunami(dest_dir: str) -> None:
     for d in (parquet_dir, tmp_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    html = _fetch_page()
-    categories = _parse_disclosure(html)
-    open_codes = {c for c, v in categories.items() if v == OPEN_CATEGORY}
-    if len(open_codes) < MIN_OPEN_PREFECTURES:
-        raise SystemExit(
-            f"disclosure terms parse looks broken: {len(open_codes)} open prefectures"
-        )
-    _write_license(dest, categories)
-
-    files = _parse_files(html)
-    if len(files) < MIN_FILES:
-        raise SystemExit(f"download list parse looks broken: {len(files)} files")
-    logger.info(f"  {len(open_codes)} prefectures open data, {len(files)} files listed")
+    files, approvals = _select_files()
+    _write_license(dest, approvals)
 
     only = _prefectures()
     for stem, pref, year, url in files:
-        if pref not in open_codes or (only is not None and pref not in only):
+        if only is not None and pref not in only:
             continue
 
         parquet_path = parquet_dir / f"{stem}.parquet"

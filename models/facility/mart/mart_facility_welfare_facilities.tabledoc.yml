@@ -4,20 +4,25 @@ title:
   en: Welfare facilities
 description:
   ja: |-
-    保護施設・老人福祉施設・障害者支援施設・児童福祉施設などの福祉施設の位置と、名称・所在地・分類・管理者です（国土数値情報 P14、令和3年度）。
+    保護施設・老人福祉施設・障害者支援施設・児童福祉施設などの福祉施設の位置と、名称・所在地・分類・管理者です（国土数値情報 P14、令和5年度と令和3年度）。
 
-    - 一部の都道府県・市区町村は別の利用条件があります。商用で使うときは提供元の利用制限を確認してください
+    - 令和5年度データは、提供元の利用条件表で個別条件のある自治体を除いた26都道府県分です。埼玉県は川口市を、愛知県は岡崎市と豊田市を除きます
+    - 他の8県で、令和3年度の利用条件表に公開可・商用利用可と記載された範囲を補っています。各行は source_sha256 で facility.source_file と結合でき、URL の P14-23 または P14-21 で年度を識別できます
   en: |-
-    The locations of welfare facilities such as protection facilities, facilities for the elderly, facilities for persons with disabilities, and child welfare facilities, with their names, addresses, categories, and administrators (National Land Numerical Information P14, fiscal year 2021).
+    The locations of welfare facilities such as protection facilities, facilities for the elderly, facilities for persons with disabilities, and child welfare facilities, with their names, addresses, categories, and administrators (National Land Numerical Information P14, fiscal years 2023 and 2021).
 
-    - Some prefectures and municipalities have separate terms of use. Check the usage restrictions of the provider before commercial use.
+    - The 2023 data covers 26 prefectures, excluding local governments with separate publication or commercial terms. Saitama excludes Kawaguchi, and Aichi excludes Okazaki and Toyota.
+    - The table uses 2021 data for the areas in eight other prefectures whose terms explicitly allow publication and commercial use. Join source_sha256 to facility.source_file and check for P14-23 or P14-21 in the source URL to identify the edition.
 topics:
   - 国土数値情報
   - 福祉施設
   - 施設
   - GIS
 sources:
+  - KsjTmplt-P14-2023
+  - P14_welfare_terms_2023
   - KsjTmplt-P14-v2_1
+  - P14_welfare_terms_2021
 columns:
   - name: prefecture
     title: 都道府県名
@@ -53,7 +58,7 @@ columns:
     description: 当該施設の正式名称
   - name: administrator_code
     title: 管理者コード
-    description: P14_009（その他=0、国=1、都道府県=2、市区町村=3、民間=4、法人=5、不明=9）。製品仕様書 第2.1版の定義に従う
+    description: P14_009（その他=0、国=1、都道府県=2、市区町村=3、民間=4、法人=5、不明=9）。製品仕様書 第3.0版の定義に従う
   - name: administrator
     title: 管理者
   - name: position_accuracy_code

@@ -1,9 +1,12 @@
 {{ config(tags=['tsunami']) }}
 
 SELECT
-    prefecture_code,
-    data_year,
+    areas.prefecture_code,
+    areas.data_year,
     depth_label,
     ST_MakeValid(ST_GeomFromWKB(geom)) AS geometry
-FROM {{ ref('raw_tsunami_inundation') }}
+FROM {{ ref('raw_tsunami_inundation') }} AS areas
+SEMI JOIN {{ ref('raw_tsunami_license') }} AS license
+    ON areas.prefecture_code = license.prefecture_code
+    AND areas.data_year = license.data_year
 WHERE geom IS NOT NULL

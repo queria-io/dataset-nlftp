@@ -19,6 +19,7 @@ topics:
   - 取得ファイル
 sources:
   - KsjTmplt-P04-v3_0
+  - KsjTmplt-P29-2023
   - KsjTmplt-P05-2022
   - KsjTmplt-P14-v2_1
 primary_key: [sha256]

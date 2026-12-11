@@ -6,13 +6,13 @@ description:
   ja: |-
     急傾斜地法に基づいて都道府県知事が指定した急傾斜地崩壊危険区域のポリゴンです。区域内では切土・盛土・立木の伐採などに許可が要ります（国土数値情報 A47、2021 年度）。
 
-    - 提供元がオープンデータとした 23 都道府県だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
+    - 再利用条件を確認した35都道府県のポリゴンを収録しています。出典は国土交通省「国土数値情報（急傾斜地崩壊危険区域データ）」を加工したものです。東京都の原典は2020年6月5日時点です。区域の詳細は所管部署の告示図書で確認してください。兵庫県ではポリゴンの外でも確認が必要です
     - 1 つの区域が複数のポリゴンに分かれます。指定面積は各行に同じ値が入るので、行のまま合計しないでください
     - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
   en: |-
     The polygons of the steep slope failure hazard zones that prefectural governors designated under the Steep Slope Failure Act. Inside the zones, cutting, filling, and felling trees require permission (National Land Numerical Information A47, fiscal year 2021).
 
-    - Only the 23 prefectures that the provider published as open data are included. Where there are no rows, the area may be not included in the data rather than having no hazard zone.
+    - The table covers 35 prefectures and was adapted from MLIT National Land Numerical Information (Steep Slope Failure Hazard Zones). The Tokyo source is current as of June 5, 2020. Check formal boundaries with the relevant local authority. In Hyogo, check even outside the mapped polygons.
     - One zone can be split into several polygons. The designated area has the same value in every row, so do not sum it across rows.
     - Locations are approximate and are not legal documents. They cannot be used as a basis for important matters explanations in real estate transactions.
 topics:
@@ -28,6 +28,7 @@ topics:
   - GIS
 sources:
   - KsjTmplt-A47-2021
+  - R6_Terms_of_Use_Steep_slope
 columns:
   - name: prefecture_code
     title: 都道府県コード
@@ -38,14 +39,14 @@ columns:
     description: 都道府県コードから引いた名称
   - name: city_code
     title: 市町村コード
-    description: A47_002。区域の所在地となる市区町村の5桁のコード。複数の市区町村にまたがる区域は代表の1つが入る。未記載の区域（385行）は NULL
+    description: A47_002。区域の所在地となる市区町村の5桁のコード。複数の市区町村にまたがる区域は代表の1つが入る。未記載の区域（738行）は NULL
     entity: city
   - name: city_and_county
     title: 市町村名
     description: A47_003。現在の所在地となる市町村名。複数の市区町村にまたがる区域は半角カンマ区切りで並ぶ。未記載の区域は NULL
   - name: zone_name
     title: 区域名
-    description: A47_004。区域の名称。都道府県内で一意にならない。5都道府県（岩手・茨城・群馬・徳島・佐賀）では提供元の注記「*R3確認済(不明)」が名称に入る
+    description: A47_004。区域の名称。都道府県内で一意にならない。一部の都道府県では提供元の注記「*R3確認済(不明)」が名称に入る
   - name: address
     title: 所在地
     description: A47_005。「住所」「市町村名」等が公示された所在地

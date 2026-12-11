@@ -1,1 +1,1 @@
-{{ source_file_raw(['medical', 'school', 'welfare', 'public_facility']) }}
+{{ source_file_raw(['medical', 'school', 'welfare/reusable', 'public_facility']) }}
