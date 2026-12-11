@@ -206,6 +206,8 @@ sources:
     url: https://nlftp.mlit.go.jp/ksj/gml/codelist/R3_Terms_of_Use_WelfareInstitution.xlsx
   - id: KsjTmplt-A48-2021
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A48-2021.html
+  - id: R6_Terms_of_Use_DisasterRiskArea
+    url: https://nlftp.mlit.go.jp/ksj/gml/codelist/R6_Terms_of_Use_DisasterRiskArea.xlsx
   - id: KsjTmplt-A31a-2025
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A31a-2025.html
   - id: KsjTmplt-A33-2025
