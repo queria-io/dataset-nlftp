@@ -32,7 +32,7 @@ columns:
     description: 学校の正式名称
   - name: address
     title: 所在地
-    description: P29_005。市区町村名を省いた所在地
+    description: P29_005。原典の表記を収録。都道府県名や市区町村名を含む場合がある
   - name: administrator_code
     title: 管理者コード
     description: P29_006（その他=0、国=1、都道府県=2、市区町村=3、民間=4）
