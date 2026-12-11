@@ -4,16 +4,16 @@ title:
   en: Schools
 description:
   ja: |-
-    小学校・中学校・高等学校・大学・幼稚園・特別支援学校・認定こども園・専修学校などの位置と、名称・所在地・学校分類・管理者です（国土数値情報 P29、令和3年）。
+    小学校・中学校・高等学校・大学・幼稚園・特別支援学校・認定こども園・専修学校などの位置と、名称・所在地・学校分類・管理者です（国土数値情報 P29、2023年度）。
   en: |-
-    The locations of elementary schools, junior high schools, high schools, universities, kindergartens, special needs schools, centers for early childhood education and care, specialized training colleges, and others, with their names, addresses, school categories, and administrators (National Land Numerical Information P29, 2021).
+    The locations of elementary schools, junior high schools, high schools, universities, kindergartens, special needs schools, centers for early childhood education and care, specialized training colleges, and others, with their names, addresses, school categories, and administrators (National Land Numerical Information P29, FY2023).
 topics:
   - 国土数値情報
-  - 医療機関
+  - 学校
   - 施設
   - GIS
 sources:
-  - KsjTmplt-P04-v3_0
+  - KsjTmplt-P29-2023
 columns:
   - name: city_code
     title: 行政区域コード
@@ -40,7 +40,7 @@ columns:
     title: 管理者
   - name: school_status_code
     title: 休校区分コード
-    description: P29_007（調査なし=0、開校中=1、休校中=2）
+    description: P29_007（調査なし=0、開校中=1、休校中=2）。公式コード表にない値は名称を付けず元の値を収録します
   - name: school_status
     title: 休校区分
   - name: geometry
