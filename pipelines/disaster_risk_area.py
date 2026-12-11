@@ -17,9 +17,8 @@ A47 急傾斜地崩壊危険区域・A52 砂防指定地）のように都道府
   オープンデータにて公開 / 条件付き公開 / 非公開 / 未作成
 
 のいずれかで示され、1 行が 1 つの指定公共団体（県または市町村）にあたる。
-ここでは「オープンデータにて公開」の指定公共団体だけを取り込む。条件付き公開の
-条件詳細は「商用利用不可・再配布不可」から精度の注意書きまで団体ごとにばらばらで、
-機械的に読み分けられないため区分ごと落とす。
+「オープンデータにて公開」の指定公共団体と、条件付き公開のうち出典表示または
+位置精度に関する注意書きの確認で再利用できる3団体を取り込む。
 
 一覧の行と地物の対応は指定主体区分（A48_004）で決まる。区分が都道府県なら
 その都道府県の県の行（行政CD が <都道府県コード>000）、市町村なら代表行政
@@ -96,7 +95,7 @@ TERMS_COLUMNS = {
     "condition_detail": (7, "条件詳細"),
 }
 
-# 取り込む使用許諾。これ以外（条件付き公開・非公開・未作成）は除外する
+# 無条件で取り込む使用許諾。条件付き公開は下の個別確認に従う
 OPEN_DISCLOSURE = "オープンデータにて公開"
 
 # オープンデータにて公開の行政CD（令和6年度版の一覧）。末尾が 000 のものは
@@ -221,6 +220,23 @@ OPEN_ADMIN_CODES = {
     "47000",
 }
 
+# 確認した使用条件を全文で照合する。商用利用や再配布に関する条件が加わったら停止する。
+REUSABLE_CONDITIONS = {
+    "01513": "区域形状は暫定で正確ではないため、詳細は中頓別町へご確認ください",
+    "22000": (
+        "・このデータは、クリエイティブ・コモンズ 表示 4.0 ライセンスの下に提供されています。\n"
+        "・このデータは、自由に利用できます。\n"
+        "・このデータを元に作成したものに、本システムのデータを利用している旨の表示と、リンクの掲載を願います。\n"
+        "・このデータの利用によって生じた損害に対して、一切の責任を負いません。"
+    ),
+    "27219": (
+        "データの取り扱いについて、下記の注意点に同意すれば利用可能\n"
+        "→位置情報に誤差が生じている場合もあります。"
+    ),
+}
+
+ALLOWED_ADMIN_CODES = OPEN_ADMIN_CODES | REUSABLE_CONDITIONS.keys()
+
 # 配布データにあるが一覧に無い代表行政コード。判定できないので取り込まない
 UNLISTED_ADMIN_CODES = {"42308", "42391"}
 
@@ -322,7 +338,7 @@ def _restricted_names(terms: list[dict[str, str]]) -> dict[str, list[str]]:
     """
     names: dict[str, list[str]] = {}
     for t in terms:
-        if t["disclosure"] == OPEN_DISCLOSURE:
+        if t["admin_code"] in ALLOWED_ADMIN_CODES:
             continue
         name = t["organization"].replace("〃", "").strip()
         if not name.endswith(("市", "区", "町", "村")):
@@ -348,7 +364,16 @@ def _load_terms(dest: Path) -> list[dict[str, str]]:
         raise SystemExit(
             f"terms of use changed: open organizations added {added}, removed {removed}"
         )
-    logger.info(f"  terms of use: {len(open_codes)} organizations open data")
+    for code, expected in REUSABLE_CONDITIONS.items():
+        rows = [t for t in terms if t["admin_code"] == code]
+        if len(rows) != 1 or any(
+            t["disclosure"] != "条件付き公開"
+            or t["condition"]
+            or t["condition_detail"] != expected
+            for t in rows
+        ):
+            raise SystemExit(f"terms of use changed for conditionally reusable organization {code}")
+    logger.info(f"  terms of use: {len(ALLOWED_ADMIN_CODES)} reusable organizations")
     return terms
 
 
@@ -360,11 +385,15 @@ def _write_terms(dest: Path, terms: list[dict[str, str]]) -> None:
         con.execute(
             "CREATE TEMP TABLE terms ("
             + ", ".join(f"{name} VARCHAR" for name in columns)
-            + ")"
+            + ", reusable BOOLEAN)"
         )
         con.executemany(
-            f"INSERT INTO terms VALUES ({', '.join('?' * len(columns))})",
-            [tuple(t[name] for name in columns) for t in terms],
+            f"INSERT INTO terms VALUES ({', '.join('?' * (len(columns) + 1))})",
+            [
+                tuple(t[name] for name in columns)
+                + (t["admin_code"] in ALLOWED_ADMIN_CODES,)
+                for t in terms
+            ],
         )
         con.execute(
             f"COPY terms TO '{(dest / 'terms.parquet').as_posix()}' "
@@ -436,7 +465,7 @@ def _convert(
     Parquet が変換済みとして残らないようにする。
     """
     tmp_path = parquet_path.with_suffix(".parquet.tmp")
-    allowed = ", ".join(f"'{code}'" for code in sorted(OPEN_ADMIN_CODES))
+    allowed = ", ".join(f"'{code}'" for code in sorted(ALLOWED_ADMIN_CODES))
     known = ", ".join(f"'{code}'" for code in sorted(listed | UNLISTED_ADMIN_CODES))
     con = duckdb.connect()
     try:
@@ -515,7 +544,7 @@ def _convert(
 
 
 def download_disaster_risk_area(dest_dir: str) -> None:
-    """災害危険区域データ（オープンデータ公開の地方公共団体のみ）を Parquet 化する。
+    """災害危険区域データ（再利用条件を確認した指定団体）を Parquet 化する。
 
     都道府県ごとに zip をダウンロードして Parquet に変換し、zip は変換後すぐ
     削除する。変換済みのファイルはスキップするため、途中で中断しても再実行で
@@ -523,7 +552,7 @@ def download_disaster_risk_area(dest_dir: str) -> None:
     """
     dest = Path(dest_dir)
     tmp_dir = dest / "tmp"
-    parquet_dir = dest / "parquet"
+    parquet_dir = dest / "parquet_reusable"
     for d in (tmp_dir, parquet_dir):
         d.mkdir(parents=True, exist_ok=True)
 

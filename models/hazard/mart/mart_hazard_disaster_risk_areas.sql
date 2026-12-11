@@ -1,6 +1,6 @@
 {{ config(tags=['disaster_risk_area']) }}
 
--- 災害危険区域のポリゴン（オープンデータ公開の地方公共団体が指定した区域のみ）
+-- 災害危険区域のポリゴン（再利用条件を確認した地方公共団体が指定した区域）
 SELECT
     prefecture_code,
     {{ prefecture_name_from_code('prefecture_code') }} AS prefecture,

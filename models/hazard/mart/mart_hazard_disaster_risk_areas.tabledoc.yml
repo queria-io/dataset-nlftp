@@ -6,13 +6,13 @@ description:
   ja: |-
     建築基準法第39条に基づいて地方公共団体が条例で指定した災害危険区域のポリゴンです。区域内では住居用の建築物が制限されます（国土数値情報 A48、2021 年度）。
 
-    - 提供元がオープンデータとした地方公共団体（35 都道府県・550 市区町村）だけを収録しています。行が無い場所は「区域が無い」ではなく「収録していない」場合を含みます
+    - 36都道府県・586市区町村を収録しています。出典は国土交通省「国土数値情報（災害危険区域データ）」を加工したものです。静岡県指定分は CC BY 4.0 で、再利用時に出典と配布ページへのリンクを表示してください。中頓別町の区域形状は暫定で、詳細は町に確認してください。和泉市の区域は位置に誤差がある場合があります
     - 1 つの区域が複数のポリゴンに分かれます。指定面積は各行に同じ値が入るので、行のまま合計しないでください
     - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません
   en: |-
     The polygons of the disaster hazard areas that local governments designated by ordinance under Article 39 of the Building Standards Act. Residential buildings are restricted inside these areas (National Land Numerical Information A48, fiscal year 2021).
 
-    - Only local governments that the provider published as open data (35 prefectures and 550 municipalities) are included. Where there are no rows, the area may be not included in the data rather than having no hazard area.
+    - The table covers 36 prefectures and 586 municipalities and was adapted from MLIT National Land Numerical Information (Disaster Hazard Areas). Shizuoka Prefecture designations require attribution and a link to the source under CC BY 4.0. Nakatonbetsu has provisional boundaries. Izumi boundaries may have positional errors.
     - One area can be split into several polygons. The designated area has the same value in every row, so do not sum it across rows.
     - Locations are approximate and are not legal documents. They cannot be used as a basis for important matters explanations in real estate transactions.
 topics:
@@ -50,10 +50,10 @@ columns:
     description: A48_004。区域を指定した地方公共団体の区分（都道府県 / 市町村）。原典の値で、市が指定した区域に都道府県が入っていることがある（愛媛県の283行）
   - name: zone_name
     title: 区域名
-    description: A48_005。区域の箇所名等その区域の名称。都道府県内で一意にならない。未記載の区域（3,239行）は NULL
+    description: A48_005。区域の箇所名等その区域の名称。都道府県内で一意にならない。未記載の区域（3,240行）は NULL
   - name: address
     title: 所在地
-    description: A48_006。区域の所在地。未記載の区域（1,223行）は NULL。原典の桁数の上限で切られている行が233あり、末尾が半角スペースとアスタリスクで終わる
+    description: A48_006。区域の所在地。未記載の区域（1,362行）は NULL。原典の桁数の上限で切られている行が234あり、末尾が半角スペースとアスタリスクで終わる
   - name: reason
     title: 指定理由
     description: A48_007。区域を指定した理由の区分（水害（河川） / 水害（海） / 水害（河川・海） / 急傾斜地崩壊等 / 地すべり等 / 火山被害 / その他）
@@ -71,13 +71,13 @@ columns:
     description: A48_011。区域を指定した根拠となる条例の名称
   - name: designated_area_ha
     title: 指定面積（ha）
-    description: A48_012。区域の面積。区域が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載の区域（10,300行）は NULL
+    description: A48_012。区域の面積。区域が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載の区域（11,823行）は NULL
   - name: reference_scale
     title: 縮尺
     description: A48_013。参照資料の縮尺。記載があるのは 3,045 行。未記載は NULL
   - name: remarks
     title: その他
-    description: A48_014。地方公共団体が指定する区域の区分や災害危険基準高等。記載があるのは 1,065 行。未記載は NULL
+    description: A48_014。地方公共団体が指定する区域の区分や災害危険基準高等。記載があるのは 1,096 行。未記載は NULL
   - name: geometry
     title: 区域ポリゴン
     description: 'CRS: EPSG:6668 (JGD2011)'
