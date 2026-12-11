@@ -1,7 +1,7 @@
 {{ config(tags=['landslide_prevention']) }}
 
 SELECT
-    prefecture_code,
+    zones.prefecture_code,
     NULLIF(municipality_code, '') AS city_code,
     NULLIF(municipality_name, '') AS city_and_county,
     NULLIF(zone_name, '') AS zone_name,
@@ -21,5 +21,9 @@ SELECT
         THEN ST_CollectionExtract(ST_MakeValid(ST_GeomFromWKB(geom)), 3)
         ELSE ST_MakeValid(ST_GeomFromWKB(geom))
     END AS geometry
-FROM {{ ref('raw_landslide_prevention_zone') }}
+FROM {{ ref('raw_landslide_prevention_zone') }} AS zones
+SEMI JOIN {{ ref('raw_landslide_prevention_terms') }} AS terms
+    ON zones.prefecture_code = terms.prefecture_code
+    AND {{ landslide_prevention_agency_name('zones.competent_agency_code') }} = terms.agency_name
+    AND terms.redistribution_allowed
 WHERE geom IS NOT NULL
