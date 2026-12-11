@@ -8,13 +8,15 @@ description:
 
     - 商用利用・再配信の条件を確認した整備版を収録しています。行が無い地域には、区域が設定されていない場所と収録対象外の場所があります
     - 千葉県の収録範囲は東京湾沿岸（2020年度）です。利用にあたり[千葉県の説明資料](https://www.pref.chiba.lg.jp/kakan/shinsui/documents/setsumeisiryou.pdf)を確認してください
-    - 浸水深の区分は都道府県が公開している区域図と異なることがあります
+    - 出典は国土交通省「国土数値情報（高潮浸水想定区域）」をQueriaが加工したものです。再配布時は出典・加工者名を表示し、免責と地図精度による適用限界を利用者に伝えてください。香川県は利用に伴う損害等について責任を負いません
+    - 浸水深の区分は都道府県が公開している区域図と異なることがあり、実際の高潮は想定範囲を超える場合があります
   en: |-
     The polygons of the areas inundated by the maximum assumed storm surge, which prefectures set under the Flood Control Act, by inundation depth category (National Land Numerical Information A49, fiscal year 2024).
 
     - Includes files cleared for commercial use and redistribution. Areas without rows may be outside the dataset coverage.
     - Chiba coverage is limited to the Tokyo Bay coast (FY2020). Consult the [prefecture’s explanatory notes](https://www.pref.chiba.lg.jp/kakan/shinsui/documents/setsumeisiryou.pdf) before use.
-    - The inundation depth categories can differ from those of the area maps that the prefectures publish.
+    - Queria adapted this table from MLIT National Land Numerical Information (Storm Surge Inundation Areas). When redistributing, credit the source and processor and pass on the disclaimers and map accuracy limitations to end users. Kagawa Prefecture accepts no liability for damages arising from use.
+    - The depth categories can differ from prefectural maps and actual storm surge can exceed the modeled extent.
 topics:
   - 国土数値情報
   - 高潮
@@ -28,6 +30,8 @@ topics:
   - GIS
 sources:
   - KsjTmplt-A49-2024
+  - KsjTmplt-A49-2022
+  - KsjTmplt-A49-2020
 columns:
   - name: prefecture_code
     title: 都道府県コード

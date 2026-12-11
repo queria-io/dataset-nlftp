@@ -45,6 +45,13 @@ logger = logging.getLogger("pipelines")
 # 配布ページはデータ基準年度ごとに新設される。新しい年度が出ても既存のページには
 # 追記されないので、年次更新のときはここを新しい年度のページに差し替える
 PAGE_URL = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A49-2024.html"
+EDITION_2020_URL = PAGE_URL.replace("2024", "2020")
+EDITION_2022_URL = PAGE_URL.replace("2024", "2022")
+EDITION_2023_URL = PAGE_URL.replace("2024", "2023")
+KAGAWA_DISCLAIMER = (
+    "香川県：提供したデータを利用することによって、利用者及び第三者に発生する"
+    "直接または間接の損失、損害および障害等について、香川県は一切の責任を負いません。"
+)
 
 # 千葉県の条件は東京湾沿岸の説明資料を確認すること。許諾は確認したファイルに絞る。
 REVIEWED_CONDITIONS = {
@@ -129,9 +136,9 @@ def _prefectures() -> set[str] | None:
     return {p.strip() for p in env.split(",") if p.strip()}
 
 
-def _fetch_page() -> str:
+def _fetch_page(url: str = PAGE_URL) -> str:
     """配布ページの HTML を取得する（HTML コメントは落とす）。"""
-    html = fetch_text(PAGE_URL)
+    html = fetch_text(url)
     return re.sub(r"<!--.*?-->", "", html, flags=re.DOTALL)
 
 
@@ -281,15 +288,39 @@ def _select_files() -> tuple[
     if len(files) < MIN_FILES:
         raise SystemExit(f"download list parse looks broken: {len(files)} files")
 
+    # 2024 年版は過年度整備分の利用条件を配布時のページに委ねている。
+    # 2021 年整備分は独立したページがなく、2022 年版にまとめて掲載されている。
+    html_2022 = _fetch_page(EDITION_2022_URL)
+    editions = {
+        2020: _fetch_page(EDITION_2020_URL),
+        2021: html_2022,
+        2022: html_2022,
+        2023: _fetch_page(EDITION_2023_URL),
+        2024: html,
+    }
+    original_categories = {year: _parse_disclosure(page) for year, page in editions.items()}
     approved_files = []
     approvals = []
     for stem, pref, year, url in files:
-        category = categories.get(pref)
+        current = categories.get(pref)
+        original = original_categories.get(year, {}).get(pref)
         conditions_url = REVIEWED_CONDITIONS.get(stem)
-        if category == OPEN_CATEGORY:
+        if original == OPEN_CATEGORY and current == OPEN_CATEGORY:
             approvals.append((pref, year, OPEN_CATEGORY, None))
-        elif category == CONDITIONAL_CATEGORY and conditions_url and conditions_url in html:
+        elif (
+            original == current == CONDITIONAL_CATEGORY
+            and conditions_url
+            and conditions_url in editions[year]
+            and conditions_url in html
+        ):
             approvals.append((pref, year, CONDITIONAL_CATEGORY, conditions_url))
+        elif (
+            stem == "A49-22_37"
+            and original == CONDITIONAL_CATEGORY
+            and current == OPEN_CATEGORY
+            and KAGAWA_DISCLAIMER in editions[year]
+        ):
+            approvals.append((pref, year, CONDITIONAL_CATEGORY, EDITION_2022_URL))
         else:
             continue
         approved_files.append((stem, pref, year, url))
