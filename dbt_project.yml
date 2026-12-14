@@ -20,6 +20,13 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+    port:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     boundary:
       raw:
         +materialized: ephemeral

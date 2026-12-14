@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: stg_port_flow
+  - name: stg_port_flow_category
+  - name: stg_port_sea_route
+  - name: stg_port_source_file

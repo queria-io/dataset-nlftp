@@ -1,0 +1,37 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 港湾間流通量（品種別）
+  en: Cargo flows between ports by commodity
+description:
+  ja: |-
+    港湾間流通量を中分類の品種（81 種）ごとの行に展開したものです（国土数値情報 S10a、2016年度版。流通量は2015年）。1 行が 1 つの港湾間 × 1 品種で、流通量が 0 の品種は行にしていません。
+
+    - flow_id で flows に結び付けます。出発港・到着港・線の形は flows にあります
+    - 品種コードと品種名は原典のコードリスト（PortRouteCd）に従います
+    - 同じ港湾間で品種を合計すると、flows の大分類の合計と一致します
+  en: |-
+    The cargo flows between ports expanded into one row per detailed commodity group (81 groups) (National Land Numerical Information S10a, fiscal 2016 edition; volumes are for 2015). One row is one pair of ports and one commodity group; commodity groups with a volume of 0 have no row.
+
+    - Join to flows with flow_id. The departure and arrival ports and the line geometry are in flows.
+    - Commodity codes and names follow the code list of the source (PortRouteCd).
+    - Summed over commodity groups for the same pair of ports, the volumes equal the sum of the major groups in flows.
+topics:
+  - 国土数値情報
+  - 港湾
+  - 物流
+sources:
+  - KsjTmplt-S10a-2016
+primary_key: [flow_id, category_code]
+columns:
+  - name: flow_id
+    title: 流通量ID
+    description: flows の flow_id
+  - name: category_code
+    title: 品種コード
+    description: 中分類の 3 桁のコード（011 麦 〜 541 分類不能のもの）
+  - name: category_name
+    title: 品種名
+    description: 中分類の名称
+  - name: tons
+    title: 流通量（トン）
+    description: S10a_027〜S10a_107

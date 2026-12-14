@@ -13,6 +13,7 @@
 - 「国土数値情報（250mメッシュ別将来推計人口データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-mesh250r6.html）
 - 「国土数値情報（鉄道データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html）
 - 「国土数値情報（空港データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-C28-2021.html）
+- 「国土数値情報（港湾間流通量・海上経路データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-S10a-2016.html）
 - 「国土数値情報（医療機関データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P04-v3_0.html）
 - 「国土数値情報（医療圏データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A38-2020.html）
 - 「国土数値情報（学校データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html）
@@ -136,6 +137,10 @@
 | `population.future_population_by_mesh_500m` | 将来推計人口（500mメッシュ） |
 | `population.future_population_by_mesh_1km` | 将来推計人口（1kmメッシュ） |
 | `population.future_population_by_city` | 将来推計人口（市区町村別） |
+| `port.flows` | 港湾間流通量 |
+| `port.flows_by_category` | 港湾間流通量（品種別） |
+| `port.sea_routes` | 海上定期便の航路 |
+| `port.source_file` | 取得したファイル（港湾間流通量・海上経路） |
 | `railway.lines` | 鉄道路線 |
 | `railway.passengers_by_station_annual` | 駅別乗降客数 |
 | `railway.stations` | 駅 |
@@ -378,6 +383,58 @@ previous_population / previous_area_km2 は前回国勢調査（2015年）時点
 高齢化率の読み方は500mメッシュと同じで、メッシュ単位では読まず総人口で重み付けして平均する。elderly_ratio_2025 が 0 になる行（population_2025 は正）は 13.8%、100 を超える行は 1.8% ある。
 
 国土数値情報「250mメッシュ別将来推計人口（R6国政局推計）」。推計値は総務省「令和2年国勢調査」と国立社会保障・人口問題研究所「日本の地域別将来推計人口（令和5年推計）」に基づく。
+
+## port.flows
+
+出発港と到着港を結ぶ線と、その間の貨物の流通量・定期便の就航数・積載可能量。S10a（2016年度版。流通量は2015年の港湾調査年報の値）の港湾間流通量。1 行 = 出発港から到着港への 1 方向の組（往復は別の行。11,085 行）。2016年度版より新しい版は無い。
+
+- flow_id: 流通量ID（配布ファイル内の行の通し番号 OGC_FID。2016年度版のファイルに対する番号）
+- origin_prefecture / origin_port: 出発港の都道府県・港湾名（S10a_001 / S10a_002。国外の港は都道府県が NULL で、港湾名に国名が入る）
+- origin_is_overseas: 出発港が国外か（出発港が国外の行は 1,763 行）
+- destination_prefecture / destination_port: 到着港の都道府県・港湾名（S10a_003 / S10a_004）
+- destination_is_overseas: 到着港が国外か（到着港が国外の行は 1,799 行）
+- weekly_passenger_cargo_ship_services / weekly_ferry_services / weekly_cargo_ship_services / weekly_roro_ship_services: 貨客船・フェリー・貨物船・RORO 船の 1 週間あたりの定期便就航数（S10a_005〜008。就航数が 1 以上の行は 709 行で、それ以外は 0）
+- passenger_capacity: 運搬可能旅客数（S10a_009。原典が欠測（-9999）とした 216 行は NULL）
+- capacity_trucks / capacity_chassis / capacity_trailers / capacity_medium_vehicles / capacity_passenger_cars: 積載可能台数（S10a_010〜014）
+- capacity_containers: 積載可能個数（S10a_015）
+- capacity_other_tons: その他の積載可能量（S10a_016。トン）
+- chemicals_transportable: 化成品を運べるか（S10a_017。○ が true、× が false。値があるのは 673 行で、就航数が 1 以上の 709 行のうち 38 行は NULL）
+- tons_agriculture_fishery / tons_forestry / tons_minerals / tons_metal_machinery / tons_chemicals / tons_light_industry / tons_miscellaneous_industry / tons_special / tons_unclassified: 大分類ごとの流通量（S10a_018〜026。トン）
+- geometry: 出発港と到着港を結ぶ直線（EPSG:6668 / JGD2011。実際の航路ではない）
+- source_sha256: この行を読んだファイルの SHA-256（port.source_file の sha256 に当たる）
+
+## port.flows_by_category
+
+港湾間流通量を中分類の品種（81 種）ごとの行に展開したもの。1 行 = 1 つの港湾間 × 1 品種（流通量が 0 の品種は行にしていない。46,143 行）。同じ港湾間で品種を合計すると、port.flows の大分類の合計と一致する。
+
+- flow_id: 流通量ID（port.flows の flow_id）
+- category_code: 品種コード（中分類の 3 桁のコード。011 麦 〜 541 分類不能のもの）
+- category_name: 品種名
+- tons: 流通量（S10a_027〜107。トン）
+
+## port.sea_routes
+
+内航船舶の定期便の航路。S10a（2016年度版、2016年の時点）の海上経路。1 行 = 航路 1 本（496 行）。出発港・寄港地・到着港・船種・総トン数が同じ航路が 3 組ある（苅田から横須賀の 2 本は全列が同じで、博多と那覇の往復それぞれ 2 本は距離・積載可能量・就航数が違う別の便）。route_id で区別する。
+
+- route_id: 航路ID（配布ファイル内の行の通し番号 OGC_FID。2016年度版のファイルに対する番号）
+- origin_prefecture / origin_port: 出発港の都道府県・港湾名（S10a_108 / S10a_109）
+- port_of_call_prefecture / port_of_call: 寄港地の都道府県・港湾名（S10a_110 / S10a_111。寄港地が無い 314 行は NULL）
+- destination_prefecture / destination_port: 到着港の都道府県・港湾名（S10a_112 / S10a_113）
+- ship_type: 船種（S10a_114。貨客船・フェリー・貨物船・RORO船）
+- distance_km: 航行距離（S10a_115。原典が欠測（9999）とした 198 行は NULL）
+- gross_tonnage: 総トン数（S10a_116）
+- capacity_trucks / capacity_chassis / capacity_trailers / capacity_medium_vehicles / capacity_passenger_cars: 積載可能台数（S10a_117〜121）
+- capacity_containers: 積載可能個数（S10a_122）
+- capacity_other_tons: その他の積載可能量（S10a_123。トン）
+- chemicals_transportable: 化成品を運べるか（S10a_124。○ が true、× が false）
+- passenger_capacity: 運搬可能旅客数（S10a_125。原典が欠測（-9999）とした 145 行は NULL）
+- weekly_services: 1 週間あたりの就航数（S10a_126。原典が欠測（-1）とした 2 行は NULL）
+- geometry: 出発港・寄港地・到着港を結ぶ折れ線（EPSG:6668 / JGD2011。実際の航跡ではない）
+- source_sha256: この行を読んだファイルの SHA-256（port.source_file の sha256 に当たる）
+
+## port.source_file
+
+国土数値情報ダウンロードサイトから取得した港湾間流通量・海上経路データの zip の一覧。1 行 = 1 ファイル。
 
 ## railway.lines
 
@@ -1439,6 +1496,10 @@ local_government_code は原典の 5 桁の市区町村コード（チェック�
 大規模盛土造成地は「大規模盛土造成地（A54、2023年）」を使用する。市町村が造成前後の地形図を重ねて抽出した谷埋め型・腹付け型の大規模盛土造成地の概ねの範囲を、ポリゴンとして収録する。座標参照系は EPSG:6668（JGD2011）。使用許諾は CC BY 4.0 で、47都道府県すべてに配布がある。
 
 - 大規模盛土造成地（A54-2023）: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A54-2023.html
+
+港湾間流通量・海上経路は「港湾間流通量・海上経路（S10a、2016年度）」を使用する。港湾調査年報に基づく港湾間の品種別流通量と、内航船舶の定期便の航路を収録する。座標参照系は EPSG:6668（JGD2011）。使用許諾は商用可で、全国版の zip が1つある。同じ一覧の空港間流通量（S10b）は非商用なので収録しない。
+
+- 港湾間流通量・海上経路（S10a-2016）: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-S10a-2016.html
 
 湖沼は「湖沼（W09、2005年）」を使用する。全国の湖沼と貯水池の範囲を数値地図25000（空間データ基盤）から取得し、湖沼名・行政区域コード・最大水深・水面標高を付けたポリゴンとして収録する。座標参照系は EPSG:4612（JGD2000）。使用許諾は商用可で、全国版の zip が1つある。この地図の作成にあたっては、国土地理院長の承認を得て、同院発行の数値地図25000（空間データ基盤）、数値地図25000（地名・公共施設）を使用している（承認番号 平27情使、第585号）。
 
