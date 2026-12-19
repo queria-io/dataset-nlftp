@@ -39,7 +39,8 @@
 37. natural_park:           自然公園地域データ取得 (A10)
 38. airport:                空港データ取得 (C28)
 39. historic_district:      伝統的建造物群保存地区データ取得 (A43)
-40. dbt:                    dbt ビルド
+40. port:                   港湾間流通量・海上経路データ取得 (S10a)
+41. dbt:                    dbt ビルド
 """
 
 import logging
@@ -76,6 +77,7 @@ from pipelines.mt_city import extract_mt_city
 from pipelines.multi_stage_flood import download_multi_stage_flood
 from pipelines.natural_park import download_natural_park
 from pipelines.pluvial_flood import download_pluvial_flood
+from pipelines.port import download_port
 from pipelines.public_facility import download_public_facility
 from pipelines.railway import download_railway
 from pipelines.rename_published import rename_published
@@ -131,165 +133,169 @@ def main():
     rename_published()
 
     # 1. 行政区域データ (国土数値情報 N03)
-    logger.info("1/40: administrative_boundary (行政区域データ)")
+    logger.info("1/41: administrative_boundary (行政区域データ)")
     download_administrative_boundary("data/administrative_boundary")
     # 過去年（2015〜2025）
     download_administrative_boundary_history("data/administrative_boundary_history")
 
     # 2. 市区町村マスタ (アドレス・ベース・レジストリ)
-    logger.info("2/40: mt_city (市区町村マスタ)")
+    logger.info("2/41: mt_city (市区町村マスタ)")
     extract_mt_city("data/mt_city")
 
     # 3. 将来推計人口メッシュ (国土数値情報 1kmメッシュ R6推計)
-    logger.info("3/40: future_population (将来推計人口メッシュ)")
+    logger.info("3/41: future_population (将来推計人口メッシュ)")
     download_future_population("data/future_population")
 
     # 4. 将来推計人口メッシュ (国土数値情報 500mメッシュ R6推計)
-    logger.info("4/40: future_population_500m (将来推計人口メッシュ 500m)")
+    logger.info("4/41: future_population_500m (将来推計人口メッシュ 500m)")
     download_future_population_500m("data/future_population_500m")
 
     # 5. 将来推計人口メッシュ (国土数値情報 250mメッシュ R6推計)
-    logger.info("5/40: future_population_250m (将来推計人口メッシュ 250m)")
+    logger.info("5/41: future_population_250m (将来推計人口メッシュ 250m)")
     download_future_population_250m("data/future_population_250m")
 
     # 6. 鉄道データ (国土数値情報 N02 駅・路線)
-    logger.info("6/40: railway (鉄道データ)")
+    logger.info("6/41: railway (鉄道データ)")
     download_railway("data/railway")
 
     # 7. 医療機関データ (国土数値情報 P04)
-    logger.info("7/40: medical (医療機関データ)")
+    logger.info("7/41: medical (医療機関データ)")
     download_medical("data/medical")
 
     # 8. 学校データ (国土数値情報 P29)
-    logger.info("8/40: school (学校データ)")
+    logger.info("8/41: school (学校データ)")
     download_school("data/school")
 
     # 9. バス停留所・バスルート (国土数値情報 P11 / N07)
-    logger.info("9/40: transit (バス停留所・バスルート)")
+    logger.info("9/41: transit (バス停留所・バスルート)")
     download_transit("data/transit")
 
     # 10. 洪水浸水想定区域データ (国土数値情報 A31a)
-    logger.info("10/40: flood (洪水浸水想定区域データ)")
+    logger.info("10/41: flood (洪水浸水想定区域データ)")
     download_flood("data/flood")
 
     # 11. 都市地域土地利用細分メッシュ (国土数値情報 L03-b-u)
-    logger.info("11/40: landuse (土地利用細分メッシュ)")
+    logger.info("11/41: landuse (土地利用細分メッシュ)")
     download_landuse("data/landuse")
 
     # 12. 駅別乗降客数 (国土数値情報 S12)
-    logger.info("12/40: station_passenger (駅別乗降客数)")
+    logger.info("12/41: station_passenger (駅別乗降客数)")
     download_station_passenger("data/station_passenger")
 
     # 13. 福祉施設データ (国土数値情報 P14)
-    logger.info("13/40: welfare (福祉施設データ)")
+    logger.info("13/41: welfare (福祉施設データ)")
     download_welfare("data/welfare")
 
     # 14. 用途地域データ (国土数値情報 A29)
-    logger.info("14/40: zoning (用途地域データ)")
+    logger.info("14/41: zoning (用途地域データ)")
     download_zoning("data/zoning")
 
     # 15. 通学区域データ (国土数値情報 A27 小学校区 / A32 中学校区)
-    logger.info("15/40: school_district (通学区域データ)")
+    logger.info("15/41: school_district (通学区域データ)")
     download_school_district("data/school_district")
 
     # 16. 津波浸水想定データ (国土数値情報 A40)
-    logger.info("16/40: tsunami (津波浸水想定データ)")
+    logger.info("16/41: tsunami (津波浸水想定データ)")
     download_tsunami("data/tsunami")
 
     # 17. 土砂災害警戒区域データ (国土数値情報 A33)
-    logger.info("17/40: landslide (土砂災害警戒区域データ)")
+    logger.info("17/41: landslide (土砂災害警戒区域データ)")
     download_landslide("data/landslide")
 
     # 18. 高潮浸水想定区域データ (国土数値情報 A49)
-    logger.info("18/40: storm_surge (高潮浸水想定区域データ)")
+    logger.info("18/41: storm_surge (高潮浸水想定区域データ)")
     download_storm_surge("data/storm_surge")
 
     # 19. 医療圏データ (国土数値情報 A38)
-    logger.info("19/40: medical_area (医療圏データ)")
+    logger.info("19/41: medical_area (医療圏データ)")
     download_medical_area("data/medical_area")
 
     # 20. 市町村役場等及び公的集会施設データ (国土数値情報 P05)
-    logger.info("20/40: public_facility (市町村役場等及び公的集会施設データ)")
+    logger.info("20/41: public_facility (市町村役場等及び公的集会施設データ)")
     download_public_facility("data/public_facility")
 
     # 21. 人口集中地区データ (国土数値情報 A16)
-    logger.info("21/40: did (人口集中地区データ)")
+    logger.info("21/41: did (人口集中地区データ)")
     download_did("data/did")
 
     # 22. 雨水出水（内水）浸水想定区域データ (国土数値情報 A51)
-    logger.info("22/40: pluvial_flood (雨水出水（内水）浸水想定区域データ)")
+    logger.info("22/41: pluvial_flood (雨水出水（内水）浸水想定区域データ)")
     download_pluvial_flood("data/pluvial_flood")
 
     # 23. 多段階浸水想定データ (国土数値情報 A53)
-    logger.info("23/40: multi_stage_flood (多段階浸水想定データ)")
+    logger.info("23/41: multi_stage_flood (多段階浸水想定データ)")
     download_multi_stage_flood("data/multi_stage_flood")
 
     # 24. 過疎地域データ (国土数値情報 A17)
-    logger.info("24/40: depopulated_area (過疎地域データ)")
+    logger.info("24/41: depopulated_area (過疎地域データ)")
     download_depopulated_area("data/depopulated_area")
 
     # 25. 急傾斜地崩壊危険区域データ (国土数値情報 A47)
-    logger.info("25/40: steep_slope (急傾斜地崩壊危険区域データ)")
+    logger.info("25/41: steep_slope (急傾斜地崩壊危険区域データ)")
     download_steep_slope("data/steep_slope")
 
     # 26. 地すべり防止区域データ (国土数値情報 A46)
-    logger.info("26/40: landslide_prevention (地すべり防止区域データ)")
+    logger.info("26/41: landslide_prevention (地すべり防止区域データ)")
     download_landslide_prevention("data/landslide_prevention")
 
     # 27. 砂防指定地データ (国土数値情報 A52)
-    logger.info("27/40: sabo (砂防指定地データ)")
+    logger.info("27/41: sabo (砂防指定地データ)")
     download_sabo("data/sabo")
 
     # 28. 災害危険区域データ (国土数値情報 A48)
-    logger.info("28/40: disaster_risk_area (災害危険区域データ)")
+    logger.info("28/41: disaster_risk_area (災害危険区域データ)")
     download_disaster_risk_area("data/disaster_risk_area")
 
     # 29. 特殊土壌地帯データ (国土数値情報 A23)
-    logger.info("29/40: special_soil_area (特殊土壌地帯データ)")
+    logger.info("29/41: special_soil_area (特殊土壌地帯データ)")
     download_special_soil_area("data/special_soil_area")
 
     # 30. 特定農山村地域データ (国土数値情報 A25)
-    logger.info("30/40: specified_rural_area (特定農山村地域データ)")
+    logger.info("30/41: specified_rural_area (特定農山村地域データ)")
     download_specified_rural_area("data/specified_rural_area")
 
     # 31. 低位地帯データ (国土数値情報 G08)
-    logger.info("31/40: lowland (低位地帯データ)")
+    logger.info("31/41: lowland (低位地帯データ)")
     download_lowland("data/lowland")
 
     # 32. 大規模盛土造成地データ (国土数値情報 A54)
-    logger.info("32/40: large_fill (大規模盛土造成地データ)")
+    logger.info("32/41: large_fill (大規模盛土造成地データ)")
     download_large_fill("data/large_fill")
 
     # 33. 湖沼データ (国土数値情報 W09)
-    logger.info("33/40: lake (湖沼データ)")
+    logger.info("33/41: lake (湖沼データ)")
     download_lake("data/lake")
 
     # 34. 三大都市圏計画区域データ (国土数値情報 A03)
-    logger.info("34/40: metropolitan_area (三大都市圏計画区域データ)")
+    logger.info("34/41: metropolitan_area (三大都市圏計画区域データ)")
     download_metropolitan_area("data/metropolitan_area")
 
     # 35. 位置参照情報 (街区レベル / 大字・町丁目レベル)
-    logger.info("35/40: isj (位置参照情報)")
+    logger.info("35/41: isj (位置参照情報)")
     download_isj("data/isj")
 
     # 36. 標高・傾斜度3次メッシュデータ (国土数値情報 G04-a)
-    logger.info("36/40: terrain (標高・傾斜度メッシュデータ)")
+    logger.info("36/41: terrain (標高・傾斜度メッシュデータ)")
     download_terrain("data/terrain")
 
     # 37. 自然公園地域データ (国土数値情報 A10)
-    logger.info("37/40: natural_park (自然公園地域データ)")
+    logger.info("37/41: natural_park (自然公園地域データ)")
     download_natural_park("data/natural_park")
 
     # 38. 空港データ (国土数値情報 C28)
-    logger.info("38/40: airport (空港データ)")
+    logger.info("38/41: airport (空港データ)")
     download_airport("data/airport")
 
     # 39. 伝統的建造物群保存地区データ (国土数値情報 A43)
-    logger.info("39/40: historic_district (伝統的建造物群保存地区データ)")
+    logger.info("39/41: historic_district (伝統的建造物群保存地区データ)")
     download_historic_district("data/historic_district")
 
-    # 40. dbt ビルド
-    logger.info("40/40: dbt build")
+    # 40. 港湾間流通量・海上経路データ (国土数値情報 S10a)
+    logger.info("40/41: port (港湾間流通量・海上経路データ)")
+    download_port("data/port")
+
+    # 41. dbt ビルド
+    logger.info("41/41: dbt build")
     dbt_build()
 
 
