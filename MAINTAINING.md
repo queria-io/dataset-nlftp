@@ -38,7 +38,8 @@
 33. 空港データ（C28）はパイプライン実行時に全国版 Shapefile を自動ダウンロードする。2021年版から更新されていない。
 34. 伝統的建造物群保存地区データ（A43）はパイプライン実行時に全国版の zip を自動ダウンロードし、GeoJSON を Parquet に変換する。2018年度版から更新されていない。
 35. 港湾間流通量・海上経路データ（S10a）はパイプライン実行時に全国版の zip を自動ダウンロードし、GeoJSON を取り出す。2016年度版から更新されていない。
-36. 共通のスクリプトを `git clone https://github.com/queria-io/dataset-shared.git shared` で `shared/` に置き（更新は `git -C shared pull`）、`bash scripts/build.sh` でビルドする。
+36. 国有林野データ（A45）はパイプライン実行時に都道府県単位の zip（47 ファイル、合計約 1.5GB）を自動ダウンロードし、GeoJSON を Parquet に変換する。2019年度版から更新されていない。
+37. 共通のスクリプトを `git clone https://github.com/queria-io/dataset-shared.git shared` で `shared/` に置き（更新は `git -C shared pull`）、`bash scripts/build.sh` でビルドする。
 
 洪水浸水想定区域データ（A31a）の更新運用:
 
@@ -219,6 +220,15 @@
 - 46 都道府県が揃っていることと、岡山県が混ざっていないこと、層コードがすべて名称に変換できること、ポリゴンが有効な面であることを dbt テストで確かめる。
 - 変換済み Parquet（`data/natural_park/parquet/`）が残っていれば該当都道府県はスキップされる。新しい版が出たらパイプラインの版（A10-15）とページの URL を更新し、`data/natural_park/` を削除してから再実行する。
 - 対象都道府県を絞る場合は `NLFTP_NATURAL_PARK_PREFECTURES`（カンマ区切り、例: `NLFTP_NATURAL_PARK_PREFECTURES=13,14`）を指定する。
+
+国有林野データ（A45）の更新運用:
+
+- 配布ページの使用許諾が「オープンデータ（CC_BY_4.0）」でなくなった場合と、ダウンロード一覧から 47 都道府県の zip が読み取れない場合はエラーで停止する。
+- zip にはシェープファイル・GeoJSON・GML が入る。シェープファイルの .dbf は CP932 なので、UTF-8 の GeoJSON を使う。都道府県ごとに Parquet へ変換し、zip と GeoJSON はすぐ削除する。
+- 原典は離れた部分ごとに行を分け、小班全体の面積と材積を各行に繰り返す。mart で小班ごとに 1 行へまとめる。同じ小班の行で属性が食い違うと小班IDが重複するので、属性のある行で一意であることを dbt テストで確かめる。
+- コードの名称は配布ページのコードリストから `macros/national_forest.sql` に書いている。コードリストに無い値は原典の表記のまま出し、樹種以外は dbt テストで見つける。樹種はコードリストに無い表記が元から多いので検査しない。
+- 変換済み Parquet（`data/national_forest/parquet/`）と取得の記録が残っていれば該当都道府県はスキップされる。新しい版が出たらパイプラインの版（A45-19）とページの URL を更新し、`data/national_forest/` を削除してから再実行する。
+- 対象都道府県を絞る場合は `NLFTP_NATIONAL_FOREST_PREFECTURES`（カンマ区切り、例: `NLFTP_NATIONAL_FOREST_PREFECTURES=13,47`）を指定する。
 
 三大都市圏計画区域データ（A03）の更新運用:
 

@@ -2,3 +2,7 @@ version: 2
 
 models:
   - name: stg_landuse_mesh
+
+  - name: stg_national_forest
+
+  - name: stg_landuse_source_file
