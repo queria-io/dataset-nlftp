@@ -38,6 +38,7 @@
 - 「国土数値情報（小学校区データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A27-2023.html）
 - 「国土数値情報（中学校区データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A32-2023.html）
 - 「国土数値情報（過疎地域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A17-2017.html）
+- 「国土数値情報（国有林野データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A45.html）
 - 「国土数値情報（自然公園地域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A10-2015.html）
 - 「国土数値情報（特殊土壌地帯データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A23-2016.html）
 - 「国土数値情報（特定農山村地域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A25-2016.html）
@@ -89,6 +90,8 @@
 
 自然公園地域データ（A10、2015年度版）は CC BY 4.0（一部制限）で、制限は岡山県のみ非商用。岡山県は収録していない。
 
+国有林野データ（A45、2019年度版）は CC BY 4.0 で、都道府県ごとの利用条件は付されていない。
+
 - 国土数値情報 利用約款: https://nlftp.mlit.go.jp/ksj/other/agreement.html
 
 ## テーブル
@@ -130,6 +133,8 @@
 | `location_reference.blocks` | 街区レベル位置参照情報 |
 | `location_reference.larger_section_towns` | 大字・町丁目レベル位置参照情報 |
 | `landuse.land_use_by_mesh_100m` | 土地利用細分メッシュ（100m） |
+| `landuse.national_forest_subcompartments` | 国有林野の小班 |
+| `landuse.source_file` | 取得したファイル（国有林野） |
 | `medical.municipality_medical_areas` | 医療圏の構成市区町村 |
 | `medical.secondary_medical_areas` | 二次医療圏 |
 | `medical.tertiary_medical_areas` | 三次医療圏 |
@@ -933,6 +938,45 @@ mesh_1km_code は future_population_by_mesh_1km の mesh_code と同じ体系の
 
 令和3年度版は平成28年度以前より高解像度の衛星画像を用いているため、同じ区画でも判読結果が変わっていることがある（提供元の注意喚起）。
 
+## landuse.national_forest_subcompartments
+
+国有林野の小班（国有林を管理する最小の区画）のポリゴンと、樹種・林齢・材積・面積・保安林の指定。A45（2019年度、2018年4月1日時点）の国有林野データ。1 行 = 1 小班で、47 都道府県の 967,611 行、面積の合計は 756 万 ha。民有林は含まない。
+
+- subcompartment_id: 小班ID（A45_001）
+- prefecture_code / prefecture: 都道府県コード・都道府県名（配布ファイルの都道府県）
+- city_and_county: 市区町村名（A45_014。原典に市区町村コードは無い）
+- regional_office_code / regional_office: 森林管理局（A45_002 と、コードから引いた正式名称）
+- district_office_code / district_office: 森林管理署（A45_003 と、コードから引いた正式名称。コードは森林管理局ごとの番号なので、森林管理局コードと組で使う）
+- planning_area: 森林計画区（A45_024）
+- national_forest_name: 国有林名称（A45_013）
+- compartment_number / compartment_branch_number: 林班主番・林班枝番（A45_004 / A45_005）
+- subcompartment_name / subcompartment_branch_number: 小班名称・小班枝番（A45_010 / A45_007）
+- area_ha: 小班全体の面積（A45_027。ヘクタール）
+- timber_volume_m3: 材積（A45_012。立方メートル）
+- stand_type: 林種の細分（A45_025 の名称。単層林・天然生林など）
+- function_type: 機能類型（A45_026 の名称。水源涵養タイプなど）
+- species_1〜3: 樹種（A45_015 / A45_018 / A45_021。面積の割合が大きい順）
+- planned_stand_age_1〜3: 樹立林齢（A45_016 / A45_019 / A45_022。森林計画の樹立年度の時点の林齢）
+- stand_age_1〜3: 最新林齢（A45_017 / A45_020 / A45_023。樹立林齢に経過年数を足した林齢）
+- protection_forest_1〜4: 保安林（A45_028〜A45_031 の名称。2019年度版では 4 つ目に値のある小班は無い）
+- is_protected_forest: 保護林に設定されているか（A45_032）
+- green_corridor: 緑の回廊（A45_033 の名称）
+- geometry: 小班のポリゴン（EPSG:6668 / JGD2011）
+- source_sha256: この行を読んだファイルの SHA-256（landuse.source_file の sha256 に当たる）
+
+### 国有林野データの注意点
+
+- 原典は 1,165,649 ポリゴンで、離れた部分を持つ小班を複数の行に分け、小班全体の面積と材積を各行に繰り返す。原典の行のまま面積を合計すると 1,045 万 ha になる。このテーブルは小班ごとに 1 行にまとめているので、そのまま合計できる。
+- 区画だけがあり属性の無い小班が 3,433 行あり、面積・材積・樹種などは NULL。原典ではこれらの面積と材積が 0 になっている。
+- 小班ID 00500006000000099905200（和歌山県）だけは、属性のある行と属性の無い行の 2 行がある。原典で離れた場所の別の区画に同じ ID が付いている。
+- 面積は原典の値で、ポリゴンから計算した面積とは一致しないことがある。1ha を超える小班 728,345 のうち、差が 10% を超えるのは 142,232。
+- 樹種は原典の表記で、アオトド・琉球マツ・他Ｌ・他Ｎだけをコードリストの名称（オオシラビソ・リュウキュウマツ・その他広葉樹・その他針葉樹）に変換している。樹種 134 種のうち 43 種はコードリストに無い表記で、「天スギ」「天ヒノキ」など「天」で始まる 7 種のほか、ウラジロモミ・ストローブマツ・グイマツなどがある。
+- 不正な形状のポリゴンが 45,452 あり、ST_MakeValid で修復している。
+
+## landuse.source_file
+
+国土数値情報ダウンロードサイトから取得した国有林野データの zip の一覧。1 行 = 1 ファイルで、都道府県ごとに 1 つ。
+
 ## facility.welfare_facilities
 
 2023年度と2021年度の国土数値情報（P14）から、福祉施設の位置・名称・所在地・分類・管理者を収録しています。行政区域コードで人口などの統計データと結合できます。
@@ -1520,6 +1564,10 @@ local_government_code は原典の 5 桁の市区町村コード（チェック�
 土地利用は「都市地域土地利用細分メッシュデータ（L03-b-u、第3.1版 / 令和3年度）」を使用する。3次メッシュを 1/10 に細分した 100m 四方の区画ごとに、地形図と衛星画像の判読による土地利用種別を収録する。整備範囲は都市地域に限られ、令和3年度版は北海道と東北北部が対象外。座標参照系は EPSG:6668（JGD2011）。
 
 - 都市地域土地利用細分メッシュデータ（L03-b-u 第3.1版）: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L03-b-u-v3_1.html
+
+国有林野は「国有林野データ（A45、2019年度）」を使用する。林野庁の国有林 GIS の小班区画（2018年4月1日時点）を、属性付きのポリゴンとして収録する。座標参照系は EPSG:6668（JGD2011）。使用許諾は CC BY 4.0 で、47都道府県すべてに配布がある。
+
+- 国有林野データ（A45）: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A45.html
 
 福祉施設データは国土数値情報の P14（2023年度・2021年度）を使用しています。2023年度の対象地域を取り込み、他の地域では2021年度の原典から公開可・商用利用可と確認した範囲を補っています。座標参照系は EPSG:6668（JGD2011）です。
 

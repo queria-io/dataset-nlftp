@@ -1,0 +1,138 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 国有林野の小班
+  en: National forest subcompartments
+description:
+  ja: |-
+    国有林野を管理する最小の区画である小班のポリゴンと、樹種・林齢・材積・面積・保安林の指定です（国土数値情報 A45、2019年度版。2018年4月1日時点）。1 行が 1 つの小班です（全 967,611 行）。
+
+    - 民有林（都道府県・市町村・個人・会社の森林）は含みません
+    - 離れた部分を持つ小班は 1 つのマルチポリゴンにまとめています。面積と材積はそのまま合計できます
+    - 区画だけがあり属性の無い小班（3,433 行）は、面積・材積・樹種などが NULL です
+    - 樹種は面積の割合が大きい順に 3 つまでで、割合そのものは原典にありません
+  en: |-
+    Polygons of subcompartments, the smallest units used to manage national forests, with tree species, stand age, timber volume, area, and protection forest designations (National Land Numerical Information A45, fiscal 2019 edition, as of April 1, 2018). One row is one subcompartment (967,611 rows in total).
+
+    - Private and other non-national forests (owned by prefectures, municipalities, individuals, or companies) are not included.
+    - A subcompartment with separate parts is merged into one multipolygon, so area and timber volume can be summed as they are.
+    - Subcompartments that have a boundary but no attributes (3,433 rows) have NULL for area, timber volume, species, and other attributes.
+    - Up to 3 tree species are listed in descending order of area share. The source does not have the shares themselves.
+topics:
+  - 国土数値情報
+  - 国有林
+  - 森林
+  - 小班
+  - 樹種
+  - 林齢
+  - 保安林
+  - 緑の回廊
+  - 土地利用
+  - GIS
+sources:
+  - KsjTmplt-A45
+columns:
+  - name: subcompartment_id
+    title: 小班ID
+    description: A45_001。森林管理局・森林管理署・林班・小班の番号をつないだ識別子。1 つの ID（00500006000000099905200）だけは、属性のある行と属性の無い行の 2 行がある
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 2桁。配布ファイルの都道府県
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+  - name: city_and_county
+    title: 市区町村名
+    description: A45_014。原典に市区町村コードは無い
+  - name: regional_office_code
+    title: 森林管理局コード
+    description: A45_002
+  - name: regional_office
+    title: 森林管理局
+    description: 森林管理局コードから引いた正式名称
+  - name: district_office_code
+    title: 森林管理署コード
+    description: A45_003。森林管理局ごとの番号なので、森林管理局コードと組で使う
+  - name: district_office
+    title: 森林管理署
+    description: 森林管理局コードと森林管理署コードから引いた正式名称。支署と森林管理事務所を含む
+  - name: planning_area
+    title: 森林計画区
+    description: A45_024
+  - name: national_forest_name
+    title: 国有林名称
+    description: A45_013
+  - name: compartment_number
+    title: 林班主番
+    description: A45_004。小班が属する林班の番号
+  - name: compartment_branch_number
+    title: 林班枝番
+    description: A45_005。0 は枝番なし
+  - name: subcompartment_name
+    title: 小班名称
+    description: A45_010。い・ろ・は、イ・ロ・ハなどの 1 文字。小班主番が該当なしの区画は NULL
+  - name: subcompartment_branch_number
+    title: 小班枝番
+    description: A45_007。0 は枝番なし
+  - name: area_ha
+    title: 面積（ha）
+    description: A45_027。小班全体の面積で、ポリゴンから計算した面積とは一致しないことがある
+  - name: timber_volume_m3
+    title: 材積（m³）
+    description: A45_012。小班の森林の蓄積
+  - name: stand_type
+    title: 林種の細分
+    description: A45_025 の名称。単層林・複層林・育成天然林・天然生林・伐採跡地など。原典が空白の小班は NULL
+  - name: function_type
+    title: 機能類型
+    description: A45_026 の名称。重視する機能による区分で、水源涵養タイプ・自然維持タイプなど
+  - name: species_1
+    title: 樹種1
+    description: A45_015。森林計画の樹立年度の時点で面積の割合が最も大きい樹種。「天スギ」「ウラジロモミ」など、原典のコードリストに無い表記もそのまま残している
+  - name: planned_stand_age_1
+    title: 樹種1の樹立林齢（年）
+    description: A45_016。森林計画の樹立年度の時点の林齢
+  - name: stand_age_1
+    title: 樹種1の最新林齢（年）
+    description: A45_017。樹立林齢に、樹立してからの経過年数を足した林齢
+  - name: species_2
+    title: 樹種2
+    description: A45_018。面積の割合が 2 番目に大きい樹種
+  - name: planned_stand_age_2
+    title: 樹種2の樹立林齢（年）
+    description: A45_019
+  - name: stand_age_2
+    title: 樹種2の最新林齢（年）
+    description: A45_020
+  - name: species_3
+    title: 樹種3
+    description: A45_021。面積の割合が 3 番目に大きい樹種
+  - name: planned_stand_age_3
+    title: 樹種3の樹立林齢（年）
+    description: A45_022
+  - name: stand_age_3
+    title: 樹種3の最新林齢（年）
+    description: A45_023
+  - name: protection_forest_1
+    title: 保安林1
+    description: A45_028 の名称。保安林の指定で、原典は 1 つの小班に 4 つまで持てる。「見込み地」は指定前の土地
+  - name: protection_forest_2
+    title: 保安林2
+    description: A45_029 の名称
+  - name: protection_forest_3
+    title: 保安林3
+    description: A45_030 の名称
+  - name: protection_forest_4
+    title: 保安林4
+    description: A45_031 の名称。2019年度版では値のある小班が無く、すべて NULL
+  - name: is_protected_forest
+    title: 保護林か
+    description: A45_032。保護林に設定されている小班は true。保安林とは別の制度
+  - name: green_corridor
+    title: 緑の回廊
+    description: A45_033 の名称。緑の回廊に指定されていない小班は NULL
+  - name: geometry
+    title: 小班のポリゴン
+    description: 'CRS: EPSG:6668 (JGD2011)'
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
