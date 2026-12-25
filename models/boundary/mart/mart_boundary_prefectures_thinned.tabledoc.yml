@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 都道府県境界（間引きのみ）
-description: |-
-  都道府県の境界ポリゴンの頂点を間引いたもので、簡素化の手法を比べるためのものです。
+title:
+  ja: 都道府県境界（間引きのみ）
+  en: Prefecture boundaries (thinned only)
+description:
+  ja: |-
+    都道府県の境界ポリゴンの頂点を間引いたもので、簡素化の手法を比べるためのものです。
 
-  - 小島を除いていないので、小島が点として多数残ります。地図の表示には boundary.prefectures を使ってください
+    - 小島を除いていないので、小島が点として多数残ります。地図の表示には boundary.prefectures を使ってください
+  en: |-
+    Prefecture boundary polygons with their vertices thinned, for comparing simplification methods.
+
+    - Small islands are not removed, so many of them remain as points. Use boundary.prefectures to display maps.
 topics:
   - 国土数値情報
   - 行政区域

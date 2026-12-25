@@ -301,34 +301,66 @@ spatial_coverage:
 update_frequency: yearly
 schemas:
   - name: boundary
-    title: 行政区域境界データ
+    title:
+      ja: 行政区域境界データ
+      en: Administrative area boundary data
   - name: population
-    title: 将来推計人口
+    title:
+      ja: 将来推計人口
+      en: Projected population
   - name: railway
-    title: 鉄道
+    title:
+      ja: 鉄道
+      en: Railways
   - name: facility
-    title: 施設
+    title:
+      ja: 施設
+      en: Facilities
   - name: transit
-    title: バス
+    title:
+      ja: バス
+      en: Buses
   - name: airport
-    title: 空港
+    title:
+      ja: 空港
+      en: Airports
   - name: port
-    title: 港湾
+    title:
+      ja: 港湾
+      en: Ports and harbors
   - name: hazard
-    title: ハザード
+    title:
+      ja: ハザード
+      en: Hazards
   - name: landuse
-    title: 土地利用
+    title:
+      ja: 土地利用
+      en: Land use
   - name: zoning
-    title: 都市計画
+    title:
+      ja: 都市計画
+      en: City planning
   - name: education
-    title: 教育
+    title:
+      ja: 教育
+      en: Education
   - name: medical
-    title: 医療
+    title:
+      ja: 医療
+      en: Medical care
   - name: region
-    title: 地域指定
+    title:
+      ja: 地域指定
+      en: Area designations
   - name: water
-    title: 水域
+    title:
+      ja: 水域
+      en: Water bodies
   - name: location_reference
-    title: 位置参照情報
+    title:
+      ja: 位置参照情報
+      en: Location reference information
   - name: terrain
-    title: 地形
+    title:
+      ja: 地形
+      en: Terrain
