@@ -20,25 +20,49 @@ sources:
   - KsjTmplt-N03-2025
 columns:
   - name: city_code
-    title: 全国地方公共団体コード
-    description: 5桁（都道府県2桁 + 市区町村3桁）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 5桁（都道府県2桁 + 市区町村3桁）
+      en: 5 digits (2-digit prefecture + 3-digit municipality)
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁
+      en: 2 digits
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: county
-    title: 郡名
+    title:
+      ja: 郡名
+      en: County name
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: ward
-    title: 行政区名
-    description: 政令指定都市のみ（他は NULL）
+    title:
+      ja: 行政区名
+      en: Ward name
+    description:
+      ja: 政令指定都市のみ（他は NULL）
+      en: Only for ordinance-designated cities (NULL otherwise)
   - name: geometry
-    title: 境界ポリゴン
+    title:
+      ja: 境界ポリゴン
+      en: Boundary polygon
     description: 'CRS: EPSG:4612 (JGD2011)'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

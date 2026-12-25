@@ -33,42 +33,92 @@ sources:
   - KsjTmplt-A33-2025
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: A33_003。区域を指定した都道府県を示す2桁のコード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: A33_003。区域を指定した都道府県を示す2桁のコード
+      en: A33_003. 2-digit code of the prefecture that designated the area
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: phenomenon_code
-    title: 現象種別コード
-    description: A33_001。1=急傾斜地の崩壊、2=土石流、3=地滑り
+    title:
+      ja: 現象種別コード
+      en: Phenomenon type code
+    description:
+      ja: A33_001。1=急傾斜地の崩壊、2=土石流、3=地滑り
+      en: A33_001. 1=急傾斜地の崩壊 (steep slope failure), 2=土石流 (debris flow), 3=地滑り (landslide)
   - name: phenomenon
-    title: 現象の種類
-    description: 現象種別コードから引いた名称
+    title:
+      ja: 現象の種類
+      en: Type of phenomenon
+    description:
+      ja: 現象種別コードから引いた名称
+      en: Name looked up from the phenomenon type code
   - name: zone_code
-    title: 区域コード
-    description: A33_002。1=警戒区域（指定済）、2=特別警戒区域（指定済）、3=警戒区域（指定前）、4=特別警戒区域（指定前）
+    title:
+      ja: 区域コード
+      en: Area code
+    description:
+      ja: A33_002。1=警戒区域（指定済）、2=特別警戒区域（指定済）、3=警戒区域（指定前）、4=特別警戒区域（指定前）
+      en: A33_002. 1=警戒区域（指定済） (warning zone, designated), 2=特別警戒区域（指定済） (special warning zone, designated), 3=警戒区域（指定前） (warning zone, before designation), 4=特別警戒区域（指定前） (special warning zone, before designation)
   - name: zone_type
-    title: 区域の種別
-    description: 区域コードから読み取った種別。土砂災害警戒区域 または 土砂災害特別警戒区域
+    title:
+      ja: 区域の種別
+      en: Zone type
+    description:
+      ja: 区域コードから読み取った種別。土砂災害警戒区域 または 土砂災害特別警戒区域
+      en: Type read from the zone code. 土砂災害警戒区域 (sediment disaster warning zone) or 土砂災害特別警戒区域 (sediment disaster special warning zone)
   - name: is_designated
-    title: 指定済みか
-    description: 区域コードから読み取った指定の状態。false は基礎調査結果の公表段階で指定前
+    title:
+      ja: 指定済みか
+      en: Whether designated
+    description:
+      ja: 区域コードから読み取った指定の状態。false は基礎調査結果の公表段階で指定前
+      en: Designation status read from the zone code. false means before designation, at the stage of publishing basic survey results
   - name: zone_number
-    title: 区域番号
-    description: A33_004。都道府県が区域に付けた番号。現象の種類ごとの通し番号で都道府県内では一意にならず、番号を持たない区域は「-」が入る
+    title:
+      ja: 区域番号
+      en: Zone number
+    description:
+      ja: A33_004。都道府県が区域に付けた番号。現象の種類ごとの通し番号で都道府県内では一意にならず、番号を持たない区域は「-」が入る
+      en: A33_004. Number assigned to the zone by the prefecture. A serial number for each phenomenon type that is not unique within a prefecture. Zones without a number contain "-"
   - name: zone_name
-    title: 区域名
-    description: A33_005。区域の名称
+    title:
+      ja: 区域名
+      en: Area name
+    description:
+      ja: A33_005。区域の名称
+      en: A33_005. Name of the zone
   - name: address
-    title: 所在地
-    description: A33_006。区域の位置する地名。同一の区域名が複数市町村にある場合は「※」で市町村名を示す
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: A33_006。区域の位置する地名。同一の区域名が複数市町村にある場合は「※」で市町村名を示す
+      en: A33_006. Place name where the zone is located. When the same zone name exists in multiple municipalities, the municipality name is indicated with "※"
   - name: notice_date
-    title: 告示日
-    description: A33_007。区域を公示した年月日
+    title:
+      ja: 告示日
+      en: Public notice date
+    description:
+      ja: A33_007。区域を公示した年月日
+      en: A33_007. Date the zone was publicly announced
   - name: special_zone_unspecified
-    title: 特別警戒区域未指定
-    description: A33_008。警戒区域のみ公示し、特別警戒区域の調査・公示を行っていない区域が true
+    title:
+      ja: 特別警戒区域未指定
+      en: Special warning zone not designated
+    description:
+      ja: A33_008。警戒区域のみ公示し、特別警戒区域の調査・公示を行っていない区域が true
+      en: A33_008. true for zones where only the warning zone has been announced and the survey and announcement of a special warning zone have not been carried out
   - name: geometry
-    title: 区域ポリゴン
+    title:
+      ja: 区域ポリゴン
+      en: Area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

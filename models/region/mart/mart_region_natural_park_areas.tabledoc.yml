@@ -33,23 +33,47 @@ sources:
   - KsjTmplt-A10-2015
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁。配布ファイルの都道府県で、公園が県境をまたぐときは県ごとに分かれて入る。岡山県（33）は含まない
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。配布ファイルの都道府県で、公園が県境をまたぐときは県ごとに分かれて入る。岡山県（33）は含まない
+      en: 2 digits. Prefecture of the distribution file; when a park crosses prefectural borders, it is stored separately for each prefecture. 岡山県 (Okayama, 33) is not included
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: zone_code
-    title: 層コード
-    description: 原典の層番号（LAYER_NO）。11=自然公園地域、12=特別地域、13=特別保護地区
+    title:
+      ja: 層コード
+      en: Layer code
+    description:
+      ja: 原典の層番号（LAYER_NO）。11=自然公園地域、12=特別地域、13=特別保護地区
+      en: Layer number of the original (LAYER_NO). 11=自然公園地域 (natural park area), 12=特別地域 (special zone), 13=特別保護地区 (special protection zone)
   - name: zone
-    title: 層
-    description: zone_code を名称にしたもの。自然公園地域は公園の区域全体で、特別地域はその内側、特別保護地区は特別地域の内側にある
+    title:
+      ja: 層
+      en: Layer
+    description:
+      ja: zone_code を名称にしたもの。自然公園地域は公園の区域全体で、特別地域はその内側、特別保護地区は特別地域の内側にある
+      en: Name of zone_code. The natural park area (自然公園地域) is the whole area of the park, the special zone (特別地域) is inside it, and the special protection zone (特別保護地区) is inside the special zone
   - name: data_year
-    title: データ作成年度
-    description: 原典の FIS_YEAR。ポリゴンを作成した年度（2002〜2014）で、指定の年ではない。値が無いポリゴンがある
+    title:
+      ja: データ作成年度
+      en: Fiscal year of data creation
+    description:
+      ja: 原典の FIS_YEAR。ポリゴンを作成した年度（2002〜2014）で、指定の年ではない。値が無いポリゴンがある
+      en: FIS_YEAR of the original. The fiscal year the polygon was created (2002-2014), not the year of designation. Some polygons have no value
   - name: area_km2
-    title: 面積（km²）
-    description: ポリゴンから計算した回転楕円体上の面積。原典の面積の属性は使っていない
+    title:
+      ja: 面積（km²）
+      en: Area (km²)
+    description:
+      ja: ポリゴンから計算した回転楕円体上の面積。原典の面積の属性は使っていない
+      en: Area on the ellipsoid calculated from the polygon. The area attribute of the original is not used
   - name: geometry
-    title: 区域ポリゴン
+    title:
+      ja: 区域ポリゴン
+      en: Area polygon
     description: 'CRS: EPSG:4612 (JGD2000)'

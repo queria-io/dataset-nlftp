@@ -23,46 +23,94 @@ sources:
   - KsjTmplt-S12-2024
 columns:
   - name: station_code
-    title: 駅コード
-    description: S12_001c。stations テーブルの station_code と同じ体系
+    title:
+      ja: 駅コード
+      en: Station code
+    description:
+      ja: S12_001c。stations テーブルの station_code と同じ体系
+      en: S12_001c. Same code system as station_code of the stations table
   - name: station_group_code
-    title: 駅グループコード
-    description: S12_001g。300m以内かつ同名の駅を束ねるコード
+    title:
+      ja: 駅グループコード
+      en: Station group code
+    description:
+      ja: S12_001g。300m以内かつ同名の駅を束ねるコード
+      en: S12_001g. Code grouping stations within 300m that have the same name
   - name: station_name
-    title: 駅名
+    title:
+      ja: 駅名
+      en: Station name
   - name: operator
-    title: 運営会社
+    title:
+      ja: 運営会社
+      en: Operating company
   - name: line_name
-    title: 路線名
+    title:
+      ja: 路線名
+      en: Route name
   - name: railway_class_code
-    title: 鉄道区分コード
+    title:
+      ja: 鉄道区分コード
+      en: Railway category code
     description: S12_004
   - name: railway_class
-    title: 鉄道区分
+    title:
+      ja: 鉄道区分
+      en: Railway category
   - name: operator_type_code
-    title: 事業者種別コード
+    title:
+      ja: 事業者種別コード
+      en: Operator type code
     description: S12_005
   - name: operator_type
-    title: 事業者種別
+    title:
+      ja: 事業者種別
+      en: Operator type
   - name: year
-    title: 年度
+    title:
+      ja: 年度
+      en: Fiscal year
     description: 2011〜2024
   - name: passenger_count
-    title: 乗降客数
-    description: 人/日。記載の無い年度は NULL
+    title:
+      ja: 乗降客数
+      en: Passenger count
+    description:
+      ja: 人/日。記載の無い年度は NULL
+      en: Persons per day. NULL for fiscal years with no entry
   - name: data_availability_code
-    title: データ有無コード
-    description: 1=データ有、2=データなし、3=非公開、4=駅なし
+    title:
+      ja: データ有無コード
+      en: Data availability code
+    description:
+      ja: 1=データ有、2=データなし、3=非公開、4=駅なし
+      en: 1=データ有 (data available), 2=データなし (no data), 3=非公開 (not disclosed), 4=駅なし (no station)
   - name: data_availability
-    title: データ有無
+    title:
+      ja: データ有無
+      en: Data availability
   - name: duplicate_code
-    title: 重複コード
-    description: 1=当該路線駅に記載、2=他路線駅に記載、3=駅なし
+    title:
+      ja: 重複コード
+      en: Duplicate code
+    description:
+      ja: 1=当該路線駅に記載、2=他路線駅に記載、3=駅なし
+      en: 1=当該路線駅に記載 (stated at the station on this line), 2=他路線駅に記載 (stated at the station on another line), 3=駅なし (no station)
   - name: duplicate_status
-    title: 重複区分
+    title:
+      ja: 重複区分
+      en: Duplicate classification
   - name: note
-    title: 備考
-    description: 原典資料の名称や注記
+    title:
+      ja: 備考
+      en: Remarks
+    description:
+      ja: 原典資料の名称や注記
+      en: Name of or notes on the original source material
   - name: geometry
-    title: 駅ポイント
-    description: 'CRS: EPSG:6668 (JGD2011)。軌道区間ラインの重心'
+    title:
+      ja: 駅ポイント
+      en: Station point
+    description:
+      ja: 'CRS: EPSG:6668 (JGD2011)。軌道区間ラインの重心'
+      en: 'CRS: EPSG:6668 (JGD2011). Centroid of the track section line'

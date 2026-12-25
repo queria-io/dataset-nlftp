@@ -33,41 +33,91 @@ sources:
   - KsjTmplt-A53-2025
 columns:
   - name: bureau_code
-    title: 地方整備局等コード
-    description: 配布単位の2桁コード（81 北海道開発局 〜 89 九州地方整備局）
+    title:
+      ja: 地方整備局等コード
+      en: Code of Regional Development Bureau or equivalent
+    description:
+      ja: 配布単位の2桁コード（81 北海道開発局 〜 89 九州地方整備局）
+      en: 2-digit code of the distribution unit (81 北海道開発局 (Hokkaido Regional Development Bureau) to 89 九州地方整備局 (Kyushu Regional Development Bureau))
   - name: bureau_name
-    title: 地方整備局等名
-    description: 地方整備局等コードから引いた名称
+    title:
+      ja: 地方整備局等名
+      en: Name of Regional Development Bureau or equivalent
+    description:
+      ja: 地方整備局等コードから引いた名称
+      en: Name looked up from the code of the regional development bureau or equivalent
   - name: river_system_code
-    title: 水系コード
-    description: A53_001。対象区間で一意にならず、1 つの水系が複数の区間に分かれることがある
+    title:
+      ja: 水系コード
+      en: River system code
+    description:
+      ja: A53_001。対象区間で一意にならず、1 つの水系が複数の区間に分かれることがある
+      en: A53_001. Not unique per target section; one river system may be split into multiple sections
   - name: river_system_name
-    title: 水系名
-    description: A53_002。対象区間が分かれている水系はかっこ書きで区間が入る
+    title:
+      ja: 水系名
+      en: River system name
+    description:
+      ja: A53_002。対象区間が分かれている水系はかっこ書きで区間が入る
+      en: A53_002. For river systems whose target sections are split, the section is given in parentheses
   - name: data_year
-    title: 整備年度
-    description: 提供元がデータを整備した年度。対象区間ごとに異なる
+    title:
+      ja: 整備年度
+      en: Fiscal year of data preparation
+    description:
+      ja: 提供元がデータを整備した年度。対象区間ごとに異なる
+      en: Fiscal year in which the provider prepared the data. Differs by target section
   - name: rainfall_probability_denominator
-    title: 降雨規模（年超過確率の分母）
-    description: A53_005。10・30・50・100 と河川整備の計画規模 150 または 200。値が大きいほどまれで激しい降雨
+    title:
+      ja: 降雨規模（年超過確率の分母）
+      en: Rainfall scale (denominator of annual exceedance probability)
+    description:
+      ja: A53_005。10・30・50・100 と河川整備の計画規模 150 または 200。値が大きいほどまれで激しい降雨
+      en: A53_005. 10, 30, 50, 100, and the planning scale of river improvement, 150 or 200. The larger the value, the rarer and more intense the rainfall
   - name: depth_rank_3
-    title: 浸水深ランク（3段階）
-    description: A53_003。1〜3 のコード
+    title:
+      ja: 浸水深ランク（3段階）
+      en: Inundation depth rank (3 levels)
+    description:
+      ja: A53_003。1〜3 のコード
+      en: A53_003. Code from 1 to 3
   - name: depth_rank_3_label
-    title: 浸水深ランク（3段階）の区分
-    description: コードから引いた区分（「0.5m未満」「0.5m以上3m未満」「3m以上」）
+    title:
+      ja: 浸水深ランク（3段階）の区分
+      en: Class of inundation depth rank (3 levels)
+    description:
+      ja: コードから引いた区分（「0.5m未満」「0.5m以上3m未満」「3m以上」）
+      en: Category looked up from the code ("0.5m未満" (less than 0.5m), "0.5m以上3m未満" (0.5m to less than 3m), "3m以上" (3m or more))
   - name: depth_rank_6
-    title: 浸水深ランク（6段階）
-    description: A53_004。1〜6 のコード。3段階の 3m 以上をさらに分けたもの
+    title:
+      ja: 浸水深ランク（6段階）
+      en: Inundation depth rank (6 levels)
+    description:
+      ja: A53_004。1〜6 のコード。3段階の 3m 以上をさらに分けたもの
+      en: A53_004. Code from 1 to 6. A further subdivision of the 3m or more class of the 3-level scale
   - name: depth_rank_6_label
-    title: 浸水深ランク（6段階）の区分
-    description: コードから引いた区分（「0.5m未満」から「20m以上」まで）
+    title:
+      ja: 浸水深ランク（6段階）の区分
+      en: Class of inundation depth rank (6 levels)
+    description:
+      ja: コードから引いた区分（「0.5m未満」から「20m以上」まで）
+      en: Category looked up from the code (from "0.5m未満" (less than 0.5m) to "20m以上" (20m or more))
   - name: depth_min_m
-    title: 浸水深の下限（m）
-    description: 6段階の区分から読み取った下限
+    title:
+      ja: 浸水深の下限（m）
+      en: Lower bound of inundation depth (m)
+    description:
+      ja: 6段階の区分から読み取った下限
+      en: Lower bound read from the 6-level category
   - name: depth_max_m
-    title: 浸水深の上限（m）
-    description: 6段階の区分から読み取った上限。上限の無い「20m以上」は NULL
+    title:
+      ja: 浸水深の上限（m）
+      en: Upper bound of inundation depth (m)
+    description:
+      ja: 6段階の区分から読み取った上限。上限の無い「20m以上」は NULL
+      en: Upper bound read from the 6-level category. NULL for "20m以上" (20m or more), which has no upper bound
   - name: geometry
-    title: 浸水域ポリゴン
+    title:
+      ja: 浸水域ポリゴン
+      en: Inundation area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

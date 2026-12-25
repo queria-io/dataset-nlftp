@@ -33,52 +33,114 @@ sources:
   - R6_Terms_of_Use_DisasterRiskArea
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: 区域が属する都道府県を示す2桁のコード。区域を指定した団体の都道府県ではなく、配布の単位
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 区域が属する都道府県を示す2桁のコード。区域を指定した団体の都道府県ではなく、配布の単位
+      en: 2-digit code indicating the prefecture to which the area belongs. It is the unit of distribution, not the prefecture of the body that designated the area
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: city_code
-    title: 市町村コード
-    description: A48_003。区域が存在する市区町村の5桁の代表行政コード。複数の市区町村にまたがる区域は代表の1つが入る
+    title:
+      ja: 市町村コード
+      en: Municipality code
+    description:
+      ja: A48_003。区域が存在する市区町村の5桁の代表行政コード。複数の市区町村にまたがる区域は代表の1つが入る
+      en: A48_003. 5-digit representative administrative code of the municipality where the area is located. For areas spanning multiple municipalities, one representative code is given
     entity: city
   - name: city_and_county
-    title: 市町村名
-    description: A48_002。区域が存在する市区町村名
+    title:
+      ja: 市町村名
+      en: Municipality name
+    description:
+      ja: A48_002。区域が存在する市区町村名
+      en: A48_002. Name of the municipality where the area is located
   - name: designating_body
-    title: 指定主体
-    description: A48_004。区域を指定した地方公共団体の区分（都道府県 / 市町村）。原典の値で、市が指定した区域に都道府県が入っていることがある（愛媛県の283行）
+    title:
+      ja: 指定主体
+      en: Designating body
+    description:
+      ja: A48_004。区域を指定した地方公共団体の区分（都道府県 / 市町村）。原典の値で、市が指定した区域に都道府県が入っていることがある（愛媛県の283行）
+      en: A48_004. Type of local government that designated the area (都道府県 (prefecture) / 市町村 (municipality)). This is the value in the original source, and areas designated by a city may have 都道府県 (283 rows in Ehime Prefecture)
   - name: zone_name
-    title: 区域名
-    description: A48_005。区域の箇所名等その区域の名称。都道府県内で一意にならない。未記載の区域（3,240行）は NULL
+    title:
+      ja: 区域名
+      en: Area name
+    description:
+      ja: A48_005。区域の箇所名等その区域の名称。都道府県内で一意にならない。未記載の区域（3,240行）は NULL
+      en: A48_005. Name of the area, such as its site name. Not unique within a prefecture. NULL for areas with no entry (3,240 rows)
   - name: address
-    title: 所在地
-    description: A48_006。区域の所在地。未記載の区域（1,362行）は NULL。原典の桁数の上限で切られている行が234あり、末尾が半角スペースとアスタリスクで終わる
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: A48_006。区域の所在地。未記載の区域（1,362行）は NULL。原典の桁数の上限で切られている行が234あり、末尾が半角スペースとアスタリスクで終わる
+      en: A48_006. Location of the area. NULL for areas with no entry (1,362 rows). 234 rows are cut off at the maximum number of characters in the original source and end with a half-width space and an asterisk
   - name: reason
-    title: 指定理由
-    description: A48_007。区域を指定した理由の区分（水害（河川） / 水害（海） / 水害（河川・海） / 急傾斜地崩壊等 / 地すべり等 / 火山被害 / その他）
+    title:
+      ja: 指定理由
+      en: Reason for designation
+    description:
+      ja: A48_007。区域を指定した理由の区分（水害（河川） / 水害（海） / 水害（河川・海） / 急傾斜地崩壊等 / 地すべり等 / 火山被害 / その他）
+      en: A48_007. Category of the reason for designating the area (水害（河川） (flood, river) / 水害（海） (flood, sea) / 水害（河川・海） (flood, river and sea) / 急傾斜地崩壊等 (steep slope collapse, etc.) / 地すべり等 (landslides, etc.) / 火山被害 (volcanic damage) / その他 (other))
   - name: reason_detail
-    title: 指定理由詳細
-    description: A48_008。指定した理由の原典の表記。区分と同じ粒度ではなく「津波・高潮」「急傾斜地崩壊」のように団体ごとに書き方が違う
+    title:
+      ja: 指定理由詳細
+      en: Details of the reason for designation
+    description:
+      ja: A48_008。指定した理由の原典の表記。区分と同じ粒度ではなく「津波・高潮」「急傾斜地崩壊」のように団体ごとに書き方が違う
+      en: A48_008. Source wording of the reason for designation. Not at the same granularity as the category, and written differently by each local government, such as "津波・高潮" (tsunami and storm surge) or "急傾斜地崩壊" (steep slope failure)
   - name: notice_date
-    title: 告示年月日
-    description: A48_009。区域が告示された年月日。不明な区域（1,243行）は NULL
+    title:
+      ja: 告示年月日
+      en: Public notice date
+    description:
+      ja: A48_009。区域が告示された年月日。不明な区域（1,243行）は NULL
+      en: A48_009. Date the area was publicly notified. NULL for areas where it is unknown (1,243 rows)
   - name: notice_number
-    title: 告示番号
-    description: A48_010。区域を告示した際の告示番号。書式は団体ごとに違う。未記載の区域は NULL
+    title:
+      ja: 告示番号
+      en: Public notification number
+    description:
+      ja: A48_010。区域を告示した際の告示番号。書式は団体ごとに違う。未記載の区域は NULL
+      en: A48_010. Public notice number used when the area was notified. The format differs by local government. NULL for areas where it is not stated
   - name: ordinance_name
-    title: 根拠条例
-    description: A48_011。区域を指定した根拠となる条例の名称
+    title:
+      ja: 根拠条例
+      en: Governing ordinance
+    description:
+      ja: A48_011。区域を指定した根拠となる条例の名称
+      en: A48_011. Name of the ordinance on which the designation of the area is based
   - name: designated_area_ha
-    title: 指定面積（ha）
-    description: A48_012。区域の面積。区域が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載の区域（11,823行）は NULL
+    title:
+      ja: 指定面積（ha）
+      en: Designated area (ha)
+    description:
+      ja: A48_012。区域の面積。区域が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載の区域（11,823行）は NULL
+      en: A48_012. Area of the designated zone. When a zone is split into multiple polygons, the same value appears in each row, so do not sum the rows as they are. NULL for areas where it is not stated (11,823 rows)
   - name: reference_scale
-    title: 縮尺
-    description: A48_013。参照資料の縮尺。記載があるのは 3,045 行。未記載は NULL
+    title:
+      ja: 縮尺
+      en: Map scale
+    description:
+      ja: A48_013。参照資料の縮尺。記載があるのは 3,045 行。未記載は NULL
+      en: A48_013. Scale of the reference material. Stated in 3,045 rows. NULL where not stated
   - name: remarks
-    title: その他
-    description: A48_014。地方公共団体が指定する区域の区分や災害危険基準高等。記載があるのは 1,096 行。未記載は NULL
+    title:
+      ja: その他
+      en: Other
+    description:
+      ja: A48_014。地方公共団体が指定する区域の区分や災害危険基準高等。記載があるのは 1,096 行。未記載は NULL
+      en: A48_014. Area categories, disaster risk base heights, and the like specified by the local government. Stated in 1,096 rows. NULL where not stated
   - name: geometry
-    title: 区域ポリゴン
+    title:
+      ja: 区域ポリゴン
+      en: Area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

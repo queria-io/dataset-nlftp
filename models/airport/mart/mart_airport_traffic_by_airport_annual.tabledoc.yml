@@ -24,16 +24,30 @@ sources:
 primary_key: [airport_id, year]
 columns:
   - name: airport_id
-    title: 空港ID
-    description: airports の airport_id
+    title:
+      ja: 空港ID
+      en: Airport ID
+    description:
+      ja: airports の airport_id
+      en: airport_id of airports
   - name: airport_name
-    title: 空港名
+    title:
+      ja: 空港名
+      en: Airport name
   - name: year
-    title: 調査年
-    description: C28_014。西暦
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: C28_014。西暦
+      en: C28_014. Western calendar
   - name: landings_per_day
-    title: 1日あたりの着陸回数
+    title:
+      ja: 1日あたりの着陸回数
+      en: Landings per day
     description: C28_015
   - name: passengers_per_day
-    title: 1日あたりの乗降客数
+    title:
+      ja: 1日あたりの乗降客数
+      en: Passengers per day
     description: C28_016

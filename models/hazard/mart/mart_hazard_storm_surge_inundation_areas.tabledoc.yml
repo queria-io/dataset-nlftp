@@ -34,24 +34,50 @@ sources:
   - KsjTmplt-A49-2020
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: A49_002。区域を設定した都道府県を示す2桁のコード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: A49_002。区域を設定した都道府県を示す2桁のコード
+      en: A49_002. 2-digit code of the prefecture that set the area
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: data_year
-    title: 整備年度
-    description: 提供元がデータを整備した年度。都道府県ごとに異なる
+    title:
+      ja: 整備年度
+      en: Fiscal year of data preparation
+    description:
+      ja: 提供元がデータを整備した年度。都道府県ごとに異なる
+      en: Fiscal year in which the provider prepared the data. Differs by prefecture
   - name: depth_label
-    title: 浸水深の区分
-    description: A49_003。浸水深のランク区分の表記（「0.3m未満」「0.3m以上0.5m未満」など）
+    title:
+      ja: 浸水深の区分
+      en: Inundation depth class
+    description:
+      ja: A49_003。浸水深のランク区分の表記（「0.3m未満」「0.3m以上0.5m未満」など）
+      en: A49_003. Notation of the inundation depth rank category (such as "0.3m未満" (less than 0.3m) and "0.3m以上0.5m未満" (0.3m to less than 0.5m))
   - name: depth_min_m
-    title: 浸水深の下限（m）
-    description: 区分から読み取った下限。下限の無い区分（「0.3m未満」など）は NULL
+    title:
+      ja: 浸水深の下限（m）
+      en: Lower bound of inundation depth (m)
+    description:
+      ja: 区分から読み取った下限。下限の無い区分（「0.3m未満」など）は NULL
+      en: Lower bound read from the category. NULL for categories with no lower bound (such as "0.3m未満")
   - name: depth_max_m
-    title: 浸水深の上限（m）
-    description: 区分から読み取った上限。上限の無い区分（「20m以上」など）は NULL
+    title:
+      ja: 浸水深の上限（m）
+      en: Upper bound of inundation depth (m)
+    description:
+      ja: 区分から読み取った上限。上限の無い区分（「20m以上」など）は NULL
+      en: Upper bound read from the category. NULL for categories with no upper bound (such as "20m以上")
   - name: geometry
-    title: 浸水域ポリゴン
+    title:
+      ja: 浸水域ポリゴン
+      en: Inundation area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

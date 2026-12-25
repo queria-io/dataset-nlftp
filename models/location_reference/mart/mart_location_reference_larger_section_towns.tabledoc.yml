@@ -20,31 +20,63 @@ sources:
   - isj
 columns:
   - name: local_government_code
-    title: 市区町村コード
-    description: 原典の 5 桁の市区町村コードを ABR の市区町村マスタで 6 桁にした全国地方公共団体コード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 原典の 5 桁の市区町村コードを ABR の市区町村マスタで 6 桁にした全国地方公共団体コード
+      en: Local government code obtained by converting the 5-digit municipality code of the original to 6 digits using the ABR municipality master
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: larger_section_town_and_chome_code
-    title: 大字町丁目コード
-    description: 原典の 12 桁のコード
+    title:
+      ja: 大字町丁目コード
+      en: Oaza and block area (chome) code
+    description:
+      ja: 原典の 12 桁のコード
+      en: 12-digit code of the original
   - name: larger_section_town_and_chome
-    title: 大字町丁目名
+    title:
+      ja: 大字町丁目名
+      en: Oaza and block area (chome) name
   - name: larger_section_town_and_chome_class_code
-    title: 大字・字・丁目区分コード
-    description: 原典の値のまま
+    title:
+      ja: 大字・字・丁目区分コード
+      en: Oaza, aza, and chome classification code
+    description:
+      ja: 原典の値のまま
+      en: Value of the original as is
   - name: source_material_code
-    title: 原典資料コード
-    description: 原典の値のまま
+    title:
+      ja: 原典資料コード
+      en: Source material code
+    description:
+      ja: 原典の値のまま
+      en: Value of the original as is
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geometry
-    title: 代表点
-    description: 緯度経度の点（世界測地系）
+    title:
+      ja: 代表点
+      en: Representative point
+    description:
+      ja: 緯度経度の点（世界測地系）
+      en: Latitude-longitude point (World Geodetic System)

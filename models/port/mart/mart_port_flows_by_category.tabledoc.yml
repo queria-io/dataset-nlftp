@@ -24,14 +24,28 @@ sources:
 primary_key: [flow_id, category_code]
 columns:
   - name: flow_id
-    title: 流通量ID
-    description: flows の flow_id
+    title:
+      ja: 流通量ID
+      en: Flow volume ID
+    description:
+      ja: flows の flow_id
+      en: flow_id of flows
   - name: category_code
-    title: 品種コード
-    description: 中分類の 3 桁のコード（011 麦 〜 541 分類不能のもの）
+    title:
+      ja: 品種コード
+      en: Commodity type code
+    description:
+      ja: 中分類の 3 桁のコード（011 麦 〜 541 分類不能のもの）
+      en: 3-digit code of the medium category (011 麦 (wheat and barley) to 541 分類不能のもの (unclassifiable items))
   - name: category_name
-    title: 品種名
-    description: 中分類の名称
+    title:
+      ja: 品種名
+      en: Commodity type name
+    description:
+      ja: 中分類の名称
+      en: Name of the medium category
   - name: tons
-    title: 流通量（トン）
+    title:
+      ja: 流通量（トン）
+      en: Flow volume (tons)
     description: S10a_027〜S10a_107

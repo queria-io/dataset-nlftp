@@ -32,107 +32,229 @@ sources:
   - KsjTmplt-A45
 columns:
   - name: subcompartment_id
-    title: 小班ID
-    description: A45_001。森林管理局・森林管理署・林班・小班の番号をつないだ識別子。1 つの ID（00500006000000099905200）だけは、属性のある行と属性の無い行の 2 行がある
+    title:
+      ja: 小班ID
+      en: Subcompartment ID
+    description:
+      ja: A45_001。森林管理局・森林管理署・林班・小班の番号をつないだ識別子。1 つの ID（00500006000000099905200）だけは、属性のある行と属性の無い行の 2 行がある
+      en: A45_001. Identifier formed by joining the numbers of the Regional Forest Office, District Forest Office, forest compartment, and subcompartment. Only one ID (00500006000000099905200) has 2 rows, one with attributes and one without
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁。配布ファイルの都道府県
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。配布ファイルの都道府県
+      en: 2 digits. Prefecture of the distribution file
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_and_county
-    title: 市区町村名
-    description: A45_014。原典に市区町村コードは無い
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: A45_014。原典に市区町村コードは無い
+      en: A45_014. The original source has no municipality code
   - name: regional_office_code
-    title: 森林管理局コード
+    title:
+      ja: 森林管理局コード
+      en: Regional Forest Office code
     description: A45_002
   - name: regional_office
-    title: 森林管理局
-    description: 森林管理局コードから引いた正式名称
+    title:
+      ja: 森林管理局
+      en: Regional Forest Office
+    description:
+      ja: 森林管理局コードから引いた正式名称
+      en: Official name looked up from the Regional Forest Office code
   - name: district_office_code
-    title: 森林管理署コード
-    description: A45_003。森林管理局ごとの番号なので、森林管理局コードと組で使う
+    title:
+      ja: 森林管理署コード
+      en: District Forest Office code
+    description:
+      ja: A45_003。森林管理局ごとの番号なので、森林管理局コードと組で使う
+      en: A45_003. A number assigned within each Regional Forest Office, so use it in combination with the Regional Forest Office code
   - name: district_office
-    title: 森林管理署
-    description: 森林管理局コードと森林管理署コードから引いた正式名称。支署と森林管理事務所を含む
+    title:
+      ja: 森林管理署
+      en: District Forest Office
+    description:
+      ja: 森林管理局コードと森林管理署コードから引いた正式名称。支署と森林管理事務所を含む
+      en: Official name looked up from the Regional Forest Office code and the District Forest Office code. Includes branch offices and forest management offices
   - name: planning_area
-    title: 森林計画区
+    title:
+      ja: 森林計画区
+      en: Forest planning area
     description: A45_024
   - name: national_forest_name
-    title: 国有林名称
+    title:
+      ja: 国有林名称
+      en: National forest name
     description: A45_013
   - name: compartment_number
-    title: 林班主番
-    description: A45_004。小班が属する林班の番号
+    title:
+      ja: 林班主番
+      en: Compartment main number
+    description:
+      ja: A45_004。小班が属する林班の番号
+      en: A45_004. Number of the forest compartment to which the subcompartment belongs
   - name: compartment_branch_number
-    title: 林班枝番
-    description: A45_005。0 は枝番なし
+    title:
+      ja: 林班枝番
+      en: Compartment branch number
+    description:
+      ja: A45_005。0 は枝番なし
+      en: A45_005. 0 means no branch number
   - name: subcompartment_name
-    title: 小班名称
-    description: A45_010。い・ろ・は、イ・ロ・ハなどの 1 文字。小班主番が該当なしの区画は NULL
+    title:
+      ja: 小班名称
+      en: Subcompartment name
+    description:
+      ja: A45_010。い・ろ・は、イ・ロ・ハなどの 1 文字。小班主番が該当なしの区画は NULL
+      en: A45_010. A single character such as い, ろ, は or イ, ロ, ハ. NULL for sections where the subcompartment main number is not applicable
   - name: subcompartment_branch_number
-    title: 小班枝番
-    description: A45_007。0 は枝番なし
+    title:
+      ja: 小班枝番
+      en: Subcompartment branch number
+    description:
+      ja: A45_007。0 は枝番なし
+      en: A45_007. 0 means no branch number
   - name: area_ha
-    title: 面積（ha）
-    description: A45_027。小班全体の面積で、ポリゴンから計算した面積とは一致しないことがある
+    title:
+      ja: 面積（ha）
+      en: Area (ha)
+    description:
+      ja: A45_027。小班全体の面積で、ポリゴンから計算した面積とは一致しないことがある
+      en: A45_027. Area of the whole subcompartment, which may not match the area calculated from the polygon
   - name: timber_volume_m3
-    title: 材積（m³）
-    description: A45_012。小班の森林の蓄積
+    title:
+      ja: 材積（m³）
+      en: Timber volume (m³)
+    description:
+      ja: A45_012。小班の森林の蓄積
+      en: A45_012. Growing stock of the forest in the subcompartment
   - name: stand_type
-    title: 林種の細分
-    description: A45_025 の名称。単層林・複層林・育成天然林・天然生林・伐採跡地など。原典が空白の小班は NULL
+    title:
+      ja: 林種の細分
+      en: Detailed forest type
+    description:
+      ja: A45_025 の名称。単層林・複層林・育成天然林・天然生林・伐採跡地など。原典が空白の小班は NULL
+      en: Name for A45_025. Single-storied forest, multi-storied forest, naturally regenerated managed forest, natural forest, cutover land, and so on. NULL for subcompartments where the original is blank
   - name: function_type
-    title: 機能類型
-    description: A45_026 の名称。重視する機能による区分で、水源涵養タイプ・自然維持タイプなど
+    title:
+      ja: 機能類型
+      en: Function type
+    description:
+      ja: A45_026 の名称。重視する機能による区分で、水源涵養タイプ・自然維持タイプなど
+      en: Name for A45_026. Classification by the function emphasized, such as the water source conservation type and the nature maintenance type
   - name: species_1
-    title: 樹種1
-    description: A45_015。森林計画の樹立年度の時点で面積の割合が最も大きい樹種。「天スギ」「ウラジロモミ」など、原典のコードリストに無い表記もそのまま残している
+    title:
+      ja: 樹種1
+      en: Tree species 1
+    description:
+      ja: A45_015。森林計画の樹立年度の時点で面積の割合が最も大きい樹種。「天スギ」「ウラジロモミ」など、原典のコードリストに無い表記もそのまま残している
+      en: A45_015. Tree species with the largest area share as of the fiscal year the forest plan was established. Notations not in the original code list, such as "天スギ" and "ウラジロモミ", are also kept as they are
   - name: planned_stand_age_1
-    title: 樹種1の樹立林齢（年）
-    description: A45_016。森林計画の樹立年度の時点の林齢
+    title:
+      ja: 樹種1の樹立林齢（年）
+      en: Stand age at establishment of tree species 1 (years)
+    description:
+      ja: A45_016。森林計画の樹立年度の時点の林齢
+      en: A45_016. Stand age as of the fiscal year the forest plan was established
   - name: stand_age_1
-    title: 樹種1の最新林齢（年）
-    description: A45_017。樹立林齢に、樹立してからの経過年数を足した林齢
+    title:
+      ja: 樹種1の最新林齢（年）
+      en: Latest stand age of tree species 1 (years)
+    description:
+      ja: A45_017。樹立林齢に、樹立してからの経過年数を足した林齢
+      en: A45_017. Stand age obtained by adding the years elapsed since establishment to the stand age at establishment
   - name: species_2
-    title: 樹種2
-    description: A45_018。面積の割合が 2 番目に大きい樹種
+    title:
+      ja: 樹種2
+      en: Tree species 2
+    description:
+      ja: A45_018。面積の割合が 2 番目に大きい樹種
+      en: A45_018. Tree species with the second-largest area share
   - name: planned_stand_age_2
-    title: 樹種2の樹立林齢（年）
+    title:
+      ja: 樹種2の樹立林齢（年）
+      en: Stand age at establishment of tree species 2 (years)
     description: A45_019
   - name: stand_age_2
-    title: 樹種2の最新林齢（年）
+    title:
+      ja: 樹種2の最新林齢（年）
+      en: Latest stand age of tree species 2 (years)
     description: A45_020
   - name: species_3
-    title: 樹種3
-    description: A45_021。面積の割合が 3 番目に大きい樹種
+    title:
+      ja: 樹種3
+      en: Tree species 3
+    description:
+      ja: A45_021。面積の割合が 3 番目に大きい樹種
+      en: A45_021. Tree species with the third-largest area share
   - name: planned_stand_age_3
-    title: 樹種3の樹立林齢（年）
+    title:
+      ja: 樹種3の樹立林齢（年）
+      en: Stand age at establishment of tree species 3 (years)
     description: A45_022
   - name: stand_age_3
-    title: 樹種3の最新林齢（年）
+    title:
+      ja: 樹種3の最新林齢（年）
+      en: Latest stand age of tree species 3 (years)
     description: A45_023
   - name: protection_forest_1
-    title: 保安林1
-    description: A45_028 の名称。保安林の指定で、原典は 1 つの小班に 4 つまで持てる。「見込み地」は指定前の土地
+    title:
+      ja: 保安林1
+      en: Protection forest 1
+    description:
+      ja: A45_028 の名称。保安林の指定で、原典は 1 つの小班に 4 つまで持てる。「見込み地」は指定前の土地
+      en: Name for A45_028. Protection forest designation; the original can hold up to 4 per subcompartment. "見込み地" (prospective land) is land before designation
   - name: protection_forest_2
-    title: 保安林2
-    description: A45_029 の名称
+    title:
+      ja: 保安林2
+      en: Protection forest 2
+    description:
+      ja: A45_029 の名称
+      en: Name for A45_029
   - name: protection_forest_3
-    title: 保安林3
-    description: A45_030 の名称
+    title:
+      ja: 保安林3
+      en: Protection forest 3
+    description:
+      ja: A45_030 の名称
+      en: Name for A45_030
   - name: protection_forest_4
-    title: 保安林4
-    description: A45_031 の名称。2019年度版では値のある小班が無く、すべて NULL
+    title:
+      ja: 保安林4
+      en: Protection forest 4
+    description:
+      ja: A45_031 の名称。2019年度版では値のある小班が無く、すべて NULL
+      en: Name for A45_031. In the fiscal year 2019 edition, no subcompartment has a value, and all are NULL
   - name: is_protected_forest
-    title: 保護林か
-    description: A45_032。保護林に設定されている小班は true。保安林とは別の制度
+    title:
+      ja: 保護林か
+      en: Whether protected forest
+    description:
+      ja: A45_032。保護林に設定されている小班は true。保安林とは別の制度
+      en: A45_032. true for subcompartments set as protected forests (保護林). A system separate from protection forests (保安林)
   - name: green_corridor
-    title: 緑の回廊
-    description: A45_033 の名称。緑の回廊に指定されていない小班は NULL
+    title:
+      ja: 緑の回廊
+      en: Green corridor
+    description:
+      ja: A45_033 の名称。緑の回廊に指定されていない小班は NULL
+      en: Name for A45_033. NULL for subcompartments not designated as a green corridor
   - name: geometry
-    title: 小班のポリゴン
+    title:
+      ja: 小班のポリゴン
+      en: Subcompartment polygon
     description: 'CRS: EPSG:6668 (JGD2011)'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

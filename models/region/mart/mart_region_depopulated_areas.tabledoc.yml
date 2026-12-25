@@ -28,36 +28,76 @@ sources:
   - KsjTmplt-A17-2017
 columns:
   - name: depopulated_area_code
-    title: 過疎地域コード
-    description: 5桁（都道府県コード2桁 + 通し番号3桁）。この表で一意
+    title:
+      ja: 過疎地域コード
+      en: Depopulated area code
+    description:
+      ja: 5桁（都道府県コード2桁 + 通し番号3桁）。この表で一意
+      en: 5 digits (2-digit prefecture code + 3-digit serial number). Unique in this table
   - name: city_code
-    title: 全国地方公共団体コード
-    description: 5桁（チェックディジット無し）。2017年時点のコードで、過疎地域コードと 1 対 1 に対応する。boundary.municipalities（令和7年版）と結合するときは、その後の廃置分合を確かめる
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 5桁（チェックディジット無し）。2017年時点のコードで、過疎地域コードと 1 対 1 に対応する。boundary.municipalities（令和7年版）と結合するときは、その後の廃置分合を確かめる
+      en: 5 digits (without check digit). Code as of 2017, corresponding one-to-one with the depopulated area code. When joining with boundary.municipalities (2025 edition), check for subsequent municipal mergers, splits, and abolitions
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁。過疎地域の指定が無い神奈川県（14）は行が無い
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。過疎地域の指定が無い神奈川県（14）は行が無い
+      en: 2 digits. 神奈川県 (Kanagawa, 14), which has no designated depopulated areas, has no rows
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: subprefecture_name
-    title: 支庁・振興局名
-    description: 北海道の振興局名。値が入るのは北海道の 149 区域だけで、ほかは NULL
+    title:
+      ja: 支庁・振興局名
+      en: Branch or subprefectural bureau name
+    description:
+      ja: 北海道の振興局名。値が入るのは北海道の 149 区域だけで、ほかは NULL
+      en: Name of the Hokkaido subprefectural bureau. Only the 149 areas in Hokkaido have a value; the others are NULL
   - name: district_name
-    title: 郡・政令都市名
-    description: 値が入るのは郡に属する町村など 532 区域で、ほかは NULL
+    title:
+      ja: 郡・政令都市名
+      en: County or designated city name
+    description:
+      ja: 値が入るのは郡に属する町村など 532 区域で、ほかは NULL
+      en: 532 areas, such as towns and villages belonging to a district (gun), have a value; the others are NULL
   - name: city_and_county
-    title: 市区町村名
-    description: 2017年時点の市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 2017年時点の市区町村名
+      en: Municipality name as of 2017
   - name: former_city_and_county
-    title: 旧市町村名
-    description: 原典資料が旧市町村名で示す範囲。値が入るのは一部過疎（category_code が 3）の 145 区域だけで、ほかは NULL
+    title:
+      ja: 旧市町村名
+      en: Former municipality name
+    description:
+      ja: 原典資料が旧市町村名で示す範囲。値が入るのは一部過疎（category_code が 3）の 145 区域だけで、ほかは NULL
+      en: Extent that the original source material indicates by former municipality names. Only the 145 partially depopulated areas (category_code 3) have a value; the others are NULL
   - name: category_code
-    title: 過疎区分コード
-    description: 1=過疎市町村、2=過疎地域とみなされる市町村（法33条第1項）、3=過疎地域とみなされる区域（法33条第2項）
+    title:
+      ja: 過疎区分コード
+      en: Depopulated area classification code
+    description:
+      ja: 1=過疎市町村、2=過疎地域とみなされる市町村（法33条第1項）、3=過疎地域とみなされる区域（法33条第2項）
+      en: 1=過疎市町村 (depopulated municipality), 2=過疎地域とみなされる市町村（法33条第1項） (municipality deemed a depopulated area, Article 33, paragraph 1 of the Act), 3=過疎地域とみなされる区域（法33条第2項） (area deemed a depopulated area, Article 33, paragraph 2 of the Act)
   - name: category
-    title: 過疎区分
-    description: category_code を名称にしたもの
+    title:
+      ja: 過疎区分
+      en: Depopulated area classification
+    description:
+      ja: category_code を名称にしたもの
+      en: Name of category_code
   - name: geometry
-    title: 区域ポリゴン
+    title:
+      ja: 区域ポリゴン
+      en: Area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

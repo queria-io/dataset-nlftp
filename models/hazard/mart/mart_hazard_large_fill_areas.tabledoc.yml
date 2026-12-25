@@ -30,28 +30,58 @@ sources:
   - KsjTmplt-A54-2023
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: A54_002。盛土造成地がある都道府県を示す2桁のコード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: A54_002。盛土造成地がある都道府県を示す2桁のコード
+      en: A54_002. 2-digit code of the prefecture where the large-scale fill site is located
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: city_code
-    title: 市区町村コード
-    description: A54_004。盛土造成地がある市区町村の5桁のコード。政令指定都市は区ではなく市のコード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: A54_004。盛土造成地がある市区町村の5桁のコード。政令指定都市は区ではなく市のコード
+      en: A54_004. 5-digit code of the municipality where the large-scale fill site is located. For ordinance-designated cities, the code of the city, not the ward
     entity: city
   - name: city_and_county
-    title: 市区町村名
-    description: A54_005。盛土造成地がある市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: A54_005。盛土造成地がある市区町村名
+      en: A54_005. Name of the municipality where the large-scale fill site is located
   - name: fill_type_code
-    title: 盛土区分コード
-    description: A54_001。盛土の区分を表す1桁のコード（1 / 2 / 9）
+    title:
+      ja: 盛土区分コード
+      en: Fill classification code
+    description:
+      ja: A54_001。盛土の区分を表す1桁のコード（1 / 2 / 9）
+      en: A54_001. 1-digit code representing the fill category (1 / 2 / 9)
   - name: fill_type
-    title: 盛土区分
-    description: 盛土区分コードの名称。谷埋め型 / 腹付け型 / 区分をしていない
+    title:
+      ja: 盛土区分
+      en: Fill classification
+    description:
+      ja: 盛土区分コードの名称。谷埋め型 / 腹付け型 / 区分をしていない
+      en: Name of the fill category code. 谷埋め型 (valley fill) / 腹付け型 (hillside fill) / 区分をしていない (not categorized)
   - name: fill_number
-    title: 盛土番号
-    description: A54_006。市区町村が付けた盛土造成地の番号。書式は市区町村ごとに違い、市区町村をまたいで一意にならない。1つの盛土造成地が複数の行に分かれると同じ番号が入る。番号を持たない行（豊田市）は NULL
+    title:
+      ja: 盛土番号
+      en: Fill number
+    description:
+      ja: A54_006。市区町村が付けた盛土造成地の番号。書式は市区町村ごとに違い、市区町村をまたいで一意にならない。1つの盛土造成地が複数の行に分かれると同じ番号が入る。番号を持たない行（豊田市）は NULL
+      en: A54_006. Number of the large-scale fill site assigned by the municipality. The format differs by municipality and is not unique across municipalities. When one fill site is split into multiple rows, they contain the same number. NULL for rows without a number (豊田市 (Toyota City))
   - name: geometry
-    title: 大規模盛土造成地ポリゴン
+    title:
+      ja: 大規模盛土造成地ポリゴン
+      en: Polygon of large-scale filled residential land
     description: 'CRS: EPSG:6668 (JGD2011)'

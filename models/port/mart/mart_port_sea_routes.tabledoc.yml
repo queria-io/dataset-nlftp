@@ -27,68 +27,132 @@ sources:
 primary_key: [route_id]
 columns:
   - name: route_id
-    title: 航路ID
-    description: 配布ファイル内の行の通し番号（OGC_FID）。2016年度版のファイルに対する番号で、版が変わると対応しない
+    title:
+      ja: 航路ID
+      en: Sea route ID
+    description:
+      ja: 配布ファイル内の行の通し番号（OGC_FID）。2016年度版のファイルに対する番号で、版が変わると対応しない
+      en: Serial number of the row within the distribution file (OGC_FID). A number for the fiscal year 2016 edition file, which does not correspond across editions
   - name: origin_prefecture
-    title: 出発港の都道府県
+    title:
+      ja: 出発港の都道府県
+      en: Prefecture of departure port
     description: S10a_108
   - name: origin_port
-    title: 出発港の港湾名
+    title:
+      ja: 出発港の港湾名
+      en: Port name of departure port
     description: S10a_109
   - name: port_of_call_prefecture
-    title: 寄港地の都道府県
-    description: S10a_110。寄港地が無い航路は空
+    title:
+      ja: 寄港地の都道府県
+      en: Prefecture of port of call
+    description:
+      ja: S10a_110。寄港地が無い航路は空
+      en: S10a_110. Empty for routes with no port of call
   - name: port_of_call
-    title: 寄港地の港湾名
-    description: S10a_111。寄港地が無い航路は空
+    title:
+      ja: 寄港地の港湾名
+      en: Port name of port of call
+    description:
+      ja: S10a_111。寄港地が無い航路は空
+      en: S10a_111. Empty for routes with no port of call
   - name: destination_prefecture
-    title: 到着港の都道府県
+    title:
+      ja: 到着港の都道府県
+      en: Prefecture of arrival port
     description: S10a_112
   - name: destination_port
-    title: 到着港の港湾名
+    title:
+      ja: 到着港の港湾名
+      en: Port name of arrival port
     description: S10a_113
   - name: ship_type
-    title: 船種
-    description: S10a_114。貨客船・フェリー・貨物船・RORO船
+    title:
+      ja: 船種
+      en: Vessel type
+    description:
+      ja: S10a_114。貨客船・フェリー・貨物船・RORO船
+      en: S10a_114. 貨客船 (passenger-cargo ship), フェリー (ferry), 貨物船 (cargo ship), or RORO船 (RORO ship)
   - name: distance_km
-    title: 航行距離（km）
-    description: S10a_115。原典が欠測（9999）とした行は空
+    title:
+      ja: 航行距離（km）
+      en: Sailing distance (km)
+    description:
+      ja: S10a_115。原典が欠測（9999）とした行は空
+      en: S10a_115. Empty for rows that the original treats as missing (9999)
   - name: gross_tonnage
-    title: 総トン数
+    title:
+      ja: 総トン数
+      en: Gross tonnage
     description: S10a_116
   - name: capacity_trucks
-    title: 積載可能台数（トラック）
+    title:
+      ja: 積載可能台数（トラック）
+      en: Vehicle capacity (trucks)
     description: S10a_117
   - name: capacity_chassis
-    title: 積載可能台数（シャーシ）
+    title:
+      ja: 積載可能台数（シャーシ）
+      en: Vehicle capacity (chassis)
     description: S10a_118
   - name: capacity_trailers
-    title: 積載可能台数（トレーラー）
+    title:
+      ja: 積載可能台数（トレーラー）
+      en: Vehicle capacity (trailers)
     description: S10a_119
   - name: capacity_medium_vehicles
-    title: 積載可能台数（中型車）
+    title:
+      ja: 積載可能台数（中型車）
+      en: Vehicle capacity (medium-sized vehicles)
     description: S10a_120
   - name: capacity_passenger_cars
-    title: 積載可能台数（乗用車）
+    title:
+      ja: 積載可能台数（乗用車）
+      en: Vehicle capacity (passenger cars)
     description: S10a_121
   - name: capacity_containers
-    title: 積載可能個数（コンテナ）
+    title:
+      ja: 積載可能個数（コンテナ）
+      en: Container capacity
     description: S10a_122
   - name: capacity_other_tons
-    title: 積載可能量（その他、トン）
+    title:
+      ja: 積載可能量（その他、トン）
+      en: Carrying capacity (other, tons)
     description: S10a_123
   - name: chemicals_transportable
-    title: 化成品を運べるか
-    description: S10a_124。○ が true、× が false
+    title:
+      ja: 化成品を運べるか
+      en: Whether chemical products can be carried
+    description:
+      ja: S10a_124。○ が true、× が false
+      en: S10a_124. ○ is true, × is false
   - name: passenger_capacity
-    title: 運搬可能旅客数（人）
-    description: S10a_125。原典が欠測（-9999）とした行は空
+    title:
+      ja: 運搬可能旅客数（人）
+      en: Passenger carrying capacity (persons)
+    description:
+      ja: S10a_125。原典が欠測（-9999）とした行は空
+      en: S10a_125. Empty for rows that the original treats as missing (-9999)
   - name: weekly_services
-    title: 週あたりの就航数
-    description: S10a_126。原典が欠測（-1）とした行は空
+    title:
+      ja: 週あたりの就航数
+      en: Services per week
+    description:
+      ja: S10a_126。原典が欠測（-1）とした行は空
+      en: S10a_126. Empty for rows that the original treats as missing (-1)
   - name: geometry
-    title: 航路の線
-    description: 'CRS: EPSG:6668 (JGD2011)。出発港・寄港地・到着港を結ぶ折れ線'
+    title:
+      ja: 航路の線
+      en: Sea route line
+    description:
+      ja: 'CRS: EPSG:6668 (JGD2011)。出発港・寄港地・到着港を結ぶ折れ線'
+      en: 'CRS: EPSG:6668 (JGD2011). Polyline connecting the departure port, port of call, and arrival port'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

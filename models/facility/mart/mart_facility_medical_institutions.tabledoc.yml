@@ -16,34 +16,72 @@ sources:
   - KsjTmplt-P04-v3_0
 columns:
   - name: medical_class_code
-    title: 医療機関分類コード
-    description: P04_001（病院=1、診療所=2、歯科診療所=3）
+    title:
+      ja: 医療機関分類コード
+      en: Medical institution category code
+    description:
+      ja: P04_001（病院=1、診療所=2、歯科診療所=3）
+      en: P04_001 (病院 (hospital)=1, 診療所 (clinic)=2, 歯科診療所 (dental clinic)=3)
   - name: medical_class
-    title: 医療機関分類
+    title:
+      ja: 医療機関分類
+      en: Medical institution category
   - name: institution_name
-    title: 施設名称
+    title:
+      ja: 施設名称
+      en: Facility name
   - name: address
-    title: 所在地
+    title:
+      ja: 所在地
+      en: Location
   - name: departments
-    title: 診療科目
-    description: 当該施設が有する診療科目（全角空白区切り）
+    title:
+      ja: 診療科目
+      en: Medical departments
+    description:
+      ja: 当該施設が有する診療科目（全角空白区切り）
+      en: Medical departments of the facility (separated by full-width spaces)
   - name: establisher_type_code
-    title: 開設者分類コード
-    description: P04_007（国=1、公的医療機関=2、社会保険関係団体=3、医療法人=4、個人=5、その他=6、分類対象外=9）。病院のみ分類対象
+    title:
+      ja: 開設者分類コード
+      en: Founder category code
+    description:
+      ja: P04_007（国=1、公的医療機関=2、社会保険関係団体=3、医療法人=4、個人=5、その他=6、分類対象外=9）。病院のみ分類対象
+      en: P04_007 (国 (national government)=1, 公的医療機関 (public medical institution)=2, 社会保険関係団体 (social insurance organization)=3, 医療法人 (medical corporation)=4, 個人 (individual)=5, その他 (other)=6, 分類対象外 (not classified)=9). Only hospitals are classified
   - name: establisher_type
-    title: 開設者分類
+    title:
+      ja: 開設者分類
+      en: Founder category
   - name: bed_count
-    title: 病床数
-    description: P04_008。当該施設が有する病床総数
+    title:
+      ja: 病床数
+      en: Number of beds
+    description:
+      ja: P04_008。当該施設が有する病床総数
+      en: P04_008. Total number of beds of the facility
   - name: emergency_hospital
-    title: 救急告示病院
-    description: P04_009（指定あり／指定なし）
+    title:
+      ja: 救急告示病院
+      en: Designated emergency hospital
+    description:
+      ja: P04_009（指定あり／指定なし）
+      en: P04_009 (指定あり (designated) / 指定なし (not designated))
   - name: disaster_base_hospital
-    title: 災害拠点病院
-    description: P04_010（基幹災害拠点病院／地域災害拠点病院／指定なし）
+    title:
+      ja: 災害拠点病院
+      en: Disaster base hospital
+    description:
+      ja: P04_010（基幹災害拠点病院／地域災害拠点病院／指定なし）
+      en: P04_010 (基幹災害拠点病院 (core disaster base hospital) / 地域災害拠点病院 (regional disaster base hospital) / 指定なし (not designated))
   - name: geometry
-    title: 医療機関ポイント
+    title:
+      ja: 医療機関ポイント
+      en: Medical institution point
     description: 'CRS: EPSG:6668 (JGD2011)'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

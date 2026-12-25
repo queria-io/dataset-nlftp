@@ -37,51 +37,111 @@ sources:
   - KsjTmplt-A03-2025
 columns:
   - name: metropolitan_area_code
-    title: 圏域コード
-    description: SYUTO（首都圏）・CHUBU（中部圏）・KINKI（近畿圏）。配布ファイルの単位
+    title:
+      ja: 圏域コード
+      en: Metropolitan region code
+    description:
+      ja: SYUTO（首都圏）・CHUBU（中部圏）・KINKI（近畿圏）。配布ファイルの単位
+      en: SYUTO (首都圏, National Capital Region), CHUBU (中部圏, Chubu Region), KINKI (近畿圏, Kinki Region). Unit of the distribution files
   - name: metropolitan_area
-    title: 圏域
-    description: 首都圏・中部圏・近畿圏
+    title:
+      ja: 圏域
+      en: Area (sphere)
+    description:
+      ja: 首都圏・中部圏・近畿圏
+      en: 首都圏 (National Capital Region), 中部圏 (Chubu Region), or 近畿圏 (Kinki Region)
   - name: city_code
-    title: 全国地方公共団体コード
-    description: 5桁（チェックディジット無し）。2025年時点のコードで、政令指定都市は区のコードが入る。近畿圏の瀬戸内海の海上の 1 行だけ NULL
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 5桁（チェックディジット無し）。2025年時点のコードで、政令指定都市は区のコードが入る。近畿圏の瀬戸内海の海上の 1 行だけ NULL
+      en: 5 digits (without check digit). Code as of 2025; for ordinance-designated cities, the ward code is stored. NULL only for 1 row on the sea in the Seto Inland Sea in the Kinki Region
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁。city_code の先頭 2 桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。city_code の先頭 2 桁
+      en: 2 digits. First 2 digits of city_code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: district_name
-    title: 郡市名
-    description: 郡名・政令指定都市名・東京都の支庁名。市と特別区は NULL
+    title:
+      ja: 郡市名
+      en: District or city name
+    description:
+      ja: 郡名・政令指定都市名・東京都の支庁名。市と特別区は NULL
+      en: District (gun) name, ordinance-designated city name, or name of a Tokyo subprefectural branch office. NULL for cities and special wards
   - name: city_and_county
-    title: 区町村名
-    description: 市区町村名。政令指定都市は区名が入る
+    title:
+      ja: 区町村名
+      en: Ward, town, or village name
+    description:
+      ja: 市区町村名。政令指定都市は区名が入る
+      en: Municipality name. For ordinance-designated cities, the ward name is stored
   - name: section_type_code
-    title: 区域区分コード
-    description: 圏域ごとにコードの意味が違う。0 はどの圏域でも無指定
+    title:
+      ja: 区域区分コード
+      en: Area classification code
+    description:
+      ja: 圏域ごとにコードの意味が違う。0 はどの圏域でも無指定
+      en: The meaning of the code differs by region. 0 means unspecified in every region
   - name: section_type
-    title: 区域区分
-    description: 首都圏は既成市街地・近郊整備地帯・都市開発区域・近郊緑地保全区域、中部圏は都市整備区域・都市開発区域・保全区域、近畿圏は既成都市区域・近郊整備区域・都市開発区域・保全区域・近郊緑地保全区域。重なりの扱いを括弧内に書いた
+    title:
+      ja: 区域区分
+      en: Area division
+    description:
+      ja: 首都圏は既成市街地・近郊整備地帯・都市開発区域・近郊緑地保全区域、中部圏は都市整備区域・都市開発区域・保全区域、近畿圏は既成都市区域・近郊整備区域・都市開発区域・保全区域・近郊緑地保全区域。重なりの扱いを括弧内に書いた
+      en: 'National Capital Region: 既成市街地 (existing urban area), 近郊整備地帯 (suburban development zone), 都市開発区域 (urban development area), 近郊緑地保全区域 (suburban green space conservation area). Chubu Region: 都市整備区域 (urban improvement area), 都市開発区域, 保全区域 (conservation area). Kinki Region: 既成都市区域 (existing city area), 近郊整備区域 (suburban development area), 都市開発区域, 保全区域, 近郊緑地保全区域. The handling of overlaps is written in parentheses'
   - name: section_code
-    title: 区域コード
-    description: 頭文字 S が首都圏、C が中部圏、K が近畿圏。無指定は NULL。中部圏の区分 4 は「C01,C03AK」のように 2 つのコードがカンマ区切りで入る
+    title:
+      ja: 区域コード
+      en: Area code
+    description:
+      ja: 頭文字 S が首都圏、C が中部圏、K が近畿圏。無指定は NULL。中部圏の区分 4 は「C01,C03AK」のように 2 つのコードがカンマ区切りで入る
+      en: The initial letter S is the National Capital Region, C the Chubu Region, and K the Kinki Region. NULL if unspecified. Category 4 of the Chubu Region contains 2 codes separated by a comma, such as "C01,C03AK"
   - name: section_name
-    title: 区域名
-    description: 「区域の種類.区域名」の形（例 都市開発区域.筑波地区）。区域コードが 2 つある行は「、」でつなぐ
+    title:
+      ja: 区域名
+      en: Area name
+    description:
+      ja: 「区域の種類.区域名」の形（例 都市開発区域.筑波地区）。区域コードが 2 つある行は「、」でつなぐ
+      en: In the form "区域の種類.区域名" (area type.area name) (e.g., 都市開発区域.筑波地区). Rows with 2 area codes are joined with "、"
   - name: surface_type_code
-    title: 陸水等区分コード
-    description: 1 陸地 / 2 湖沼 / 3 湖沼内の島 / 4 海上
+    title:
+      ja: 陸水等区分コード
+      en: Land and water classification code
+    description:
+      ja: 1 陸地 / 2 湖沼 / 3 湖沼内の島 / 4 海上
+      en: 1 陸地 (land) / 2 湖沼 (lake or marsh) / 3 湖沼内の島 (island in a lake or marsh) / 4 海上 (sea)
   - name: surface_type
-    title: 陸水等区分
-    description: 陸地・湖沼・湖沼内の島・海上
+    title:
+      ja: 陸水等区分
+      en: Land and water classification
+    description:
+      ja: 陸地・湖沼・湖沼内の島・海上
+      en: 陸地 (land), 湖沼 (lake or marsh), 湖沼内の島 (island in a lake or marsh), or 海上 (sea)
   - name: note
-    title: 備考
-    description: 原典の備考。値が入るのは 6 行で、奥大井県立自然公園・姫路市の除外区域など
+    title:
+      ja: 備考
+      en: Remarks
+    description:
+      ja: 原典の備考。値が入るのは 6 行で、奥大井県立自然公園・姫路市の除外区域など
+      en: Remarks from the original. 6 rows have a value, such as 奥大井県立自然公園 (Okuoi Prefectural Natural Park) and excluded areas of 姫路市 (Himeji City)
   - name: area_km2
-    title: 面積（km²）
-    description: 原典に面積の属性は無いので、ポリゴンから回転楕円体上の面積を計算した値
+    title:
+      ja: 面積（km²）
+      en: Area (km²)
+    description:
+      ja: 原典に面積の属性は無いので、ポリゴンから回転楕円体上の面積を計算した値
+      en: The original has no area attribute, so this is the area on the ellipsoid calculated from the polygon
   - name: geometry
-    title: 区域ポリゴン
+    title:
+      ja: 区域ポリゴン
+      en: Area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'
