@@ -34,6 +34,7 @@ columns:
   - name: city_code
     title: 行政区域コード
     description: C28_001。都道府県コードと市区町村コードからなる 5 桁のコード
+    entity: city
   - name: airport_class_code
     title: 空港種別コード
     description: C28_003
