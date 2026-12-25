@@ -35,6 +35,7 @@ columns:
     description:
       ja: 5桁。メッシュごとに1つの市区町村が入り、1kmメッシュ・500mメッシュと違って "_" 連結にはならない
       en: 5 digits. Each mesh holds one municipality and, unlike the 1km and 500m meshes, is not concatenated with "_"
+    entity: city
   - name: population_2025
     title:
       ja: 2025年推計人口

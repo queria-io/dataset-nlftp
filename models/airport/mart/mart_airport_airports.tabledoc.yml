@@ -44,6 +44,7 @@ columns:
     description:
       ja: C28_001。都道府県コードと市区町村コードからなる 5 桁のコード
       en: C28_001. 5-digit code made of the prefecture code and the municipality code
+    entity: city
   - name: airport_class_code
     title:
       ja: 空港種別コード
