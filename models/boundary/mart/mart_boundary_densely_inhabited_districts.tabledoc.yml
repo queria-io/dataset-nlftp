@@ -27,51 +27,109 @@ sources:
   - KsjTmplt-A16-2020
 columns:
   - name: did_code
-    title: 人口集中地区コード
-    description: 7桁（行政区域コード5桁 + 人口集中地区符号2桁）。この表で一意
+    title:
+      ja: 人口集中地区コード
+      en: Densely inhabited district code
+    description:
+      ja: 7桁（行政区域コード5桁 + 人口集中地区符号2桁）。この表で一意
+      en: 7 digits (5-digit administrative area code + 2-digit densely inhabited district number). Unique within this table
   - name: city_code
-    title: 全国地方公共団体コード
-    description: 5桁（チェックディジット無し）。2020年時点のコードで、同じ市区町村に複数の地区があると重複する。boundary.municipalities（令和7年版）と結合すると2024年に再編された浜松市の旧区6件が一致しない
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 5桁（チェックディジット無し）。2020年時点のコードで、同じ市区町村に複数の地区があると重複する。boundary.municipalities（令和7年版）と結合すると2024年に再編された浜松市の旧区6件が一致しない
+      en: 5 digits (without check digit). Codes as of 2020, duplicated when the same municipality has multiple districts. When joined with boundary.municipalities (2025 edition), the 6 former wards of Hamamatsu City, reorganized in 2024, do not match
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁
+      en: 2 digits
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_and_county
-    title: 市区町村名
-    description: 政令指定都市は区まで（例 さいたま市緑区）
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 政令指定都市は区まで（例 さいたま市緑区）
+      en: For ordinance-designated cities, down to the ward (e.g. さいたま市緑区)
   - name: did_number
-    title: 人口集中地区符号
-    description: 同じ市区町村に複数の地区がある場合に人口の多い順に振られる番号。1 か所だけなら 1
+    title:
+      ja: 人口集中地区符号
+      en: Densely inhabited district number
+    description:
+      ja: 同じ市区町村に複数の地区がある場合に人口の多い順に振られる番号。1 か所だけなら 1
+      en: Number assigned in descending order of population when the same municipality has multiple districts. 1 if there is only one
   - name: population
-    title: 人口
-    description: 当該地区の人口（人）
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 当該地区の人口（人）
+      en: Population of the district (persons)
   - name: area_km2
-    title: 面積
-    description: 当該地区の面積（km²）
+    title:
+      ja: 面積
+      en: Area
+    description:
+      ja: 当該地区の面積（km²）
+      en: Area of the district (km²)
   - name: previous_population
-    title: 前回人口
-    description: 前回国勢調査（2015年）時点の人口。前回は人口集中地区でなかった地区など、原典が欠測としている 82 地区は NULL
+    title:
+      ja: 前回人口
+      en: Previous population
+    description:
+      ja: 前回国勢調査（2015年）時点の人口。前回は人口集中地区でなかった地区など、原典が欠測としている 82 地区は NULL
+      en: Population at the time of the previous Population Census (2015). NULL for the 82 districts that the original source treats as missing, such as districts that were not densely inhabited districts at the previous census
   - name: previous_area_km2
-    title: 前回面積
-    description: 前回国勢調査（2015年）時点の面積（km²）。前回は人口集中地区でなかった地区など、原典が欠測としている 73 地区は NULL
+    title:
+      ja: 前回面積
+      en: Previous area
+    description:
+      ja: 前回国勢調査（2015年）時点の面積（km²）。前回は人口集中地区でなかった地区など、原典が欠測としている 73 地区は NULL
+      en: Area at the time of the previous Population Census (2015) (km²). NULL for the 73 districts that the original source treats as missing, such as districts that were not densely inhabited districts at the previous census
   - name: population_share_pct
-    title: 市区町村人口に占める割合
-    description: 当該地区の人口を市区町村人口で除した値（%）
+    title:
+      ja: 市区町村人口に占める割合
+      en: Share of municipal population
+    description:
+      ja: 当該地区の人口を市区町村人口で除した値（%）
+      en: Population of the district divided by the municipality population (%)
   - name: area_share_pct
-    title: 市区町村面積に占める割合
-    description: 当該地区の面積を市区町村面積で除した値（%）
+    title:
+      ja: 市区町村面積に占める割合
+      en: Share of municipal area
+    description:
+      ja: 当該地区の面積を市区町村面積で除した値（%）
+      en: Area of the district divided by the municipality area (%)
   - name: census_year
-    title: 国勢調査年
+    title:
+      ja: 国勢調査年
+      en: Population Census year
   - name: population_male
-    title: 人口（男）
+    title:
+      ja: 人口（男）
+      en: Population (male)
   - name: population_female
-    title: 人口（女）
+    title:
+      ja: 人口（女）
+      en: Population (female)
   - name: households
-    title: 世帯数
-    description: 当該地区の世帯数（総数）
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 当該地区の世帯数（総数）
+      en: Number of households in the district (total)
   - name: geometry
-    title: 区域ポリゴン
+    title:
+      ja: 区域ポリゴン
+      en: Area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

@@ -20,36 +20,68 @@ sources:
   - KsjTmplt-P11-v3_0
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁。配布ファイルの単位（原典の属性ではなくファイル名に由来）
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。配布ファイルの単位（原典の属性ではなくファイル名に由来）
+      en: 2 digits. Unit of the distributed files (derived from the file name, not an attribute of the source data)
     entity: prefecture
   - name: stop_name
-    title: バス停名
+    title:
+      ja: バス停名
+      en: Bus stop name
     description: P11_001
   - name: operator
-    title: 事業者名
-    description: P11_002。コミュニティバスは自治体名
+    title:
+      ja: 事業者名
+      en: Operator name
+    description:
+      ja: P11_002。コミュニティバスは自治体名
+      en: P11_002. For community buses, the local government name
   - name: bus_class_codes
-    title: バス区分コード
+    title:
+      ja: バス区分コード
+      en: Bus classification codes
     description: |-
       P11_004。当該停留所に停まる系統の区分コードを重複なく昇順で並べたもの
       （1=路線バス（民間）、2=路線バス（公営）、3=コミュニティバス、
       4=デマンドバス、5=その他）
   - name: bus_classes
-    title: バス区分
-    description: バス区分コードを名称に変換したもの。複数ある場合は ／ 区切り
+    title:
+      ja: バス区分
+      en: Bus classifications
+    description:
+      ja: バス区分コードを名称に変換したもの。複数ある場合は ／ 区切り
+      en: Bus category codes converted to names. Multiple values are separated by ／
   - name: route_count
-    title: 系統数
-    description: 当該停留所に停まる系統の数
+    title:
+      ja: 系統数
+      en: Number of bus routes
+    description:
+      ja: 当該停留所に停まる系統の数
+      en: Number of routes stopping at the bus stop
   - name: routes
-    title: バス系統
-    description: P11_003。系統番号・系統名をカンマ区切りで並べたもの
+    title:
+      ja: バス系統
+      en: Bus routes
+    description:
+      ja: P11_003。系統番号・系統名をカンマ区切りで並べたもの
+      en: P11_003. Route numbers and route names listed separated by commas
   - name: remarks
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
     description: P11_005
   - name: geometry
-    title: バス停ポイント
+    title:
+      ja: バス停ポイント
+      en: Bus stop point
     description: 'CRS: EPSG:6668 (JGD2011)'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

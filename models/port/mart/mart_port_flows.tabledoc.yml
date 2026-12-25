@@ -29,95 +29,187 @@ sources:
 primary_key: [flow_id]
 columns:
   - name: flow_id
-    title: 流通量ID
-    description: 配布ファイル内の行の通し番号（OGC_FID）。2016年度版のファイルに対する番号で、版が変わると対応しない
+    title:
+      ja: 流通量ID
+      en: Flow volume ID
+    description:
+      ja: 配布ファイル内の行の通し番号（OGC_FID）。2016年度版のファイルに対する番号で、版が変わると対応しない
+      en: Serial number of the row within the distribution file (OGC_FID). A number for the fiscal year 2016 edition file, which does not correspond across editions
   - name: origin_prefecture
-    title: 出発港の都道府県
-    description: S10a_001。国外の港は空
+    title:
+      ja: 出発港の都道府県
+      en: Prefecture of departure port
+    description:
+      ja: S10a_001。国外の港は空
+      en: S10a_001. Empty for ports outside Japan
   - name: origin_port
-    title: 出発港の港湾名
-    description: S10a_002。国外の港は国名
+    title:
+      ja: 出発港の港湾名
+      en: Port name of departure port
+    description:
+      ja: S10a_002。国外の港は国名
+      en: S10a_002. For ports outside Japan, the country name
   - name: origin_is_overseas
-    title: 出発港が国外か
-    description: 出発港の都道府県が空のとき true
+    title:
+      ja: 出発港が国外か
+      en: Whether departure port is overseas
+    description:
+      ja: 出発港の都道府県が空のとき true
+      en: true when the prefecture of the departure port is empty
   - name: destination_prefecture
-    title: 到着港の都道府県
-    description: S10a_003。国外の港は空
+    title:
+      ja: 到着港の都道府県
+      en: Prefecture of arrival port
+    description:
+      ja: S10a_003。国外の港は空
+      en: S10a_003. Empty for ports outside Japan
   - name: destination_port
-    title: 到着港の港湾名
-    description: S10a_004。国外の港は国名
+    title:
+      ja: 到着港の港湾名
+      en: Port name of arrival port
+    description:
+      ja: S10a_004。国外の港は国名
+      en: S10a_004. For ports outside Japan, the country name
   - name: destination_is_overseas
-    title: 到着港が国外か
-    description: 到着港の都道府県が空のとき true
+    title:
+      ja: 到着港が国外か
+      en: Whether arrival port is overseas
+    description:
+      ja: 到着港の都道府県が空のとき true
+      en: true when the prefecture of the arrival port is empty
   - name: weekly_passenger_cargo_ship_services
-    title: 貨客船の定期便就航数（週）
-    description: S10a_005。1 週間あたり
+    title:
+      ja: 貨客船の定期便就航数（週）
+      en: Scheduled cargo-passenger ship services (per week)
+    description:
+      ja: S10a_005。1 週間あたり
+      en: S10a_005. Per week
   - name: weekly_ferry_services
-    title: フェリーの定期便就航数（週）
-    description: S10a_006。1 週間あたり
+    title:
+      ja: フェリーの定期便就航数（週）
+      en: Scheduled ferry services (per week)
+    description:
+      ja: S10a_006。1 週間あたり
+      en: S10a_006. Per week
   - name: weekly_cargo_ship_services
-    title: 貨物船の定期便就航数（週）
-    description: S10a_007。1 週間あたり
+    title:
+      ja: 貨物船の定期便就航数（週）
+      en: Scheduled cargo ship services (per week)
+    description:
+      ja: S10a_007。1 週間あたり
+      en: S10a_007. Per week
   - name: weekly_roro_ship_services
-    title: RORO 船の定期便就航数（週）
-    description: S10a_008。1 週間あたり
+    title:
+      ja: RORO 船の定期便就航数（週）
+      en: Scheduled RORO ship services (per week)
+    description:
+      ja: S10a_008。1 週間あたり
+      en: S10a_008. Per week
   - name: passenger_capacity
-    title: 運搬可能旅客数（人）
-    description: S10a_009。原典が欠測とした 216 行は空
+    title:
+      ja: 運搬可能旅客数（人）
+      en: Passenger carrying capacity (persons)
+    description:
+      ja: S10a_009。原典が欠測とした 216 行は空
+      en: S10a_009. Empty for the 216 rows that the original treats as missing
   - name: capacity_trucks
-    title: 積載可能台数（トラック）
+    title:
+      ja: 積載可能台数（トラック）
+      en: Vehicle capacity (trucks)
     description: S10a_010
   - name: capacity_chassis
-    title: 積載可能台数（シャーシ）
+    title:
+      ja: 積載可能台数（シャーシ）
+      en: Vehicle capacity (chassis)
     description: S10a_011
   - name: capacity_trailers
-    title: 積載可能台数（トレーラー）
+    title:
+      ja: 積載可能台数（トレーラー）
+      en: Vehicle capacity (trailers)
     description: S10a_012
   - name: capacity_medium_vehicles
-    title: 積載可能台数（中型車）
+    title:
+      ja: 積載可能台数（中型車）
+      en: Vehicle capacity (medium-sized vehicles)
     description: S10a_013
   - name: capacity_passenger_cars
-    title: 積載可能台数（乗用車）
+    title:
+      ja: 積載可能台数（乗用車）
+      en: Vehicle capacity (passenger cars)
     description: S10a_014
   - name: capacity_containers
-    title: 積載可能個数（コンテナ）
+    title:
+      ja: 積載可能個数（コンテナ）
+      en: Container capacity
     description: S10a_015
   - name: capacity_other_tons
-    title: 積載可能量（その他、トン）
+    title:
+      ja: 積載可能量（その他、トン）
+      en: Carrying capacity (other, tons)
     description: S10a_016
   - name: chemicals_transportable
-    title: 化成品を運べるか
-    description: S10a_017。○ が true、× が false。値があるのは 673 行で、就航数が 1 以上の 709 行のうち 38 行は空
+    title:
+      ja: 化成品を運べるか
+      en: Whether chemical products can be carried
+    description:
+      ja: S10a_017。○ が true、× が false。値があるのは 673 行で、就航数が 1 以上の 709 行のうち 38 行は空
+      en: S10a_017. ○ is true, × is false. 673 rows have a value, and 38 of the 709 rows with 1 or more services are empty
   - name: tons_agriculture_fishery
-    title: 農水産品の流通量（トン）
+    title:
+      ja: 農水産品の流通量（トン）
+      en: Flow volume of agricultural and fishery products (tons)
     description: S10a_018
   - name: tons_forestry
-    title: 林産品の流通量（トン）
+    title:
+      ja: 林産品の流通量（トン）
+      en: Flow volume of forest products (tons)
     description: S10a_019
   - name: tons_minerals
-    title: 鉱産品の流通量（トン）
+    title:
+      ja: 鉱産品の流通量（トン）
+      en: Flow volume of mineral products (tons)
     description: S10a_020
   - name: tons_metal_machinery
-    title: 金属機械工業品の流通量（トン）
+    title:
+      ja: 金属機械工業品の流通量（トン）
+      en: Flow volume of metal and machinery products (tons)
     description: S10a_021
   - name: tons_chemicals
-    title: 化学工業品の流通量（トン）
+    title:
+      ja: 化学工業品の流通量（トン）
+      en: Flow volume of chemical products (tons)
     description: S10a_022
   - name: tons_light_industry
-    title: 軽工業品の流通量（トン）
+    title:
+      ja: 軽工業品の流通量（トン）
+      en: Flow volume of light industry products (tons)
     description: S10a_023
   - name: tons_miscellaneous_industry
-    title: 雑工業品の流通量（トン）
+    title:
+      ja: 雑工業品の流通量（トン）
+      en: Flow volume of miscellaneous industry products (tons)
     description: S10a_024
   - name: tons_special
-    title: 特殊品の流通量（トン）
+    title:
+      ja: 特殊品の流通量（トン）
+      en: Flow volume of special products (tons)
     description: S10a_025
   - name: tons_unclassified
-    title: 分類不能のものの流通量（トン）
+    title:
+      ja: 分類不能のものの流通量（トン）
+      en: Flow volume of unclassifiable items (tons)
     description: S10a_026
   - name: geometry
-    title: 港湾間の線
-    description: 'CRS: EPSG:6668 (JGD2011)。出発港と到着港を結ぶ直線'
+    title:
+      ja: 港湾間の線
+      en: Line between ports
+    description:
+      ja: 'CRS: EPSG:6668 (JGD2011)。出発港と到着港を結ぶ直線'
+      en: 'CRS: EPSG:6668 (JGD2011). Straight line connecting the departure port and the arrival port'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

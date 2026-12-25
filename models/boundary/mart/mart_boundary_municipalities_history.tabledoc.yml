@@ -37,35 +37,73 @@ sources:
   - KsjTmplt-N03-2015
 columns:
   - name: year
-    title: 年
-    description: 西暦。その年の 1 月 1 日時点の境界です
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 西暦。その年の 1 月 1 日時点の境界です
+      en: Western calendar. Boundaries as of January 1 of that year
   - name: reference_date
-    title: 基準日
-    description: 境界の時点（その年の 1 月 1 日）
+    title:
+      ja: 基準日
+      en: Reference date
+    description:
+      ja: 境界の時点（その年の 1 月 1 日）
+      en: Reference date of the boundaries (January 1 of that year)
   - name: city_code
-    title: 全国地方公共団体コード
-    description: 5桁（都道府県2桁 + 市区町村3桁）。その年のコードです
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 5桁（都道府県2桁 + 市区町村3桁）。その年のコードです
+      en: 5 digits (2-digit prefecture + 3-digit municipality). The code as of that year
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁
+      en: 2 digits
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: county
-    title: 郡名
+    title:
+      ja: 郡名
+      en: County name
   - name: city_and_county
-    title: 市区町村名
-    description: 政令指定都市の区は、市の名前（ward に区の名前）。東京都の特別区は区の名前
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 政令指定都市の区は、市の名前（ward に区の名前）。東京都の特別区は区の名前
+      en: For wards of ordinance-designated cities, the city name (the ward name is in ward). For the special wards of Tokyo, the ward name
   - name: ward
-    title: 行政区名
-    description: 政令指定都市のみ（他は NULL）
+    title:
+      ja: 行政区名
+      en: Ward name
+    description:
+      ja: 政令指定都市のみ（他は NULL）
+      en: Only for ordinance-designated cities (NULL otherwise)
   - name: geometry
-    title: 境界ポリゴン
+    title:
+      ja: 境界ポリゴン
+      en: Boundary polygon
     description: 'CRS: EPSG:4612 (JGD2011)'
   - name: source_url
-    title: 元のファイルの URL
-    description: この行を読んだ zip ファイルの URL です。国土数値情報ダウンロードサイトから取得し直せます
+    title:
+      ja: 元のファイルの URL
+      en: URL of the source file
+    description:
+      ja: この行を読んだ zip ファイルの URL です。国土数値情報ダウンロードサイトから取得し直せます
+      en: URL of the zip file from which this row was read. It can be retrieved again from the National Land Numerical Information download site
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだ zip ファイルの SHA-256 です。boundary.source_file には載せていません
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだ zip ファイルの SHA-256 です。boundary.source_file には載せていません
+      en: SHA-256 of the zip file from which this row was read. It is not listed in boundary.source_file

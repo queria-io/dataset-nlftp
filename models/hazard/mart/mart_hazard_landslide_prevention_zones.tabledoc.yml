@@ -31,37 +31,79 @@ sources:
   - KsjTmplt-A46-2021
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: A46_001。区域を指定した都道府県を示す2桁のコード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: A46_001。区域を指定した都道府県を示す2桁のコード
+      en: A46_001. 2-digit code of the prefecture that designated the area
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: city_code
-    title: 行政コード
-    description: A46_002。区域を指定した行政コード（5桁）。未記載の区域（108行）は NULL
+    title:
+      ja: 行政コード
+      en: Administrative code
+    description:
+      ja: A46_002。区域を指定した行政コード（5桁）。未記載の区域（108行）は NULL
+      en: A46_002. Administrative code (5 digits) for which the area was designated. NULL for areas where it is not stated (108 rows)
     entity: city
   - name: city_and_county
-    title: 市町村名
-    description: A46_003。現在の所在地となる市町村名。未記載の区域は NULL
+    title:
+      ja: 市町村名
+      en: Municipality name
+    description:
+      ja: A46_003。現在の所在地となる市町村名。未記載の区域は NULL
+      en: A46_003. Name of the municipality of the current location. NULL for areas where it is not stated
   - name: zone_name
-    title: 区域名
-    description: A46_004。区域の名称。都道府県内で一意にならない。名称が提供元の注記だけになっている行がある（「※」85行・「*R3確認済(不明)」17行）。実名の頭に「※」が付く行が別に8行ある
+    title:
+      ja: 区域名
+      en: Area name
+    description:
+      ja: A46_004。区域の名称。都道府県内で一意にならない。名称が提供元の注記だけになっている行がある（「※」85行・「*R3確認済(不明)」17行）。実名の頭に「※」が付く行が別に8行ある
+      en: A46_004. Name of the area. Not unique within a prefecture. Some rows have only a provider annotation as the name ("※" 85 rows, "*R3確認済(不明)" 17 rows). Separately, 8 rows have "※" prefixed to an actual name
   - name: address
-    title: 所在地
-    description: A46_005。「住所」「市町村名」等が告示された所在地。未記載の区域（108行）は NULL
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: A46_005。「住所」「市町村名」等が告示された所在地。未記載の区域（108行）は NULL
+      en: A46_005. Location as publicly notified, such as "住所" (address) or "市町村名" (municipality name). NULL for areas where it is not stated (108 rows)
   - name: notice_date
-    title: 告示年月日
-    description: A46_006。区域が指定された年月日。不明な区域（323行）は NULL
+    title:
+      ja: 告示年月日
+      en: Public notice date
+    description:
+      ja: A46_006。区域が指定された年月日。不明な区域（323行）は NULL
+      en: A46_006. Date the area was designated. NULL for areas where it is unknown (323 rows)
   - name: notice_number
-    title: 告示番号
-    description: A46_007。区域を告示した際の告示番号。書式は都道府県ごとに違う。未記載の区域（409行）は NULL
+    title:
+      ja: 告示番号
+      en: Public notification number
+    description:
+      ja: A46_007。区域を告示した際の告示番号。書式は都道府県ごとに違う。未記載の区域（409行）は NULL
+      en: A46_007. Public notice number used when the area was notified. The format differs by prefecture. NULL for areas where it is not stated (409 rows)
   - name: designated_area_ha
-    title: 指定面積（ha）
-    description: A46_008。告示で指定された当該指定箇所の面積。区域が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載の区域（1,463行）は NULL
+    title:
+      ja: 指定面積（ha）
+      en: Designated area (ha)
+    description:
+      ja: A46_008。告示で指定された当該指定箇所の面積。区域が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載の区域（1,463行）は NULL
+      en: A46_008. Area of the designated location as specified in the public notice. When a zone is split into multiple polygons, the same value appears in each row, so do not sum the rows as they are. NULL for areas where it is not stated (1,463 rows)
   - name: competent_agency
-    title: 所管省庁
-    description: A46_009 から引いた名称。国土交通省 / 農林水産省農村振興局 / 林野庁のいずれか
+    title:
+      ja: 所管省庁
+      en: Competent ministry or agency
+    description:
+      ja: A46_009 から引いた名称。国土交通省 / 農林水産省農村振興局 / 林野庁のいずれか
+      en: Name looked up from A46_009. One of 国土交通省 (Ministry of Land, Infrastructure, Transport and Tourism) / 農林水産省農村振興局 (Rural Development Bureau, Ministry of Agriculture, Forestry and Fisheries) / 林野庁 (Forestry Agency)
   - name: geometry
-    title: 区域ポリゴン
+    title:
+      ja: 区域ポリゴン
+      en: Area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

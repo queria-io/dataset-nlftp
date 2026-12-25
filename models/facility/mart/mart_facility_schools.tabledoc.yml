@@ -16,36 +16,76 @@ sources:
   - KsjTmplt-P29-2023
 columns:
   - name: city_code
-    title: 行政区域コード
-    description: P29_001。都道府県コードと市区町村コードからなる、学校が存在する行政区を特定するコード
+    title:
+      ja: 行政区域コード
+      en: Administrative area code
+    description:
+      ja: P29_001。都道府県コードと市区町村コードからなる、学校が存在する行政区を特定するコード
+      en: P29_001. Code made of the prefecture code and municipality code that identifies the administrative area where the school is located
     entity: city
   - name: school_code
-    title: 学校コード
-    description: P29_002。全国の学校に設定された固有コード
+    title:
+      ja: 学校コード
+      en: School code
+    description:
+      ja: P29_002。全国の学校に設定された固有コード
+      en: P29_002. Unique code assigned to schools nationwide
   - name: school_class_code
-    title: 学校分類コード
-    description: P29_003（小学校=16001、中学校=16002、中等教育学校=16003、高等学校=16004、高等専門学校=16005、短期大学=16006、大学=16007、幼稚園=16011、特別支援学校=16012、認定こども園=16013、義務教育学校=16014、各種学校=16015、専修学校=16016）
+    title:
+      ja: 学校分類コード
+      en: School category code
+    description:
+      ja: P29_003（小学校=16001、中学校=16002、中等教育学校=16003、高等学校=16004、高等専門学校=16005、短期大学=16006、大学=16007、幼稚園=16011、特別支援学校=16012、認定こども園=16013、義務教育学校=16014、各種学校=16015、専修学校=16016）
+      en: P29_003 (小学校 (elementary school)=16001, 中学校 (junior high school)=16002, 中等教育学校 (secondary education school)=16003, 高等学校 (high school)=16004, 高等専門学校 (college of technology)=16005, 短期大学 (junior college)=16006, 大学 (university)=16007, 幼稚園 (kindergarten)=16011, 特別支援学校 (special needs education school)=16012, 認定こども園 (certified center for early childhood education and care)=16013, 義務教育学校 (compulsory education school)=16014, 各種学校 (miscellaneous school)=16015, 専修学校 (specialized training college)=16016)
   - name: school_class
-    title: 学校分類
+    title:
+      ja: 学校分類
+      en: School category
   - name: school_name
-    title: 名称
-    description: 学校の正式名称
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 学校の正式名称
+      en: Official name of the school
   - name: address
-    title: 所在地
-    description: P29_005。原典の表記を収録。都道府県名や市区町村名を含む場合がある
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: P29_005。原典の表記を収録。都道府県名や市区町村名を含む場合がある
+      en: P29_005. Recorded as written in the original source. May include the prefecture name or municipality name
   - name: administrator_code
-    title: 管理者コード
-    description: P29_006（その他=0、国=1、都道府県=2、市区町村=3、民間=4）
+    title:
+      ja: 管理者コード
+      en: Administrator code
+    description:
+      ja: P29_006（その他=0、国=1、都道府県=2、市区町村=3、民間=4）
+      en: P29_006 (その他 (other)=0, 国 (national government)=1, 都道府県 (prefecture)=2, 市区町村 (municipality)=3, 民間 (private)=4)
   - name: administrator
-    title: 管理者
+    title:
+      ja: 管理者
+      en: Maintainer
   - name: school_status_code
-    title: 休校区分コード
-    description: P29_007（調査なし=0、開校中=1、休校中=2）。公式コード表にない値は名称を付けず元の値を収録します
+    title:
+      ja: 休校区分コード
+      en: School closure status code
+    description:
+      ja: P29_007（調査なし=0、開校中=1、休校中=2）。公式コード表にない値は名称を付けず元の値を収録します
+      en: P29_007 (調査なし (not surveyed)=0, 開校中 (open)=1, 休校中 (temporarily closed)=2). Values not in the official code table are recorded as the original values without a name
   - name: school_status
-    title: 休校区分
+    title:
+      ja: 休校区分
+      en: School closure status
   - name: geometry
-    title: 学校ポイント
+    title:
+      ja: 学校ポイント
+      en: School point
     description: 'CRS: EPSG:6668 (JGD2011)'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

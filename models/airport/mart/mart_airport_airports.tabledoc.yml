@@ -26,62 +26,124 @@ sources:
 primary_key: [airport_id]
 columns:
   - name: airport_id
-    title: 空港ID
-    description: 標点の ID（C28_101 から「#」を除いたもの）。原典の空港ID（C28_000）は空港区域の面を分けた部品ごとに枝番が付くため、標点を空港の単位にしている
+    title:
+      ja: 空港ID
+      en: Airport ID
+    description:
+      ja: 標点の ID（C28_101 から「#」を除いたもの）。原典の空港ID（C28_000）は空港区域の面を分けた部品ごとに枝番が付くため、標点を空港の単位にしている
+      en: ID of the reference point (C28_101 without the "#"). The airport ID in the original source (C28_000) has a branch number for each part into which the airport area polygon is divided, so the reference point is used as the unit of an airport
   - name: airport_name
-    title: 空港名
+    title:
+      ja: 空港名
+      en: Airport name
     description: C28_005
   - name: city_code
-    title: 行政区域コード
-    description: C28_001。都道府県コードと市区町村コードからなる 5 桁のコード
+    title:
+      ja: 行政区域コード
+      en: Administrative area code
+    description:
+      ja: C28_001。都道府県コードと市区町村コードからなる 5 桁のコード
+      en: C28_001. 5-digit code made of the prefecture code and the municipality code
     entity: city
   - name: airport_class_code
-    title: 空港種別コード
+    title:
+      ja: 空港種別コード
+      en: Airport category code
     description: C28_003
   - name: airport_class
-    title: 空港種別
+    title:
+      ja: 空港種別
+      en: Airport category
   - name: service_status
-    title: 供用中・休止中の区別
-    description: C28_004。値は供用中・休止中（令和3年版に建設中は無い）
+    title:
+      ja: 供用中・休止中の区別
+      en: In service or suspended
+    description:
+      ja: C28_004。値は供用中・休止中（令和3年版に建設中は無い）
+      en: C28_004. Values are 供用中 (in service) and 休止中 (suspended) (the 2021 edition has no 建設中 (under construction))
   - name: owner_code
-    title: 設置者コード
+    title:
+      ja: 設置者コード
+      en: Installer code
     description: C28_006
   - name: owner
-    title: 設置者
+    title:
+      ja: 設置者
+      en: Installer
   - name: manager_code
-    title: 管理者コード
+    title:
+      ja: 管理者コード
+      en: Administrator code
     description: C28_007
   - name: manager
-    title: 管理者
+    title:
+      ja: 管理者
+      en: Maintainer
   - name: designation_status
-    title: 特定飛行場の指定状況
-    description: C28_008。公共用飛行場周辺における航空機騒音による障害の防止等に関する法律に基づく指定の状況
+    title:
+      ja: 特定飛行場の指定状況
+      en: Designation status as specified airfield
+    description:
+      ja: C28_008。公共用飛行場周辺における航空機騒音による障害の防止等に関する法律に基づく指定の状況
+      en: C28_008. Status of designation under the Act on Prevention of Damage Caused by Aircraft Noise in Areas around Public Airports
   - name: operating_start
-    title: 運用開始時刻
-    description: C28_009。HHMM の 4 桁。24 時間運用の空港は 0000
+    title:
+      ja: 運用開始時刻
+      en: Operating start time
+    description:
+      ja: C28_009。HHMM の 4 桁。24 時間運用の空港は 0000
+      en: C28_009. 4 digits in HHMM. 0000 for airports operating 24 hours
   - name: operating_end
-    title: 運用終了時刻
-    description: C28_010。HHMM の 4 桁。24 時間運用の空港は 2400
+    title:
+      ja: 運用終了時刻
+      en: Operating end time
+    description:
+      ja: C28_010。HHMM の 4 桁。24 時間運用の空港は 2400
+      en: C28_010. 4 digits in HHMM. 2400 for airports operating 24 hours
   - name: regular_flight_code
-    title: 定期便コード
+    title:
+      ja: 定期便コード
+      en: Scheduled flight code
     description: C28_011
   - name: regular_flight
-    title: 定期便の有無
+    title:
+      ja: 定期便の有無
+      en: Scheduled flight availability
   - name: runway_lengths_m
-    title: 滑走路延長（m）
-    description: C28_012。滑走路ごとの長さ
+    title:
+      ja: 滑走路延長（m）
+      en: Runway length (m)
+    description:
+      ja: C28_012。滑走路ごとの長さ
+      en: C28_012. Length of each runway
   - name: runway_widths_m
-    title: 滑走路幅（m）
-    description: C28_013。滑走路ごとの幅
+    title:
+      ja: 滑走路幅（m）
+      en: Runway width (m)
+    description:
+      ja: C28_013。滑走路ごとの幅
+      en: C28_013. Width of each runway
   - name: geometry
-    title: 空港区域
-    description: 'CRS: EPSG:6668 (JGD2011)。部品の面を 1 つにまとめたもの'
+    title:
+      ja: 空港区域
+      en: Airport area
+    description:
+      ja: 'CRS: EPSG:6668 (JGD2011)。部品の面を 1 つにまとめたもの'
+      en: 'CRS: EPSG:6668 (JGD2011). Part polygons merged into one'
   - name: reference_point
-    title: 標点
+    title:
+      ja: 標点
+      en: Airport reference point
     description: 'CRS: EPSG:6668 (JGD2011)'
   - name: terminal_building_point
-    title: ターミナルビル位置
+    title:
+      ja: ターミナルビル位置
+      en: Terminal building location
     description: 'CRS: EPSG:6668 (JGD2011)'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

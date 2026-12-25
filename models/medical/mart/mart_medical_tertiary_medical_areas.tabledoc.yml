@@ -22,15 +22,29 @@ sources:
   - KsjTmplt-A38-2020
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: 圏域を設定した都道府県を示す2桁のコード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 圏域を設定した都道府県を示す2桁のコード
+      en: 2-digit code of the prefecture that set the area
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: tertiary_area_name
-    title: 三次医療圏名
-    description: A38c_002。都道府県全域が1つの圏域である場合は NULL
+    title:
+      ja: 三次医療圏名
+      en: Tertiary medical care area name
+    description:
+      ja: A38c_002。都道府県全域が1つの圏域である場合は NULL
+      en: A38c_002. NULL when the whole prefecture is a single area
   - name: geometry
-    title: 医療圏ポリゴン
+    title:
+      ja: 医療圏ポリゴン
+      en: Medical care area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

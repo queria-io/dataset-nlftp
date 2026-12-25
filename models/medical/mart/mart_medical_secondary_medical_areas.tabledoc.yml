@@ -26,39 +26,85 @@ sources:
   - KsjTmplt-A38-2020
 columns:
   - name: secondary_area_code
-    title: 二次医療圏コード
-    description: A38b_003。二次医療圏を示す4桁のコード。上2桁は都道府県コード
+    title:
+      ja: 二次医療圏コード
+      en: Secondary medical care area code
+    description:
+      ja: A38b_003。二次医療圏を示す4桁のコード。上2桁は都道府県コード
+      en: A38b_003. 4-digit code representing the secondary medical area. The first 2 digits are the prefecture code
   - name: secondary_area_name
-    title: 二次医療圏名
-    description: A38b_004。医療計画に載る圏域の名称
+    title:
+      ja: 二次医療圏名
+      en: Secondary medical care area name
+    description:
+      ja: A38b_004。医療計画に載る圏域の名称
+      en: A38b_004. Name of the area as listed in the medical care plan
   - name: prefecture_code
-    title: 都道府県コード
-    description: 圏域を設定した都道府県を示す2桁のコード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 圏域を設定した都道府県を示す2桁のコード
+      en: 2-digit code of the prefecture that set the area
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: planned_area_km2
-    title: 面積（医療計画）
-    description: A38b_005。都道府県が医療計画に載せた面積（km2）
+    title:
+      ja: 面積（医療計画）
+      en: Area (Medical Care Plan)
+    description:
+      ja: A38b_005。都道府県が医療計画に載せた面積（km2）
+      en: A38b_005. Area that the prefecture listed in the medical care plan (km2)
   - name: surveyed_area_km2
-    title: 面積（面積調）
-    description: A38b_006。国土地理院「全国都道府県市区町村別面積調」の市区町村別面積を構成市区町村について合計した値（km2）
+    title:
+      ja: 面積（面積調）
+      en: Area (area survey)
+    description:
+      ja: A38b_006。国土地理院「全国都道府県市区町村別面積調」の市区町村別面積を構成市区町村について合計した値（km2）
+      en: A38b_006. Sum over the constituent municipalities of the areas by municipality from the Geospatial Information Authority of Japan "全国都道府県市区町村別面積調" (area statistics by prefecture and municipality) (km2)
   - name: planned_population
-    title: 人口（医療計画）
-    description: A38b_007。都道府県が医療計画に載せた人口（人）
+    title:
+      ja: 人口（医療計画）
+      en: Population (Medical Care Plan)
+    description:
+      ja: A38b_007。都道府県が医療計画に載せた人口（人）
+      en: A38b_007. Population that the prefecture listed in the medical care plan (persons)
   - name: population
-    title: 総人口（住民基本台帳）
-    description: A38b_008。住民基本台帳の市区町村別総人口を構成市区町村について合計した値（人）
+    title:
+      ja: 総人口（住民基本台帳）
+      en: Total population (Basic Resident Register)
+    description:
+      ja: A38b_008。住民基本台帳の市区町村別総人口を構成市区町村について合計した値（人）
+      en: A38b_008. Sum over the constituent municipalities of the total population by municipality from the Basic Resident Register (persons)
   - name: population_under_15
-    title: 人口（15歳未満）
-    description: A38b_009。住民基本台帳の年齢別人口を構成市区町村について合計した値（人）
+    title:
+      ja: 人口（15歳未満）
+      en: Population (under 15)
+    description:
+      ja: A38b_009。住民基本台帳の年齢別人口を構成市区町村について合計した値（人）
+      en: A38b_009. Sum over the constituent municipalities of the population by age from the Basic Resident Register (persons)
   - name: population_15_to_64
-    title: 人口（15歳以上65歳未満）
-    description: A38b_010。住民基本台帳の年齢別人口を構成市区町村について合計した値（人）
+    title:
+      ja: 人口（15歳以上65歳未満）
+      en: Population (15 to under 65)
+    description:
+      ja: A38b_010。住民基本台帳の年齢別人口を構成市区町村について合計した値（人）
+      en: A38b_010. Sum over the constituent municipalities of the population by age from the Basic Resident Register (persons)
   - name: population_65_and_over
-    title: 人口（65歳以上）
-    description: A38b_011。住民基本台帳の年齢別人口を構成市区町村について合計した値（人）
+    title:
+      ja: 人口（65歳以上）
+      en: Population (65 and over)
+    description:
+      ja: A38b_011。住民基本台帳の年齢別人口を構成市区町村について合計した値（人）
+      en: A38b_011. Sum over the constituent municipalities of the population by age from the Basic Resident Register (persons)
   - name: geometry
-    title: 医療圏ポリゴン
+    title:
+      ja: 医療圏ポリゴン
+      en: Medical care area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

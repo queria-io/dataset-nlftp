@@ -27,43 +27,91 @@ sources:
   - KsjTmplt-A43
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: 市区町村コードの上2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 市区町村コードの上2桁
+      en: First 2 digits of the municipality code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: city_code
-    title: 市区町村コード
-    description: A43_003。保存地区がある市区町村の5桁のコード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: A43_003。保存地区がある市区町村の5桁のコード
+      en: A43_003. 5-digit code of the municipality where the preservation district is located
     entity: city
   - name: city_and_county
-    title: 市区町村名
-    description: A43_002。保存地区を定めた市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: A43_002。保存地区を定めた市区町村名
+      en: A43_002. Name of the municipality that designated the preservation district
   - name: district_name
-    title: 地区名称
-    description: A43_004。保存地区の名称。同じ名称の行は1つの地区が分かれたもの
+    title:
+      ja: 地区名称
+      en: District name
+    description:
+      ja: A43_004。保存地区の名称。同じ名称の行は1つの地区が分かれたもの
+      en: A43_004. Name of the preservation district. Rows with the same name are parts of a single district that has been split
   - name: designation_code
-    title: 指定コード
+    title:
+      ja: 指定コード
+      en: Designation code
     description: A43_005。1 / 2
   - name: designation
-    title: 指定
-    description: 指定コードの名称。国指定 / 県指定
+    title:
+      ja: 指定
+      en: Designation
+    description:
+      ja: 指定コードの名称。国指定 / 県指定
+      en: Name of the designation code. 国指定 (nationally designated) / 県指定 (prefecture-designated)
   - name: district_type
-    title: 種別
-    description: A43_007。城下町・宿場町・港町など、保存地区の歴史的な性格。複数の種別を持つ地区は「,」または「・」でつなぐ。県指定の1地区は NULL
+    title:
+      ja: 種別
+      en: Type
+    description:
+      ja: A43_007。城下町・宿場町・港町など、保存地区の歴史的な性格。複数の種別を持つ地区は「,」または「・」でつなぐ。県指定の1地区は NULL
+      en: A43_007. Historical character of the preservation district, such as castle town, post town, or port town. Districts with multiple types are joined with "," or "・". NULL for 1 prefecture-designated district
   - name: address
-    title: 所在地
-    description: A43_006。都道府県から大字・おおむねの地番までの表記。「他」で終わるものは一部だけを書いたもの
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: A43_006。都道府県から大字・おおむねの地番までの表記。「他」で終わるものは一部だけを書いたもの
+      en: A43_006. Notation from the prefecture down to the oaza and approximate lot numbers. Entries ending in "他" describe only a part
   - name: selected_date
-    title: 選定日
-    description: A43_008。保存地区として選定された日
+    title:
+      ja: 選定日
+      en: Selection date
+    description:
+      ja: A43_008。保存地区として選定された日
+      en: A43_008. Date selected as a preservation district
   - name: area_ha
-    title: 面積（ha）
-    description: A43_009。地区全体の面積（ヘクタール、小数点2桁）。地区が複数の行に分かれるときは各行に同じ値が入る
+    title:
+      ja: 面積（ha）
+      en: Area (ha)
+    description:
+      ja: A43_009。地区全体の面積（ヘクタール、小数点2桁）。地区が複数の行に分かれるときは各行に同じ値が入る
+      en: A43_009. Area of the whole district (hectares, 2 decimal places). When a district is split across multiple rows, each row has the same value
   - name: heritage_url
-    title: 文化遺産オンラインURL
-    description: A43_010。文化遺産オンラインの該当ページ。2地区は NULL
+    title:
+      ja: 文化遺産オンラインURL
+      en: Cultural Heritage Online URL
+    description:
+      ja: A43_010。文化遺産オンラインの該当ページ。2地区は NULL
+      en: A43_010. Corresponding page on 文化遺産オンライン (Cultural Heritage Online). NULL for 2 districts
   - name: geometry
-    title: 保存地区ポリゴン
+    title:
+      ja: 保存地区ポリゴン
+      en: Preservation district polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

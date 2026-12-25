@@ -20,8 +20,14 @@ sources:
   - KsjTmplt-N07-2022
 columns:
   - name: operator
-    title: 事業者名
-    description: N07_001。コミュニティバスは自治体名
+    title:
+      ja: 事業者名
+      en: Operator name
+    description:
+      ja: N07_001。コミュニティバスは自治体名
+      en: N07_001. For community buses, the local government name
   - name: geometry
-    title: 経路ライン
+    title:
+      ja: 経路ライン
+      en: Route line
     description: 'CRS: EPSG:6668 (JGD2011)'

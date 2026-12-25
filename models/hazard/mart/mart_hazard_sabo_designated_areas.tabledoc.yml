@@ -31,46 +31,100 @@ sources:
   - KsjTmplt-A52-2023
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: A52_001。指定地がある都道府県を示す2桁のコード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: A52_001。指定地がある都道府県を示す2桁のコード
+      en: A52_001. 2-digit code of the prefecture where the designated land is located
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: city_code
-    title: 市町村コード
-    description: A52_002。市町村名に対する5桁のコード
+    title:
+      ja: 市町村コード
+      en: Municipality code
+    description:
+      ja: A52_002。市町村名に対する5桁のコード
+      en: A52_002. 5-digit code corresponding to the municipality name
     entity: city
   - name: city_and_county
-    title: 市町村名
-    description: A52_003。指定地がある現在の市町村名。複数ある場合は半角カンマ区切りで行政コードの昇順に並ぶ（137行）
+    title:
+      ja: 市町村名
+      en: Municipality name
+    description:
+      ja: A52_003。指定地がある現在の市町村名。複数ある場合は半角カンマ区切りで行政コードの昇順に並ぶ（137行）
+      en: A52_003. Current name of the municipality where the designated land is located. When there are several, they are separated by half-width commas in ascending order of administrative code (137 rows)
   - name: river_name
-    title: 河川渓流名
-    description: A52_004。指定地の河川渓流名。未記載（775行）は NULL
+    title:
+      ja: 河川渓流名
+      en: River or mountain stream name
+    description:
+      ja: A52_004。指定地の河川渓流名。未記載（775行）は NULL
+      en: A52_004. Name of the river or mountain stream of the designated land. NULL where not stated (775 rows)
   - name: tributary_name
-    title: 支渓名
-    description: A52_005。指定地の支渓名。未記載（33,259行）は NULL
+    title:
+      ja: 支渓名
+      en: Tributary stream name
+    description:
+      ja: A52_005。指定地の支渓名。未記載（33,259行）は NULL
+      en: A52_005. Name of the tributary stream of the designated land. NULL where not stated (33,259 rows)
   - name: notice_date
-    title: 告示年月日
-    description: A52_006 を和暦の年月日として読んだ日付。年だけの表記・番号らしき数字・複数の告示を並べたものは NULL（4,618行）
+    title:
+      ja: 告示年月日
+      en: Public notice date
+    description:
+      ja: A52_006 を和暦の年月日として読んだ日付。年だけの表記・番号らしき数字・複数の告示を並べたものは NULL（4,618行）
+      en: Date obtained by reading A52_006 as a Japanese-era date. NULL for year-only notations, number-like digits, and lists of multiple notices (4,618 rows)
   - name: notice_date_text
-    title: 告示年月日（原文）
-    description: A52_006。提供元の表記そのまま。空白（1,114行）は NULL
+    title:
+      ja: 告示年月日（原文）
+      en: Public notice date (original text)
+    description:
+      ja: A52_006。提供元の表記そのまま。空白（1,114行）は NULL
+      en: A52_006. The provider notation as is. NULL where blank (1,114 rows)
   - name: notice_number
-    title: 告示番号
-    description: A52_007。指定された告示番号。書式は都道府県ごとに違う。未記載（1,792行）は NULL
+    title:
+      ja: 告示番号
+      en: Public notification number
+    description:
+      ja: A52_007。指定された告示番号。書式は都道府県ごとに違う。未記載（1,792行）は NULL
+      en: A52_007. Public notice number of the designation. The format differs by prefecture. NULL where not stated (1,792 rows)
   - name: designated_area_ha
-    title: 指定面積（ha）
-    description: A52_008。指定された面積。指定地が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載（28,971行）は NULL
+    title:
+      ja: 指定面積（ha）
+      en: Designated area (ha)
+    description:
+      ja: A52_008。指定された面積。指定地が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載（28,971行）は NULL
+      en: A52_008. Designated area. When the designated land is split into multiple polygons, the same value appears in each row, so do not sum the rows as they are. NULL where not stated (28,971 rows)
   - name: reference_number
-    title: 整理番号
-    description: A52_009。都道府県で使用しているユニーク番号。都道府県をまたぐと重複する。未記載（11,733行）は NULL
+    title:
+      ja: 整理番号
+      en: Reference number
+    description:
+      ja: A52_009。都道府県で使用しているユニーク番号。都道府県をまたぐと重複する。未記載（11,733行）は NULL
+      en: A52_009. Unique number used by the prefecture. Duplicates occur across prefectures. NULL where not stated (11,733 rows)
   - name: designation_method
-    title: 指定方法
-    description: A52_010。「字・地番指定」「線指定」「標柱指定」等の指定方法。表記は都道府県ごとに違う。未記載（39,385行）は NULL
+    title:
+      ja: 指定方法
+      en: Designation method
+    description:
+      ja: A52_010。「字・地番指定」「線指定」「標柱指定」等の指定方法。表記は都道府県ごとに違う。未記載（39,385行）は NULL
+      en: A52_010. Designation method, such as "字・地番指定" (by aza and lot number), "線指定" (by line), and "標柱指定" (by marker posts). The notation differs by prefecture. NULL where not stated (39,385 rows)
   - name: data_as_of
-    title: データ時点
-    description: 提供元が都道府県別に公開しているデータの時点。「R5.3末」のような提供元の表記そのままで、新潟県・静岡県の2県は原典が日付なので ISO 形式の日付が入る
+    title:
+      ja: データ時点
+      en: Data as of date
+    description:
+      ja: 提供元が都道府県別に公開しているデータの時点。「R5.3末」のような提供元の表記そのままで、新潟県・静岡県の2県は原典が日付なので ISO 形式の日付が入る
+      en: Reference point in time of the data the provider publishes by prefecture. The provider notation as is, such as "R5.3末". For the two prefectures 新潟県 (Niigata) and 静岡県 (Shizuoka), the original is a date, so an ISO-format date is stored
   - name: geometry
-    title: 指定地ポリゴン
+    title:
+      ja: 指定地ポリゴン
+      en: Designated land polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

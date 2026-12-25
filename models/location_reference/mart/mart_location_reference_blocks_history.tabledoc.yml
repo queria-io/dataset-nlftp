@@ -28,38 +28,84 @@ sources:
   - isj
 columns:
   - name: local_government_code
-    title: 市区町村コード
-    description: 今の市区町村名に一致する行の 6 桁の全国地方公共団体コード。合併で無くなった市町村の名前の行は NULL
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 今の市区町村名に一致する行の 6 桁の全国地方公共団体コード。合併で無くなった市町村の名前の行は NULL
+      en: 6-digit Local government code of rows matching a current municipality name. NULL for rows with the names of municipalities that disappeared through mergers
     entity: city
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_and_county
-    title: 市区町村名
-    description: 原典の表記のまま。合併で無くなった市町村は当時の名前
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 原典の表記のまま。合併で無くなった市町村は当時の名前
+      en: Notation of the original as is. Municipalities that disappeared through mergers have their names at the time
   - name: larger_section_town_and_chome
-    title: 大字・丁目名
-    description: 15.0a までの版では小字まで続けて書いた行がある
+    title:
+      ja: 大字・丁目名
+      en: Oaza or chome name
+    description:
+      ja: 15.0a までの版では小字まで続けて書いた行がある
+      en: In editions up to 15.0a, some rows are written continuously through the koaza
   - name: small_administrative_unit
-    title: 小字・通称名
-    description: 15.0a までの版の行は NULL
+    title:
+      ja: 小字・通称名
+      en: Koaza or common name
+    description:
+      ja: 15.0a までの版の行は NULL
+      en: NULL for rows from editions up to 15.0a
   - name: block_number
-    title: 街区符号・地番
-    description: 住居表示の地域では街区符号、それ以外の地域では地番の親番
+    title:
+      ja: 街区符号・地番
+      en: Block symbol or lot number
+    description:
+      ja: 住居表示の地域では街区符号、それ以外の地域では地番の親番
+      en: Block code in areas with residential address indication, and the parent lot number in other areas
   - name: first_edition_year
-    title: 最初の版の年
-    description: この名前と番号が最初に載った版の年（原典の CSV のファイル名の年。24.0a は 2025）
+    title:
+      ja: 最初の版の年
+      en: Year of first edition
+    description:
+      ja: この名前と番号が最初に載った版の年（原典の CSV のファイル名の年。24.0a は 2025）
+      en: Year of the edition in which this name and number first appeared (the year in the file name of the original CSV. 24.0a is 2025)
   - name: last_edition_year
-    title: 最後の版の年
-    description: この名前と番号が最後に載った版の年。今の版の年（2025）なら今の版にもある
+    title:
+      ja: 最後の版の年
+      en: Year of last edition
+    description:
+      ja: この名前と番号が最後に載った版の年。今の版の年（2025）なら今の版にもある
+      en: Year of the edition in which this name and number last appeared. If it is the year of the current edition (2025), it is also in the current edition
   - name: is_residential_address
-    title: 住居表示フラグ
-    description: 最後に載った版で住居表示の街区符号なら true、地番なら false
+    title:
+      ja: 住居表示フラグ
+      en: Residential address indication flag
+    description:
+      ja: 最後に載った版で住居表示の街区符号なら true、地番なら false
+      en: true if it was a residential address block code in the last edition in which it appeared, false if a lot number
   - name: latitude
-    title: 緯度
-    description: 最後に載った版の点
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 最後に載った版の点
+      en: Point from the last edition in which it appeared
   - name: longitude
-    title: 経度
-    description: 最後に載った版の点
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 最後に載った版の点
+      en: Point from the last edition in which it appeared
   - name: geometry
-    title: 代表点
-    description: 緯度経度の点（世界測地系）
+    title:
+      ja: 代表点
+      en: Representative point
+    description:
+      ja: 緯度経度の点（世界測地系）
+      en: Latitude-longitude point (World Geodetic System)

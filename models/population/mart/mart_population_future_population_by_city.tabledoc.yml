@@ -22,64 +22,138 @@ sources:
   - KsjTmplt-mesh1000r6
 columns:
   - name: city_code
-    title: 市区町村コード
-    description: 5桁（政令指定都市は区単位）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 5桁（政令指定都市は区単位）
+      en: 5 digits (by ward for ordinance-designated cities)
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁
+      en: 2 digits
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: county
-    title: 郡名
+    title:
+      ja: 郡名
+      en: County name
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: ward
-    title: 行政区名
-    description: 政令指定都市のみ（他は NULL）
+    title:
+      ja: 行政区名
+      en: Ward name
+    description:
+      ja: 政令指定都市のみ（他は NULL）
+      en: Only for ordinance-designated cities (NULL otherwise)
   - name: population_2025
-    title: 2025年推計人口
-    description: 人
+    title:
+      ja: 2025年推計人口
+      en: Projected population for 2025
+    description:
+      ja: 人
+      en: persons
   - name: population_2035
-    title: 2035年推計人口
-    description: 人
+    title:
+      ja: 2035年推計人口
+      en: Projected population for 2035
+    description:
+      ja: 人
+      en: persons
   - name: population_2050
-    title: 2050年推計人口
-    description: 人
+    title:
+      ja: 2050年推計人口
+      en: Projected population for 2050
+    description:
+      ja: 人
+      en: persons
   - name: population_2070
-    title: 2070年推計人口
-    description: 人
+    title:
+      ja: 2070年推計人口
+      en: Projected population for 2070
+    description:
+      ja: 人
+      en: persons
   - name: population_2020
-    title: 2020年推計人口
-    description: 人
+    title:
+      ja: 2020年推計人口
+      en: Projected population for 2020
+    description:
+      ja: 人
+      en: persons
   - name: population_2030
-    title: 2030年推計人口
-    description: 人
+    title:
+      ja: 2030年推計人口
+      en: Projected population for 2030
+    description:
+      ja: 人
+      en: persons
   - name: population_2040
-    title: 2040年推計人口
-    description: 人
+    title:
+      ja: 2040年推計人口
+      en: Projected population for 2040
+    description:
+      ja: 人
+      en: persons
   - name: population_2045
-    title: 2045年推計人口
-    description: 人
+    title:
+      ja: 2045年推計人口
+      en: Projected population for 2045
+    description:
+      ja: 人
+      en: persons
   - name: population_2055
-    title: 2055年推計人口
-    description: 人
+    title:
+      ja: 2055年推計人口
+      en: Projected population for 2055
+    description:
+      ja: 人
+      en: persons
   - name: population_2060
-    title: 2060年推計人口
-    description: 人
+    title:
+      ja: 2060年推計人口
+      en: Projected population for 2060
+    description:
+      ja: 人
+      en: persons
   - name: population_2065
-    title: 2065年推計人口
-    description: 人
+    title:
+      ja: 2065年推計人口
+      en: Projected population for 2065
+    description:
+      ja: 人
+      en: persons
   - name: growth_rate_2025_2035
-    title: 人口増減率（2025→2035）
-    description: '%。10年後の人口増減率'
+    title:
+      ja: 人口増減率（2025→2035）
+      en: Population change rate (2025→2035)
+    description:
+      ja: '%。10年後の人口増減率'
+      en: '%. Population change rate over 10 years'
   - name: growth_rate_2025_2050
-    title: 人口増減率（2025→2050）
+    title:
+      ja: 人口増減率（2025→2050）
+      en: Population change rate (2025→2050)
     description: '%'
   - name: elderly_ratio_2025
-    title: 高齢化率（2025）
-    description: '%。65歳以上人口の割合'
+    title:
+      ja: 高齢化率（2025）
+      en: Aging rate (2025)
+    description:
+      ja: '%。65歳以上人口の割合'
+      en: '%. Share of the population aged 65 and over'
   - name: elderly_ratio_2050
-    title: 高齢化率（2050）
+    title:
+      ja: 高齢化率（2050）
+      en: Aging rate (2050)
     description: '%'

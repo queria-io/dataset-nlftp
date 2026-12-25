@@ -23,35 +23,75 @@ sources:
   - KsjTmplt-A31a-2025
 columns:
   - name: region_code
-    title: 地域コード
-    description: ダウンロード単位の地域コード。都道府県コード（01〜47）または地方整備局等コード（81〜。国管理河川）
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: ダウンロード単位の地域コード。都道府県コード（01〜47）または地方整備局等コード（81〜。国管理河川）
+      en: Region code of the download unit. Prefecture code (01-47) or code of a regional development bureau or equivalent (81 onward. Nationally managed rivers)
   - name: river_code
-    title: 河川番号
-    description: 水系と河川を識別する10桁のコード（A31a_301 / A31a_401）
+    title:
+      ja: 河川番号
+      en: River number
+    description:
+      ja: 水系と河川を識別する10桁のコード（A31a_301 / A31a_401）
+      en: 10-digit code identifying the river system and river (A31a_301 / A31a_401)
   - name: river_name
-    title: 河川名
+    title:
+      ja: 河川名
+      en: River name
     description: A31a_302 / A31a_402
   - name: admin_name
-    title: 河川管理者
-    description: A31a_304 / A31a_404。国土交通大臣（地方整備局等）または都道府県知事
+    title:
+      ja: 河川管理者
+      en: River administrator
+    description:
+      ja: A31a_304 / A31a_404。国土交通大臣（地方整備局等）または都道府県知事
+      en: A31a_304 / A31a_404. Minister of Land, Infrastructure, Transport and Tourism (regional development bureaus and equivalents) or prefectural governor
   - name: hazard_class
-    title: 危険区域区分
-    description: A31a_405（1=氾濫流、2=河岸侵食）
+    title:
+      ja: 危険区域区分
+      en: Hazard zone class
+    description:
+      ja: A31a_405（1=氾濫流、2=河岸侵食）
+      en: A31a_405 (1=氾濫流 (flood flow), 2=河岸侵食 (riverbank erosion))
   - name: hazard_label
-    title: 危険区域区分名
-    description: 危険区域区分の日本語ラベル
+    title:
+      ja: 危険区域区分名
+      en: Hazard zone class name
+    description:
+      ja: 危険区域区分の日本語ラベル
+      en: Japanese label of the hazard zone category
   - name: xmin
-    title: 最小経度
-    description: ポリゴンの外接矩形の西端の経度。地点を含む区画を探すときは xmin <= 経度 AND xmax >= 経度 AND ymin <= 緯度 AND ymax >= 緯度 の条件を ST_Contains と一緒に指定すると、近い位置の行が同じ行グループにまとめて書かれているので読むデータが減る
+    title:
+      ja: 最小経度
+      en: Minimum longitude
+    description:
+      ja: ポリゴンの外接矩形の西端の経度。地点を含む区画を探すときは xmin <= 経度 AND xmax >= 経度 AND ymin <= 緯度 AND ymax >= 緯度 の条件を ST_Contains と一緒に指定すると、近い位置の行が同じ行グループにまとめて書かれているので読むデータが減る
+      en: Western longitude of the polygon bounding box. When searching for the area containing a point, specify the condition xmin <= longitude AND xmax >= longitude AND ymin <= latitude AND ymax >= latitude together with ST_Contains. Rows for nearby locations are written together in the same row group, so less data is read
   - name: ymin
-    title: 最小緯度
-    description: ポリゴンの外接矩形の南端の緯度
+    title:
+      ja: 最小緯度
+      en: Minimum latitude
+    description:
+      ja: ポリゴンの外接矩形の南端の緯度
+      en: Southern latitude of the polygon bounding box
   - name: xmax
-    title: 最大経度
-    description: ポリゴンの外接矩形の東端の経度
+    title:
+      ja: 最大経度
+      en: Maximum longitude
+    description:
+      ja: ポリゴンの外接矩形の東端の経度
+      en: Eastern longitude of the polygon bounding box
   - name: ymax
-    title: 最大緯度
-    description: ポリゴンの外接矩形の北端の緯度
+    title:
+      ja: 最大緯度
+      en: Maximum latitude
+    description:
+      ja: ポリゴンの外接矩形の北端の緯度
+      en: Northern latitude of the polygon bounding box
   - name: geometry
-    title: 家屋倒壊等氾濫想定区域ポリゴン
+    title:
+      ja: 家屋倒壊等氾濫想定区域ポリゴン
+      en: Polygon of assumed house collapse flooding zone
     description: 'CRS: EPSG:6668 (JGD2011)'

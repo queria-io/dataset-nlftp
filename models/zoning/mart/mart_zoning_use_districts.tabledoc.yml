@@ -22,31 +22,63 @@ sources:
   - KsjTmplt-A29-v2_1
 columns:
   - name: city_code
-    title: 行政区域コード
-    description: A29_001。用途地域がある市区町村の行政区域コード（5桁）
+    title:
+      ja: 行政区域コード
+      en: Administrative area code
+    description:
+      ja: A29_001。用途地域がある市区町村の行政区域コード（5桁）
+      en: A29_001. Administrative area code (5 digits) of the municipality that has use districts
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 行政区域コードの上2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 行政区域コードの上2桁
+      en: First 2 digits of the administrative area code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称（原典の A29_002 は表記揺れがあるため使わない）
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称（原典の A29_002 は表記揺れがあるため使わない）
+      en: Name looked up from the prefecture code (A29_002 in the source data is not used because of inconsistent notation)
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
     description: A29_003
   - name: zoning_code
-    title: 用途地域分類コード
-    description: A29_004（1〜12、21=田園住居地域、99=不明）
+    title:
+      ja: 用途地域分類コード
+      en: Use district category code
+    description:
+      ja: A29_004（1〜12、21=田園住居地域、99=不明）
+      en: A29_004 (1 to 12, 21=田園住居地域 (countryside residential district), 99=不明 (unknown))
   - name: zoning_name
-    title: 用途地域名
-    description: 用途地域分類コードの名称
+    title:
+      ja: 用途地域名
+      en: Use district name
+    description:
+      ja: 用途地域分類コードの名称
+      en: Name of the use district classification code
   - name: building_coverage_ratio
-    title: 建ぺい率
-    description: A29_006。指定建ぺい率（%）。原典で不明（9999）または 0 のときは NULL
+    title:
+      ja: 建ぺい率
+      en: Building coverage ratio
+    description:
+      ja: A29_006。指定建ぺい率（%）。原典で不明（9999）または 0 のときは NULL
+      en: A29_006. Designated building coverage ratio (%). NULL when unknown (9999) or 0 in the source data
   - name: floor_area_ratio
-    title: 容積率
-    description: A29_007。指定容積率（%）。原典で不明（9999）または 0 のときは NULL
+    title:
+      ja: 容積率
+      en: Floor area ratio
+    description:
+      ja: A29_007。指定容積率（%）。原典で不明（9999）または 0 のときは NULL
+      en: A29_007. Designated floor area ratio (%). NULL when unknown (9999) or 0 in the source data
   - name: geometry
-    title: 用途地域ポリゴン
+    title:
+      ja: 用途地域ポリゴン
+      en: Use district polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

@@ -31,34 +31,72 @@ sources:
   - R6_Terms_of_Use_Steep_slope
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: A47_001。区域を指定した都道府県を示す2桁のコード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: A47_001。区域を指定した都道府県を示す2桁のコード
+      en: A47_001. 2-digit code of the prefecture that designated the area
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県コードから引いた名称
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県コードから引いた名称
+      en: Name looked up from the prefecture code
   - name: city_code
-    title: 市町村コード
-    description: A47_002。区域の所在地となる市区町村の5桁のコード。複数の市区町村にまたがる区域は代表の1つが入る。未記載の区域（738行）は NULL
+    title:
+      ja: 市町村コード
+      en: Municipality code
+    description:
+      ja: A47_002。区域の所在地となる市区町村の5桁のコード。複数の市区町村にまたがる区域は代表の1つが入る。未記載の区域（738行）は NULL
+      en: A47_002. 5-digit code of the municipality where the area is located. For areas spanning multiple municipalities, one representative is stored. NULL for areas where it is not stated (738 rows)
     entity: city
   - name: city_and_county
-    title: 市町村名
-    description: A47_003。現在の所在地となる市町村名。複数の市区町村にまたがる区域は半角カンマ区切りで並ぶ。未記載の区域は NULL
+    title:
+      ja: 市町村名
+      en: Municipality name
+    description:
+      ja: A47_003。現在の所在地となる市町村名。複数の市区町村にまたがる区域は半角カンマ区切りで並ぶ。未記載の区域は NULL
+      en: A47_003. Name of the municipality of the current location. Areas spanning multiple municipalities list them separated by half-width commas. NULL for areas where it is not stated
   - name: zone_name
-    title: 区域名
-    description: A47_004。区域の名称。都道府県内で一意にならない。一部の都道府県では提供元の注記「*R3確認済(不明)」が名称に入る
+    title:
+      ja: 区域名
+      en: Area name
+    description:
+      ja: A47_004。区域の名称。都道府県内で一意にならない。一部の都道府県では提供元の注記「*R3確認済(不明)」が名称に入る
+      en: A47_004. Name of the area. Not unique within a prefecture. In some prefectures, the provider annotation "*R3確認済(不明)" is stored in the name
   - name: address
-    title: 所在地
-    description: A47_005。「住所」「市町村名」等が公示された所在地
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: A47_005。「住所」「市町村名」等が公示された所在地
+      en: A47_005. Location as publicly announced, such as "住所" (address) or "市町村名" (municipality name)
   - name: notice_date
-    title: 公示年月日
-    description: A47_006。区域が指定された年月日。不明な区域は NULL
+    title:
+      ja: 公示年月日
+      en: Public notification date
+    description:
+      ja: A47_006。区域が指定された年月日。不明な区域は NULL
+      en: A47_006. Date the area was designated. NULL for areas where it is unknown
   - name: notice_number
-    title: 公示番号
-    description: A47_007。区域を告示した際の公示番号。書式は都道府県ごとに違う。未記載の区域は NULL
+    title:
+      ja: 公示番号
+      en: Public notification number
+    description:
+      ja: A47_007。区域を告示した際の公示番号。書式は都道府県ごとに違う。未記載の区域は NULL
+      en: A47_007. Public announcement number used when the area was notified. The format differs by prefecture. NULL for areas where it is not stated
   - name: designated_area_ha
-    title: 指定面積（ha）
-    description: A47_008。公示で指定された当該指定箇所の面積。区域が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載の区域は NULL
+    title:
+      ja: 指定面積（ha）
+      en: Designated area (ha)
+    description:
+      ja: A47_008。公示で指定された当該指定箇所の面積。区域が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載の区域は NULL
+      en: A47_008. Area of the designated location as specified in the public announcement. When a zone is split into multiple polygons, the same value appears in each row, so do not sum the rows as they are. NULL for areas where it is not stated
   - name: geometry
-    title: 区域ポリゴン
+    title:
+      ja: 区域ポリゴン
+      en: Area polygon
     description: 'CRS: EPSG:6668 (JGD2011)'

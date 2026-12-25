@@ -25,35 +25,73 @@ sources:
   - KsjTmplt-P05-2022
 columns:
   - name: city_code
-    title: 行政区域コード
-    description: P05_001。当該施設が所在する行政区域コード（5桁）。政令指定都市は区単位
+    title:
+      ja: 行政区域コード
+      en: Administrative area code
+    description:
+      ja: P05_001。当該施設が所在する行政区域コード（5桁）。政令指定都市は区単位
+      en: P05_001. Administrative area code (5 digits) where the facility is located. By ward for ordinance-designated cities
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 行政区域コードの先頭2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 行政区域コードの先頭2桁
+      en: First 2 digits of the administrative area code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_and_county
-    title: 市区町村名
-    description: 原典に無いため行政区域データ（N03・令和7年版）から補った値。2022年以降に廃置分合のあった行政区域コードは NULL
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 原典に無いため行政区域データ（N03・令和7年版）から補った値。2022年以降に廃置分合のあった行政区域コードは NULL
+      en: Value supplemented from administrative area data (N03, 2025 edition) because the original source does not have it. NULL for administrative area codes affected by abolition, merger, or division since 2022
   - name: ward
-    title: 政令市の区名
-    description: 政令指定都市の区のみ。それ以外は NULL
+    title:
+      ja: 政令市の区名
+      en: Ward name of designated city
+    description:
+      ja: 政令指定都市の区のみ。それ以外は NULL
+      en: Wards of ordinance-designated cities only. NULL otherwise
   - name: facility_class_code
-    title: 施設分類コード
-    description: P05_002（本庁=1、支所・出張所・連絡所=2、その他の行政サービス施設=3、公立公民館=4、集会施設=5）
+    title:
+      ja: 施設分類コード
+      en: Facility category code
+    description:
+      ja: P05_002（本庁=1、支所・出張所・連絡所=2、その他の行政サービス施設=3、公立公民館=4、集会施設=5）
+      en: P05_002 (本庁 (main government office)=1, 支所・出張所・連絡所 (branch, sub-branch, or liaison office)=2, その他の行政サービス施設 (other administrative service facility)=3, 公立公民館 (public community hall)=4, 集会施設 (meeting facility)=5)
   - name: facility_class
-    title: 施設分類
+    title:
+      ja: 施設分類
+      en: Facility category
   - name: facility_name
-    title: 名称
-    description: 当該施設の名称
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 当該施設の名称
+      en: Name of the facility
   - name: address
-    title: 所在地
-    description: 当該施設の所在地
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 当該施設の所在地
+      en: Location of the facility
   - name: geometry
-    title: 施設ポイント
+    title:
+      ja: 施設ポイント
+      en: Facility point
     description: 'CRS: EPSG:6668 (JGD2011)'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

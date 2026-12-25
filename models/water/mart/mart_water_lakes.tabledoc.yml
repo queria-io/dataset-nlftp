@@ -29,29 +29,63 @@ sources:
   - KsjTmplt-W09-2005
 columns:
   - name: record_number
-    title: レコード番号
-    description: 原典のシェープファイルでのレコード番号（0始まり）。湖沼名は一意にならないので、行を特定するのに使う
+    title:
+      ja: レコード番号
+      en: Record number
+    description:
+      ja: 原典のシェープファイルでのレコード番号（0始まり）。湖沼名は一意にならないので、行を特定するのに使う
+      en: Record number in the source shapefile (starting from 0). Used to identify rows because lake names are not unique
   - name: lake_name
-    title: 湖沼名
-    description: W09_001。原典の表記のままで、別名を括弧で併記した行がある
+    title:
+      ja: 湖沼名
+      en: Lake or marsh name
+    description:
+      ja: W09_001。原典の表記のままで、別名を括弧で併記した行がある
+      en: W09_001. Kept in the notation of the source data. Some rows also give an alternative name in parentheses
   - name: city_codes
-    title: 行政区域コード
-    description: W09_002。湖沼がまたぐ市区町村の2005年時点の5桁コードのリスト（チェックディジット無し）
+    title:
+      ja: 行政区域コード
+      en: Administrative area code
+    description:
+      ja: W09_002。湖沼がまたぐ市区町村の2005年時点の5桁コードのリスト（チェックディジット無し）
+      en: W09_002. List of 5-digit codes as of 2005 of the municipalities the lake spans (without check digit)
   - name: prefecture_codes
-    title: 都道府県コード
-    description: 行政区域コードの先頭2桁を重複なしで並べたリスト
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 行政区域コードの先頭2桁を重複なしで並べたリスト
+      en: List of the first 2 digits of the administrative area codes, without duplicates
   - name: max_depth_m
-    title: 最大水深（m）
-    description: W09_003。水面から最も深い所までの深さ。日本の湖沼アトラスに載る自然湖沼の58湖沼にだけ値があり、それ以外は NULL
+    title:
+      ja: 最大水深（m）
+      en: Maximum water depth (m)
+    description:
+      ja: W09_003。水面から最も深い所までの深さ。日本の湖沼アトラスに載る自然湖沼の58湖沼にだけ値があり、それ以外は NULL
+      en: W09_003. Depth from the water surface to the deepest point. Values are present only for the 58 natural lakes listed in 日本の湖沼アトラス (Atlas of Japanese Lakes), and NULL otherwise
   - name: water_surface_elevation_m
-    title: 水面標高（m）
-    description: W09_004。水面の標高。ダム湖・貯水池を含む228湖沼にだけ値があり、それ以外は NULL
+    title:
+      ja: 水面標高（m）
+      en: Water surface elevation (m)
+    description:
+      ja: W09_004。水面の標高。ダム湖・貯水池を含む228湖沼にだけ値があり、それ以外は NULL
+      en: W09_004. Elevation of the water surface. Values are present only for 228 lakes, including dam lakes and reservoirs, and NULL otherwise
   - name: area_km2
-    title: 面積（km²）
-    description: ポリゴンから計算した回転楕円体上の面積。原典の属性ではない
+    title:
+      ja: 面積（km²）
+      en: Area (km²)
+    description:
+      ja: ポリゴンから計算した回転楕円体上の面積。原典の属性ではない
+      en: Area on the ellipsoid calculated from the polygon. Not an attribute of the source data
   - name: geometry
-    title: 湖沼ポリゴン
+    title:
+      ja: 湖沼ポリゴン
+      en: Lake and marsh polygon
     description: 'CRS: EPSG:4612 (JGD2000)'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

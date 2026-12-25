@@ -16,11 +16,19 @@ sources:
   - KsjTmplt-N03-2025
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁
+      en: 2 digits
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: geometry
-    title: 境界ポリゴン
+    title:
+      ja: 境界ポリゴン
+      en: Boundary polygon
     description: 'CRS: EPSG:4612 (JGD2011)'

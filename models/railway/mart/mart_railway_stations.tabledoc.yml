@@ -19,30 +19,60 @@ sources:
   - KsjTmplt-N02-2024
 columns:
   - name: railway_class_code
-    title: 鉄道区分コード
+    title:
+      ja: 鉄道区分コード
+      en: Railway category code
     description: N02_001
   - name: railway_class
-    title: 鉄道区分
+    title:
+      ja: 鉄道区分
+      en: Railway category
   - name: operator_type_code
-    title: 事業者種別コード
+    title:
+      ja: 事業者種別コード
+      en: Operator type code
     description: N02_002
   - name: operator_type
-    title: 事業者種別
+    title:
+      ja: 事業者種別
+      en: Operator type
   - name: line_name
-    title: 路線名
+    title:
+      ja: 路線名
+      en: Route name
   - name: operator
-    title: 運営会社
+    title:
+      ja: 運営会社
+      en: Operating company
   - name: station_name
-    title: 駅名
+    title:
+      ja: 駅名
+      en: Station name
   - name: station_code
-    title: 駅コード
-    description: N02_005c。駅を一意に識別する番号
+    title:
+      ja: 駅コード
+      en: Station code
+    description:
+      ja: N02_005c。駅を一意に識別する番号
+      en: N02_005c. Number that uniquely identifies the station
   - name: station_group_code
-    title: 駅グループコード
-    description: N02_005g。乗換可能な同一駅グループを束ねるコード
+    title:
+      ja: 駅グループコード
+      en: Station group code
+    description:
+      ja: N02_005g。乗換可能な同一駅グループを束ねるコード
+      en: N02_005g. Code grouping a group of the same station where transfers are possible
   - name: geometry
-    title: 駅ポイント
-    description: 'CRS: EPSG:6668 (JGD2011)。軌道区間ラインの重心'
+    title:
+      ja: 駅ポイント
+      en: Station point
+    description:
+      ja: 'CRS: EPSG:6668 (JGD2011)。軌道区間ラインの重心'
+      en: 'CRS: EPSG:6668 (JGD2011). Centroid of the track section line'
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file
