@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 伝統的建造物群保存地区
-description: |-
-  城下町・宿場町・門前町など、歴史的な集落や町並みを保存するために市町村が定めた伝統的建造物群保存地区の範囲のポリゴンです（国土数値情報 A43、2018 年度。データ基準日は 2019 年 1 月 1 日）。
+title:
+  ja: 伝統的建造物群保存地区
+  en: Preservation districts for groups of traditional buildings
+description:
+  ja: |-
+    城下町・宿場町・門前町など、歴史的な集落や町並みを保存するために市町村が定めた伝統的建造物群保存地区の範囲のポリゴンです（国土数値情報 A43、2018 年度。データ基準日は 2019 年 1 月 1 日）。
 
-  - 基準日より後に選定された地区と、変更された範囲は含みません
-  - 1 つの地区が複数の行に分かれることがあり、行の数は地区の数ではありません（地区の数は 地区名称 と 市区町村コード の組で数えます）
+    - 基準日より後に選定された地区と、変更された範囲は含みません
+    - 1 つの地区が複数の行に分かれることがあり、行の数は地区の数ではありません（地区の数は 地区名称 と 市区町村コード の組で数えます）
+  en: |-
+    The polygons of the preservation districts for groups of traditional buildings, which municipalities designate to preserve historic settlements and townscapes such as castle towns, post towns, and temple towns (National Land Numerical Information A43, fiscal year 2018. The data reference date is January 1, 2019).
+
+    - Districts selected after the reference date and boundary changes made after it are not included.
+    - One district may be split into several rows, so the number of rows is not the number of districts (count districts by the combination of district_name and city_code).
 topics:
   - 国土数値情報
   - 伝統的建造物群保存地区

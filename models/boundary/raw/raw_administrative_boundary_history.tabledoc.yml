@@ -1,3 +1,5 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 国土数値情報 N03 の過去年（各年 1 月 1 日時点）の行政区域データを、年ごと・全国地方公共団体コードごとにまとめたもの。 パイプラインで Shapefile から変換した年ごとの Parquet を結合したもの。 属性は取得したままの N03_001〜005 で、ジオメトリは WKB (BLOB) で保持する。
+description:
+  ja: 国土数値情報 N03 の過去年（各年 1 月 1 日時点）の行政区域データを、年ごと・全国地方公共団体コードごとにまとめたもの。 パイプラインで Shapefile から変換した年ごとの Parquet を結合したもの。 属性は取得したままの N03_001〜005 で、ジオメトリは WKB (BLOB) で保持する。
+  en: Administrative area data for past years (as of January 1 of each year) from National Land Numerical Information N03, organized by year and by local government code. It combines the yearly Parquet files that the pipeline converted from Shapefile. The attributes are N03_001 to N03_005 as obtained, and geometry is stored as WKB (BLOB).
 hidden: true

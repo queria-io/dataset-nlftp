@@ -1,3 +1,5 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 国土数値情報 A31a（2025年度）の洪水浸水想定区域データ（河川単位・家屋倒壊等氾濫想定区域の氾濫流と河岸侵食）。 パイプラインで GeoJSON から変換した河川ごとの Parquet を結合したもの。 ジオメトリは WKB (BLOB) で保持する。
+description:
+  ja: 国土数値情報 A31a（2025年度）の洪水浸水想定区域データ（河川単位・家屋倒壊等氾濫想定区域の氾濫流と河岸侵食）。 パイプラインで GeoJSON から変換した河川ごとの Parquet を結合したもの。 ジオメトリは WKB (BLOB) で保持する。
+  en: Flood inundation area data from National Land Numerical Information A31a (fiscal year 2025), by river, for the flooding flow and riverbank erosion areas where houses may collapse. It combines the Parquet files for each river that the pipeline converted from GeoJSON. Geometry is stored as WKB (BLOB).
 hidden: true
