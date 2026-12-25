@@ -27,6 +27,7 @@ columns:
   - name: city_code
     title: 市区町村コード
     description: 5桁。メッシュごとに1つの市区町村が入り、1kmメッシュ・500mメッシュと違って "_" 連結にはならない
+    entity: city
   - name: population_2025
     title: 2025年推計人口
     description: 人
