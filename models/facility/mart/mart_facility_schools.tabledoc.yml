@@ -30,6 +30,7 @@ columns:
     description:
       ja: P29_002。全国の学校に設定された固有コード
       en: P29_002. Unique code assigned to schools nationwide
+    entity: jp.school
   - name: school_class_code
     title:
       ja: 学校分類コード
