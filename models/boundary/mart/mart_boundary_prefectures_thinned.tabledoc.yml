@@ -24,6 +24,7 @@ columns:
     title:
       ja: 都道府県コード
       en: Prefecture code
+    entity: jp.prefecture
   - name: prefecture
     title:
       ja: 都道府県名

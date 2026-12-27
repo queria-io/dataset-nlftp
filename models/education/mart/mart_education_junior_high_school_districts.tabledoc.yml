@@ -60,6 +60,7 @@ columns:
     description:
       ja: A32_003。文部科学省の学校コード。facility.schools の school_code と結合できる。原典で未設定の区域と、コードの形式でない値は NULL
       en: A32_003. School code of the Ministry of Education, Culture, Sports, Science and Technology. Can be joined with school_code of facility.schools. NULL for districts where it is not set in the original source and for values not in the code format
+    entity: jp.school
   - name: school_name
     title:
       ja: 名称

@@ -62,6 +62,7 @@ columns:
     description:
       ja: N02_005g。乗換可能な同一駅グループを束ねるコード
       en: N02_005g. Code grouping a group of the same station where transfers are possible
+    entity: jp.station
   - name: geometry
     title:
       ja: 駅ポイント

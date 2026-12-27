@@ -36,6 +36,7 @@ columns:
     description:
       ja: S12_001g。300m以内かつ同名の駅を束ねるコード
       en: S12_001g. Code grouping stations within 300m that have the same name
+    entity: jp.station
   - name: station_name
     title:
       ja: 駅名
