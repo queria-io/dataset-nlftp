@@ -14,95 +14,184 @@ description:
     Source: Created by processing the Ministry of Land, Infrastructure, Transport and Tourism "National Land Numerical Information" and "Location Reference Information".
 image: cover.png
 topics:
-  - GIS
-  - 国土数値情報
-  - 境界
-  - 行政区域
-  - 人口集中地区
-  - DID
-  - 市街地
-  - 国勢調査
-  - 人口
-  - 将来推計人口
-  - 鉄道
-  - 駅
-  - 乗降客数
-  - バス
-  - バス停留所
-  - 公共交通
-  - 医療機関
-  - 医療圏
-  - 二次医療圏
-  - 地域医療
-  - 学校
-  - 福祉施設
-  - 市町村役場
-  - 公民館
-  - 集会施設
-  - 施設
-  - 洪水
-  - 内水
-  - 内水氾濫
-  - 雨水出水
-  - 多段階浸水想定
-  - 降雨規模
-  - 津波
-  - 高潮
-  - 浸水想定
-  - 土砂災害
-  - 土砂災害警戒区域
-  - 急傾斜地崩壊危険区域
-  - 急傾斜地
-  - 地すべり防止区域
-  - 地すべり
-  - 砂防指定地
-  - 砂防
-  - 砂防三法
-  - 災害危険区域
-  - 標高
-  - 傾斜度
-  - 地形
-  - 低位地帯
-  - 凹地
-  - 大規模盛土造成地
-  - 盛土
-  - 建築基準法
-  - 建築制限
-  - ハザードマップ
-  - 土地利用
-  - メッシュ
-  - 用途地域
-  - 都市計画
-  - 学区
-  - 通学区域
-  - 小学校区
-  - 中学校区
-  - 過疎地域
-  - 過疎
-  - 特殊土壌地帯
-  - 特定農山村地域
-  - 中山間地域
-  - 条件不利地域
-  - 地域指定
-  - 湖沼
-  - ダム湖
-  - 貯水池
-  - 空港
-  - 飛行場
-  - 三大都市圏
-  - 首都圏
-  - 中部圏
-  - 近畿圏
-  - 既成市街地
-  - 近郊整備地帯
-  - 位置参照情報
-  - 街区レベル位置参照情報
-  - 大字・町丁目位置参照情報
-  - 住所
-  - 街区符号
-  - 地番
-  - 旧住所
-  - 緯度経度
+  ja:
+    - GIS
+    - 国土数値情報
+    - 境界
+    - 行政区域
+    - 人口集中地区
+    - DID
+    - 市街地
+    - 国勢調査
+    - 人口
+    - 将来推計人口
+    - 鉄道
+    - 駅
+    - 乗降客数
+    - バス
+    - バス停留所
+    - 公共交通
+    - 医療機関
+    - 医療圏
+    - 二次医療圏
+    - 地域医療
+    - 学校
+    - 福祉施設
+    - 市町村役場
+    - 公民館
+    - 集会施設
+    - 施設
+    - 洪水
+    - 内水
+    - 内水氾濫
+    - 雨水出水
+    - 多段階浸水想定
+    - 降雨規模
+    - 津波
+    - 高潮
+    - 浸水想定
+    - 土砂災害
+    - 土砂災害警戒区域
+    - 急傾斜地崩壊危険区域
+    - 急傾斜地
+    - 地すべり防止区域
+    - 地すべり
+    - 砂防指定地
+    - 砂防
+    - 砂防三法
+    - 災害危険区域
+    - 標高
+    - 傾斜度
+    - 地形
+    - 低位地帯
+    - 凹地
+    - 大規模盛土造成地
+    - 盛土
+    - 建築基準法
+    - 建築制限
+    - ハザードマップ
+    - 土地利用
+    - メッシュ
+    - 用途地域
+    - 都市計画
+    - 学区
+    - 通学区域
+    - 小学校区
+    - 中学校区
+    - 過疎地域
+    - 過疎
+    - 特殊土壌地帯
+    - 特定農山村地域
+    - 中山間地域
+    - 条件不利地域
+    - 地域指定
+    - 湖沼
+    - ダム湖
+    - 貯水池
+    - 空港
+    - 飛行場
+    - 三大都市圏
+    - 首都圏
+    - 中部圏
+    - 近畿圏
+    - 既成市街地
+    - 近郊整備地帯
+    - 位置参照情報
+    - 街区レベル位置参照情報
+    - 大字・町丁目位置参照情報
+    - 住所
+    - 街区符号
+    - 地番
+    - 旧住所
+    - 緯度経度
+  en:
+    - GIS
+    - National Land Numerical Information
+    - boundaries
+    - administrative boundaries
+    - densely inhabited districts
+    - DID
+    - urban areas
+    - census
+    - population
+    - population projections
+    - railways
+    - stations
+    - station ridership
+    - buses
+    - bus stops
+    - public transit
+    - medical institutions
+    - medical areas
+    - secondary medical areas
+    - community health care
+    - schools
+    - welfare facilities
+    - municipal offices
+    - community centers
+    - meeting facilities
+    - facilities
+    - river flooding
+    - inland flooding
+    - stormwater flooding
+    - multi-stage inundation assumptions
+    - rainfall scale
+    - tsunamis
+    - storm surges
+    - inundation assumptions
+    - landslides
+    - landslide warning zones
+    - steep slope failure hazard zones
+    - steep slopes
+    - landslide prevention zones
+    - slow-moving landslides
+    - erosion control areas
+    - erosion control
+    - erosion control laws
+    - disaster risk areas
+    - elevation
+    - slope
+    - terrain
+    - low-lying areas
+    - depressions
+    - large-scale embankment land
+    - embankments
+    - Building Standards Act
+    - building restrictions
+    - hazard maps
+    - land use
+    - grid squares
+    - zoning districts
+    - city planning
+    - school districts
+    - elementary school districts
+    - junior high school districts
+    - depopulated areas
+    - depopulation
+    - special soil areas
+    - specified rural areas
+    - hilly and mountainous areas
+    - disadvantaged areas
+    - area designations
+    - lakes
+    - dam reservoirs
+    - reservoirs
+    - airports
+    - airfields
+    - three major metropolitan areas
+    - Greater Tokyo area
+    - Chubu area
+    - Kinki area
+    - built-up areas
+    - suburban development areas
+    - location reference information
+    - block-level location reference information
+    - town-level location reference information
+    - addresses
+    - block numbers
+    - lot numbers
+    - former addresses
+    - latitude and longitude
 synonyms:
   - 国土数値情報
   - 過疎地域
