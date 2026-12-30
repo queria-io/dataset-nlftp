@@ -5,4 +5,6 @@ models:
 
   - name: stg_national_forest
 
+  - name: stg_agricultural_area
+
   - name: stg_landuse_source_file

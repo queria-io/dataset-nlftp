@@ -71,6 +71,8 @@ topics:
     - 建築制限
     - ハザードマップ
     - 土地利用
+    - 農業地域
+    - 農用地区域
     - メッシュ
     - 用途地域
     - 都市計画
@@ -160,6 +162,8 @@ topics:
     - building restrictions
     - hazard maps
     - land use
+    - agricultural areas
+    - agricultural land zones
     - grid squares
     - zoning districts
     - city planning
@@ -333,6 +337,8 @@ sources:
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A40-v2_1.html
   - id: KsjTmplt-L03-b-u-v3_1
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L03-b-u-v3_1.html
+  - id: KsjTmplt-A12
+    url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A12.html
   - id: KsjTmplt-A45
     url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A45.html
   - id: KsjTmplt-A38-2020

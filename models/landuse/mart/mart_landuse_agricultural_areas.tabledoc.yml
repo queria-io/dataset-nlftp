@@ -1,0 +1,84 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 農業地域・農用地区域
+  en: Agricultural areas and agricultural land zones
+description:
+  ja: |-
+    土地利用基本計画に基づく農業地域と、その細区分である農用地区域のポリゴンです（国土数値情報 A12、2015年度）。1 行が原典の 1 つの図形で、離れた部分をまとめたマルチポリゴンもあります。
+
+    - 岡山県は利用条件が非商用のため収録していません。行が無い岡山県は「農業地域が無い」という意味ではありません
+    - 原典に同じ場所のポリゴンが重複して入っている県があります。沖縄県の農業地域は、合計すると重なりを除いた面積の約 1.9 倍になります。面積は area_km2 を合計せず、ST_Union_Agg でまとめてから求めてください
+    - 農用地区域は農業地域の内側にあり、原典が参考表示の扱いで精度は保証できないとしています。規制区域の判定には使えません
+  en: |-
+    Polygons of agricultural areas based on the Basic Land Use Plan and of agricultural land zones, their subdivision (National Land Numerical Information A12, fiscal year 2015). One row is one shape in the source, and some are multipolygons with separate parts.
+
+    - Okayama Prefecture is not included because its terms of use are non-commercial. The missing rows for Okayama do not mean there are no agricultural areas.
+    - In some prefectures the source has duplicate polygons for the same place. For agricultural areas in Okinawa, the sum is about 1.9 times the area without overlaps. To get an area, merge the polygons with ST_Union_Agg first instead of summing area_km2.
+    - Agricultural land zones are inside agricultural areas. The source treats them as reference information and does not guarantee their accuracy, so they cannot be used to determine regulated areas.
+topics:
+  - 国土数値情報
+  - 農業地域
+  - 農用地区域
+  - 農業
+  - 農地
+  - 土地利用基本計画
+  - 土地利用
+  - 地域指定
+  - GIS
+sources:
+  - KsjTmplt-A12
+columns:
+  - name: prefecture_code
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。配布ファイルの都道府県。岡山県（33）は含まない
+      en: 2 digits. Prefecture of the distribution file. 岡山県 (Okayama, 33) is not included
+    entity: prefecture
+  - name: prefecture
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+  - name: zone_code
+    title:
+      ja: 層コード
+      en: Layer code
+    description:
+      ja: 原典の層番号（LAYER_NO）。5=農業地域、6=農用地区域
+      en: Layer number of the original (LAYER_NO). 5=農業地域 (agricultural area), 6=農用地区域 (agricultural land zone)
+  - name: zone
+    title:
+      ja: 層
+      en: Layer
+    description:
+      ja: zone_code を名称にしたもの。農用地区域は農業地域の内側にある
+      en: Name of zone_code. The agricultural land zone (農用地区域) is inside the agricultural area (農業地域)
+  - name: fiscal_year
+    title:
+      ja: データ作成年度
+      en: Fiscal year of data creation
+    description:
+      ja: 原典の FIS_YEAR。ポリゴンを作成した年度（2002〜2014）で、指定の年ではない。値が無いポリゴンがある
+      en: FIS_YEAR of the original. The fiscal year the polygon was created (2002-2014), not the year of designation. Some polygons have no value
+  - name: area_km2
+    title:
+      ja: 面積
+      en: Area
+    description:
+      ja: 単位は km²。ポリゴンから計算した回転楕円体上の面積。原典の面積の属性は使っていない
+      en: In km². Area on the ellipsoid calculated from the polygon. The area attribute of the original is not used
+  - name: geometry
+    title:
+      ja: 区域ポリゴン
+      en: Area polygon
+    description:
+      ja: 'CRS: EPSG:4612 (JGD2000)'
+      en: 'CRS: EPSG:4612 (JGD2000)'
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

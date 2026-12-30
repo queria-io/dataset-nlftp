@@ -1,3 +1,3 @@
-{{ config(tags=['national_forest']) }}
+{{ config(tags=['national_forest', 'agricultural_area']) }}
 
-{{ source_file_raw(['national_forest']) }}
+{{ source_file_raw(['national_forest', 'agricultural_area']) }}

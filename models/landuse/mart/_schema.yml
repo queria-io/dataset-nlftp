@@ -1,6 +1,18 @@
 version: 2
 
 models:
+  - name: mart_landuse_agricultural_areas
+    access: public
+    columns:
+      - name: prefecture_code
+      - name: prefecture
+      - name: zone_code
+      - name: zone
+      - name: fiscal_year
+      - name: area_km2
+      - name: geometry
+      - name: source_sha256
+
   - name: mart_landuse_land_use_by_mesh_100m
     access: public
     columns:
