@@ -38,6 +38,7 @@
 - 「国土数値情報（小学校区データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A27-2023.html）
 - 「国土数値情報（中学校区データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A32-2023.html）
 - 「国土数値情報（過疎地域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A17-2017.html）
+- 「国土数値情報（農業地域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A12.html）
 - 「国土数値情報（国有林野データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A45.html）
 - 「国土数値情報（自然公園地域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A10-2015.html）
 - 「国土数値情報（特殊土壌地帯データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A23-2016.html）
@@ -90,6 +91,8 @@
 
 自然公園地域データ（A10、2015年度版）は CC BY 4.0（一部制限）で、制限は岡山県のみ非商用。岡山県は収録していない。
 
+農業地域データ（A12、2015年度版）は CC BY 4.0（一部制限）で、制限は岡山県のみ非商用。岡山県は収録していない。
+
 国有林野データ（A45、2019年度版）は CC BY 4.0 で、都道府県ごとの利用条件は付されていない。
 
 - 国土数値情報 利用約款: https://nlftp.mlit.go.jp/ksj/other/agreement.html
@@ -132,9 +135,10 @@
 | `location_reference.blocks_history` | 街区レベル位置参照情報（過去の版を含む） |
 | `location_reference.blocks` | 街区レベル位置参照情報 |
 | `location_reference.larger_section_towns` | 大字・町丁目レベル位置参照情報 |
+| `landuse.agricultural_areas` | 農業地域・農用地区域 |
 | `landuse.land_use_by_mesh_100m` | 土地利用細分メッシュ（100m） |
 | `landuse.national_forest_subcompartments` | 国有林野の小班 |
-| `landuse.source_file` | 取得したファイル（国有林野） |
+| `landuse.source_file` | 取得したファイル（農業地域・国有林野） |
 | `medical.municipality_medical_areas` | 医療圏の構成市区町村 |
 | `medical.secondary_medical_areas` | 二次医療圏 |
 | `medical.tertiary_medical_areas` | 三次医療圏 |
@@ -186,7 +190,7 @@ WHERE f.facility_name = '日野市役所'
 ORDER BY meters;
 ```
 
-各行をどのファイルから作ったかを確認する（`source_sha256` を持つテーブル: boundary.municipalities・facility.medical_institutions・facility.schools・facility.welfare_facilities・facility.public_facilities・railway.stations・terrain.elevation_slope_by_mesh_1km・transit.bus_stops・water.lakes）:
+各行をどのファイルから作ったかを確認する（`source_sha256` を持つテーブル: boundary.municipalities・facility.medical_institutions・facility.schools・facility.welfare_facilities・facility.public_facilities・landuse.agricultural_areas・landuse.national_forest_subcompartments・railway.stations・terrain.elevation_slope_by_mesh_1km・transit.bus_stops・water.lakes）:
 
 ```sql
 SELECT s.station_name, f.url, f.page_url, f.retrieved_at
@@ -938,6 +942,40 @@ mesh_1km_code は future_population_by_mesh_1km の mesh_code と同じ体系の
 
 令和3年度版は平成28年度以前より高解像度の衛星画像を用いているため、同じ区画でも判読結果が変わっていることがある（提供元の注意喚起）。
 
+## landuse.agricultural_areas
+
+土地利用基本計画（国土利用計画法）に基づく農業地域と、その細区分である農用地区域のポリゴン。A12（2015年度）の農業地域データ。農業地域は、農用地として利用すべき土地があり、総合的に農業の振興を図る必要がある地域。
+
+- prefecture_code: 都道府県コード（配布ファイルの都道府県）
+- prefecture: 都道府県名（都道府県コードから引いた名称）
+- zone_code: 層コード（原典の層番号 LAYER_NO。5=農業地域、6=農用地区域）
+- zone: 層（zone_code を名称にしたもの）
+- fiscal_year: データ作成年度（FIS_YEAR。2002〜2014。ポリゴンを作成した年度で、指定の年ではない。値が無いポリゴンが 8,961 ある）
+- area_km2: 面積（km²）（ポリゴンから計算した回転楕円体上の面積。原典の属性ではない）
+- geometry: 区域ポリゴン（EPSG:4612 / JGD2000）
+- source_sha256: この行を読んだファイルの SHA-256（landuse.source_file の sha256 に当たる）
+
+173,867 ポリゴンを収録する。内訳は農業地域 10,854、農用地区域 163,013 で、どちらも 46 都道府県にある。1 行は原典の 1 図形で、離れた部分をまとめたマルチポリゴンが 786 行ある。行数は区域の数ではない。
+
+都道府県の農用地区域の面積を、重なりを除いて求める（面積の比が正しい EPSG:6933 に変換してから測る）:
+
+```sql
+SELECT ST_Area(
+    ST_Transform(ST_Union_Agg(geometry), 'EPSG:4612', 'EPSG:6933', always_xy := true)
+) / 1e6 AS area_km2
+FROM nlftp.landuse.agricultural_areas
+WHERE prefecture_code = '15' AND zone = '農用地区域';
+```
+
+### 農業地域データの注意点
+
+- 岡山県は利用条件が非商用のため収録していない。行が無い岡山県は「農業地域が無い」という意味ではない。
+- 原典に同じ場所のポリゴンが重複して入っている県がある。沖縄県の農業地域は、年度のある行と無い行がほぼ同じ形で重なり、area_km2 の合計は 2,449km²、重なりを除いた面積は 1,319km²。新潟県の農用地区域は合計 2,022km²、重なりを除くと 1,966km²。どちらの行が正しいかは原典から分からないので、行は原典のまま残している。面積は area_km2 を合計せず、上の例のように ST_Union_Agg でまとめてから求める。
+- 重なりを除いた面積の全国計（岡山県を除く）は、農業地域 169,210km²、農用地区域 62,837km²。農用地区域は農業地域の内側にあるので、2 つの層の面積を足し合わせない。
+- 市町村名は原典の一部のポリゴンにしか無く、複数の市町村名をつないだ値もあるので収録していない。市区町村ごとの面積は boundary.municipalities と重ねて求める。
+- 農用地区域は、原典が土地利用基本計画でも参考表示の扱いで精度は保証できないとしている。規制区域の判定には使えない。
+- 不正な形状のポリゴンが 541 あり、ST_MakeValid で修復している。
+
 ## landuse.national_forest_subcompartments
 
 国有林野の小班（国有林を管理する最小の区画）のポリゴンと、樹種・林齢・材積・面積・保安林の指定。A45（2019年度、2018年4月1日時点）の国有林野データ。1 行 = 1 小班で、47 都道府県の 967,611 行、面積の合計は 756 万 ha。民有林は含まない。
@@ -975,7 +1013,7 @@ mesh_1km_code は future_population_by_mesh_1km の mesh_code と同じ体系の
 
 ## landuse.source_file
 
-国土数値情報ダウンロードサイトから取得した国有林野データの zip の一覧。1 行 = 1 ファイルで、都道府県ごとに 1 つ。
+国土数値情報ダウンロードサイトから取得した農業地域データと国有林野データの zip の一覧。1 行 = 1 ファイルで、データごと・都道府県ごとに 1 つ。
 
 ## facility.welfare_facilities
 
@@ -1564,6 +1602,10 @@ local_government_code は原典の 5 桁の市区町村コード（チェック�
 土地利用は「都市地域土地利用細分メッシュデータ（L03-b-u、第3.1版 / 令和3年度）」を使用する。3次メッシュを 1/10 に細分した 100m 四方の区画ごとに、地形図と衛星画像の判読による土地利用種別を収録する。整備範囲は都市地域に限られ、令和3年度版は北海道と東北北部が対象外。座標参照系は EPSG:6668（JGD2011）。
 
 - 都市地域土地利用細分メッシュデータ（L03-b-u 第3.1版）: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L03-b-u-v3_1.html
+
+農業地域は「農業地域データ（A12、2015年度）」を使用する。土地利用基本計画に基づく農業地域と農用地区域を、ポリゴンとして収録する。座標参照系は EPSG:4612（JGD2000）。使用許諾は CC BY 4.0（一部制限）で、岡山県のみ非商用のため、岡山県を除く 46 都道府県を収録する。
+
+- 農業地域データ（A12）: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A12.html
 
 国有林野は「国有林野データ（A45、2019年度）」を使用する。林野庁の国有林 GIS の小班区画（2018年4月1日時点）を、属性付きのポリゴンとして収録する。座標参照系は EPSG:6668（JGD2011）。使用許諾は CC BY 4.0 で、47都道府県すべてに配布がある。
 

@@ -1,23 +1,25 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
-  ja: 国有林野データの取得ファイル
-  en: Source files for national forest data
+  ja: 農業地域・国有林野データの取得ファイル
+  en: Source files for agricultural area and national forest data
 description:
   ja: |-
-    国土数値情報ダウンロードサイトから取得した zip ファイルの一覧です。1 行が 1 つのファイルで、都道府県ごとに 1 つあります。
+    国土数値情報ダウンロードサイトから取得した zip ファイルの一覧です。1 行が 1 つのファイルで、データごと・都道府県ごとに 1 つあります。
 
-    - national_forest_subcompartments の source_sha256 が、このテーブルの sha256 に当たります
+    - agricultural_areas・national_forest_subcompartments の source_sha256 が、このテーブルの sha256 に当たります
     - ファイル本体は保存していません。url から取得し直せます
   en: |-
-    A list of the zip files fetched from the National Land Numerical Information download site. One row is one file, and there is one file per prefecture.
+    A list of the zip files fetched from the National Land Numerical Information download site. One row is one file, and there is one file per dataset and prefecture.
 
-    - The source_sha256 column of national_forest_subcompartments matches sha256 in this table.
+    - The source_sha256 column of agricultural_areas and national_forest_subcompartments matches sha256 in this table.
     - The files themselves are not stored. You can fetch them again from url.
 topics:
   - 国土数値情報
+  - 農業地域
   - 国有林
   - 取得ファイル
 sources:
+  - KsjTmplt-A12
   - KsjTmplt-A45
 primary_key: [sha256]
 columns:

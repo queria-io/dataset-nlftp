@@ -39,7 +39,8 @@
 34. 伝統的建造物群保存地区データ（A43）はパイプライン実行時に全国版の zip を自動ダウンロードし、GeoJSON を Parquet に変換する。2018年度版から更新されていない。
 35. 港湾間流通量・海上経路データ（S10a）はパイプライン実行時に全国版の zip を自動ダウンロードし、GeoJSON を取り出す。2016年度版から更新されていない。
 36. 国有林野データ（A45）はパイプライン実行時に都道府県単位の zip（47 ファイル、合計約 1.5GB）を自動ダウンロードし、GeoJSON を Parquet に変換する。2019年度版から更新されていない。
-37. 共通のスクリプトを `git clone https://github.com/queria-io/dataset-shared.git shared` で `shared/` に置き（更新は `git -C shared pull`）、`bash scripts/build.sh` でビルドする。
+37. 農業地域データ（A12）はパイプライン実行時に都道府県単位の zip（合計約 340MB）を自動ダウンロードし、岡山県を除く 46 都道府県のシェープファイルを Parquet に変換する。2015年度版から更新されていない。
+38. 共通のスクリプトを `git clone https://github.com/queria-io/dataset-shared.git shared` で `shared/` に置き（更新は `git -C shared pull`）、`bash scripts/build.sh` でビルドする。
 
 洪水浸水想定区域データ（A31a）の更新運用:
 
