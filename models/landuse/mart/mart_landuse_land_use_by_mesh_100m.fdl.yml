@@ -1,0 +1,76 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: landuse.land_use_by_mesh_100m
+title:
+  ja: 土地利用細分メッシュ（100m）
+  en: Land use subdivision mesh (100 m)
+description:
+  ja: '100m メッシュごとの土地利用（17 種類）のポリゴンです。地形図と衛星画像の判読で分類したものです（国土数値情報 L03-b-u、令和3年度）。
+
+
+    - 都市地域だけが対象で、北海道と東北北部は含みません'
+  en: 'The polygons of land use (17 categories) for each 100 m mesh. They were classified
+    by interpreting topographic maps and satellite images (National Land Numerical
+    Information L03-b-u, fiscal year 2021).
+
+
+    - Only urban areas are covered. Hokkaido and northern Tohoku are not included.'
+topics:
+- 国土数値情報
+- 土地利用
+- メッシュ
+- GIS
+sources:
+- KsjTmplt-L03-b-u-v3_1
+columns:
+- name: mesh_code
+  title:
+    ja: 細分メッシュコード
+    en: Subdivided mesh code
+  description:
+    ja: L03b_u_001。10桁（3次メッシュコード8桁 + 1/10細分の行列2桁）
+    en: L03b_u_001. 10 digits (8-digit third-order mesh code + 2 digits for row and
+      column of the 1/10 subdivision)
+  entity: jp.mesh
+- name: mesh_1km_code
+  title:
+    ja: 1kmメッシュコード
+    en: 1km mesh code
+  description:
+    ja: 細分メッシュコードの先頭8桁。基準地域メッシュ（1km四方）で、将来推計人口メッシュの mesh_code と結合できる
+    en: First 8 digits of the subdivided mesh code. Standard regional mesh (1km square),
+      joinable with mesh_code of the future population projection mesh
+  entity: jp.mesh
+- name: landuse_code
+  title:
+    ja: 土地利用種別コード
+    en: Land use type code
+  description:
+    ja: L03b_u_002（0100=田、0200=その他の農用地、0500=森林、0600=荒地、0701=高層建物、0702=工場、0703=低層建物、0704=低層建物（密集地）、0901=道路、0902=鉄道、1001=公共施設等用地、1002=空地、1003=公園・緑地、1100=河川地及び湖沼、1400=海浜、1500=海水域、1600=ゴルフ場）
+    en: L03b_u_002 (0100=田 (rice field), 0200=その他の農用地 (other agricultural land), 0500=森林
+      (forest), 0600=荒地 (wasteland), 0701=高層建物 (high-rise buildings), 0702=工場 (factory),
+      0703=低層建物 (low-rise buildings), 0704=低層建物（密集地） (low-rise buildings, dense area),
+      0901=道路 (road), 0902=鉄道 (railway), 1001=公共施設等用地 (land for public facilities
+      etc.), 1002=空地 (vacant land), 1003=公園・緑地 (park and green space), 1100=河川地及び湖沼
+      (rivers and lakes), 1400=海浜 (beach), 1500=海水域 (sea area), 1600=ゴルフ場 (golf course))
+- name: landuse
+  title:
+    ja: 土地利用種別
+    en: Land use type
+  description:
+    ja: 土地利用種別コードを名称に変換したもの
+    en: Land use type code converted to its name
+- name: survey_date
+  title:
+    ja: 衛星写真撮影年月日
+    en: Satellite image capture date
+  description:
+    ja: L03b_u_003。土地利用種別を判読した衛星写真の撮影日
+    en: L03b_u_003. Date the satellite imagery used to interpret the land use type
+      was taken
+- name: geometry
+  title:
+    ja: メッシュポリゴン
+    en: Mesh polygon
+  description:
+    ja: 'CRS: EPSG:6668 (JGD2011)。100m四方の区画'
+    en: 'CRS: EPSG:6668 (JGD2011). 100m square cell'

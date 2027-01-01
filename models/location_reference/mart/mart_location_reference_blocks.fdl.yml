@@ -1,0 +1,143 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: location_reference.blocks
+title:
+  ja: 街区レベル位置参照情報
+  en: Block-level location reference information
+description:
+  ja: '街区符号（住居表示の地域）または地番（それ以外の地域）ごとの代表点の緯度経度です（国土交通省 街区レベル位置参照情報、令和6年度）。
+
+
+    - 整備の範囲は都市計画区域に相当する範囲だけで、市区町村の全域ではありません
+
+    - 同じ街区符号・地番が離れた複数の地点に分かれることがあります。1 地点に絞るときは is_representative で絞ってください'
+  en: 'The latitude and longitude of the representative point of each block number
+    (in areas with address labeling) or lot number (elsewhere) (Block-Level Location
+    Reference Information of the Ministry of Land, Infrastructure, Transport and Tourism,
+    fiscal year 2024).
+
+
+    - Coverage is limited to the range equivalent to city planning areas and does
+    not extend to the whole of each municipality.
+
+    - The same block number or lot number can be split across several distant points.
+    Filter by is_representative to get a single point.'
+topics:
+- 位置参照情報
+- 街区レベル位置参照情報
+- 住所
+- 街区符号
+- 地番
+- 住居表示
+- 緯度経度
+- ジオコーディング
+- GIS
+sources:
+- isj
+columns:
+- name: local_government_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+  description:
+    ja: ABR の市区町村マスタと都道府県名・市区町村名で突き合わせて付けた 6 桁の全国地方公共団体コード。政令指定都市は区のコード
+    en: 6-digit Local government code assigned by matching the prefecture name and
+      municipality name against the ABR municipality master. For ordinance-designated
+      cities, the ward code
+  entity: jp.city
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture name
+- name: city_and_county
+  title:
+    ja: 市区町村名
+    en: Municipality name
+  description:
+    ja: 原典の表記のまま。郡名を含む町村と含まない町村があり、政令指定都市は市名と区名を続けて書く
+    en: Notation of the original as is. Some towns and villages include the district
+      (gun) name and some do not, and ordinance-designated cities are written with
+      the city name followed by the ward name
+- name: larger_section_town_and_chome
+  title:
+    ja: 大字・丁目名
+    en: Oaza or chome name
+- name: small_administrative_unit
+  title:
+    ja: 小字・通称名
+    en: Koaza or common name
+- name: block_number
+  title:
+    ja: 街区符号・地番
+    en: Block symbol or lot number
+  description:
+    ja: 住居表示の地域では街区符号、それ以外の地域では地番の親番
+    en: Block code in areas with residential address indication, and the parent lot
+      number in other areas
+- name: plane_rectangular_zone
+  title:
+    ja: 座標系番号
+    en: Coordinate system zone number
+  description:
+    ja: 平面直角座標系の系の番号
+    en: Zone number of the Japan Plane Rectangular Coordinate System
+- name: x
+  title:
+    ja: X座標
+    en: X coordinate
+  description:
+    ja: 平面直角座標系の X 座標（m）
+    en: X coordinate in the Japan Plane Rectangular Coordinate System (m)
+- name: y
+  title:
+    ja: Y座標
+    en: Y coordinate
+  description:
+    ja: 平面直角座標系の Y 座標（m）
+    en: Y coordinate in the Japan Plane Rectangular Coordinate System (m)
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+- name: is_residential_address
+  title:
+    ja: 住居表示フラグ
+    en: Residential address indication flag
+  description:
+    ja: 住居表示を実施した地域の街区符号なら true、地番なら false
+    en: true for a block code in an area with residential address indication, false
+      for a lot number
+- name: is_representative
+  title:
+    ja: 代表フラグ
+    en: Representative flag
+  description:
+    ja: 同じ街区符号・地番が複数の地点に分かれるとき、代表点の行で true
+    en: true on the representative point row when the same block code or lot number
+      is split across multiple points
+- name: before_update_flag
+  title:
+    ja: 更新前履歴フラグ
+    en: Pre-update history flag
+  description:
+    ja: 前回の整備での変更。0 は変更なし、1 は新規作成、2 は名称変更
+    en: Change in the previous maintenance. 0 means no change, 1 newly created, 2
+      name changed
+- name: after_update_flag
+  title:
+    ja: 更新後履歴フラグ
+    en: Post-update history flag
+  description:
+    ja: 今回の整備での変更。0 は変更なし、1 は新規作成、2 は名称変更
+    en: Change in the current maintenance. 0 means no change, 1 newly created, 2 name
+      changed
+- name: geometry
+  title:
+    ja: 代表点
+    en: Representative point
+  description:
+    ja: 緯度経度の点（世界測地系）
+    en: Latitude-longitude point (World Geodetic System)

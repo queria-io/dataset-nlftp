@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: region
+title:
+  ja: 地域指定
+  en: Area designations

@@ -1,0 +1,53 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: medical.tertiary_medical_areas
+title:
+  ja: 三次医療圏
+  en: Tertiary medical areas
+description:
+  ja: '三次医療圏の区域ポリゴンです。1 行が 1 医療圏です（国土数値情報 A38、2020 年度）。
+
+
+    - 原則として都道府県の区域と同じで、分かれているのは北海道（6 圏域）だけです'
+  en: 'The area polygons of tertiary medical areas. One row is one medical area (National
+    Land Numerical Information A38, fiscal year 2020).
+
+
+    - As a rule they are the same as prefecture areas. Only Hokkaido is divided (6
+    areas).'
+topics:
+- 国土数値情報
+- 医療圏
+- 三次医療圏
+- 地域医療
+- 医療計画
+- GIS
+sources:
+- KsjTmplt-A38-2020
+columns:
+- name: prefecture_code
+  title:
+    ja: 都道府県コード
+    en: Prefecture code
+  description:
+    ja: 圏域を設定した都道府県を示す2桁のコード
+    en: 2-digit code of the prefecture that set the area
+  entity: jp.prefecture
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture name
+  description:
+    ja: 都道府県コードから引いた名称
+    en: Name looked up from the prefecture code
+- name: tertiary_area_name
+  title:
+    ja: 三次医療圏名
+    en: Tertiary medical care area name
+  description:
+    ja: A38c_002。都道府県全域が1つの圏域である場合は NULL
+    en: A38c_002. NULL when the whole prefecture is a single area
+- name: geometry
+  title:
+    ja: 医療圏ポリゴン
+    en: Medical care area polygon
+  description: 'CRS: EPSG:6668 (JGD2011)'
