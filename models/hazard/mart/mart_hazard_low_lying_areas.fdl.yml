@@ -1,0 +1,94 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: hazard.low_lying_areas
+title:
+  ja: 低位地帯
+  en: Low-lying areas
+description:
+  ja: '周辺よりも標高が低く凹んでいる土地（1ha 以上）のポリゴンです。数値標高モデルから地形だけで抽出したもので、内水氾濫が想定される場所の目安になります（国土数値情報
+    G08、2015 年度）。
+
+
+    - 海面より低い土地（ゼロメートル地帯）のデータではありません。湖沼やカルデラも凹地として入ります
+
+    - 面積は各行に同じ値が入ることがあり、原典の値に誤りもあります。面積は geometry から計算してください'
+  en: 'The polygons of land that is lower than its surroundings and forms a depression
+    (1 ha or larger). They were extracted from a digital elevation model by terrain
+    alone and serve as a guide to places where pluvial flooding is expected (National
+    Land Numerical Information G08, fiscal year 2015).
+
+
+    - This is not data on land below sea level (zero-meter zones). Lakes and calderas
+    are also included as depressions.
+
+    - The same area value can appear in every row, and the source values contain some
+    errors. Calculate areas from geometry.'
+topics:
+- 国土数値情報
+- 低位地帯
+- 凹地
+- 排水困難地域
+- 内水氾濫
+- 浸水
+- 標高
+- 地形
+- ハザードマップ
+- 防災
+- GIS
+sources:
+- KsjTmplt-G08-2015
+columns:
+- name: prefecture_code
+  title:
+    ja: 都道府県コード
+    en: Prefecture code
+  description:
+    ja: 配布ファイルの都道府県を示す2桁のコード
+    en: 2-digit code of the prefecture of the distribution file
+  entity: jp.prefecture
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture name
+  description:
+    ja: 都道府県コードから引いた名称
+    en: Name looked up from the prefecture code
+- name: area_ha
+  title:
+    ja: 面積（ha）
+    en: Area (ha)
+  description:
+    ja: G08_001。低位地帯全体の面積。複数のポリゴンに分かれた低位地帯では各行に同じ値が入るので、行のまま合計しない
+    en: G08_001. Area of the whole low-lying zone. For low-lying zones split into
+      multiple polygons, the same value appears in each row, so do not sum the rows
+      as they are
+- name: max_inundation_depth_m
+  title:
+    ja: 最大浸水深（m）
+    en: Maximum inundation depth (m)
+  description:
+    ja: G08_002。凹地を縁まで満たしたときの最深部の深さ。降雨の想定に基づく値ではなく、カルデラや盆地では数百mになる
+    en: G08_002. Depth at the deepest point when the depression is filled to its rim.
+      Not a value based on a rainfall scenario; reaches several hundred m in calderas
+      and basins
+- name: reference_data_code
+  title:
+    ja: 参照資料コード
+    en: Reference material code
+  description:
+    ja: G08_003。抽出に使った標高データの種類を表す1桁のコード（1〜6）
+    en: G08_003. 1-digit code (1-6) representing the type of elevation data used for
+      extraction
+- name: reference_data
+  title:
+    ja: 参照資料
+    en: Reference material
+  description:
+    ja: 参照資料コードの名称。10mDEM / 5m空中写真DEM / 5mレーザDEM / 2mDEM / 混在（10m含む） / 混在（10m含まない）
+    en: Name of the reference material code. 10mDEM / 5m空中写真DEM (5m aerial photo DEM)
+      / 5mレーザDEM (5m laser DEM) / 2mDEM / 混在（10m含む） (mixed, including 10m) / 混在（10m含まない）
+      (mixed, excluding 10m)
+- name: geometry
+  title:
+    ja: 低位地帯ポリゴン
+    en: Low-lying area polygon
+  description: 'CRS: EPSG:6668 (JGD2011)'

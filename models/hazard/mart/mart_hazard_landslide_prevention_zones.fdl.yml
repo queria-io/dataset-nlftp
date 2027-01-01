@@ -1,0 +1,136 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: hazard.landslide_prevention_zones
+title:
+  ja: 地すべり防止区域
+  en: Landslide prevention zones
+description:
+  ja: '地すべり等防止法に基づいて指定された地すべり防止区域のポリゴンです。所管は国土交通省・農林水産省農村振興局・林野庁に分かれ、competent_agency
+    で区別します（国土数値情報 A46、2021 年度）。
+
+
+    - 商用利用・再配信の条件を確認した46都道府県の101組を収録しています。条件付き公開分の注意事項は[都道府県別の利用条件表](https://nlftp.mlit.go.jp/ksj/gml/codelist/R6_Terms_of_Use_Landslide.xlsx)を参照してください
+
+    - 1 つの区域が複数のポリゴンに分かれます。指定面積は各行に同じ値が入るので、行のまま合計しないでください
+
+    - 位置は概略で法定図書ではありません。重要事項説明などの根拠には使えません'
+  en: 'The polygons of the landslide prevention zones designated under the Landslide
+    Prevention Act. The zones are under the jurisdiction of the Ministry of Land,
+    Infrastructure, Transport and Tourism, the Rural Development Bureau of the Ministry
+    of Agriculture, Forestry and Fisheries, and the Forestry Agency, and competent_agency
+    tells them apart (National Land Numerical Information A46, fiscal year 2021).
+
+
+    - Includes 101 prefecture and agency combinations across 46 prefectures. Consult
+    the [prefectural terms](https://nlftp.mlit.go.jp/ksj/gml/codelist/R6_Terms_of_Use_Landslide.xlsx)
+    for coverage and limitations.
+
+    - One zone can be split into several polygons. The designated area has the same
+    value in every row, so do not sum it across rows.
+
+    - Locations are approximate and are not legal documents. They cannot be used as
+    a basis for important matters explanations in real estate transactions.'
+topics:
+- 国土数値情報
+- 地すべり防止区域
+- 地すべり
+- 地滑り
+- 地すべり等防止法
+- 砂防三法
+- 行為制限
+- 土砂災害
+- ハザードマップ
+- 防災
+- GIS
+sources:
+- KsjTmplt-A46-2021
+columns:
+- name: prefecture_code
+  title:
+    ja: 都道府県コード
+    en: Prefecture code
+  description:
+    ja: A46_001。区域を指定した都道府県を示す2桁のコード
+    en: A46_001. 2-digit code of the prefecture that designated the area
+  entity: jp.prefecture
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture name
+  description:
+    ja: 都道府県コードから引いた名称
+    en: Name looked up from the prefecture code
+- name: city_code
+  title:
+    ja: 行政コード
+    en: Administrative code
+  description:
+    ja: A46_002。区域を指定した行政コード（5桁）。未記載の区域（108行）は NULL
+    en: A46_002. Administrative code (5 digits) for which the area was designated.
+      NULL for areas where it is not stated (108 rows)
+  entity: jp.city
+- name: city_and_county
+  title:
+    ja: 市町村名
+    en: Municipality name
+  description:
+    ja: A46_003。現在の所在地となる市町村名。未記載の区域は NULL
+    en: A46_003. Name of the municipality of the current location. NULL for areas
+      where it is not stated
+- name: zone_name
+  title:
+    ja: 区域名
+    en: Area name
+  description:
+    ja: A46_004。区域の名称。都道府県内で一意にならない。名称が提供元の注記だけになっている行がある（「※」85行・「*R3確認済(不明)」17行）。実名の頭に「※」が付く行が別に8行ある
+    en: A46_004. Name of the area. Not unique within a prefecture. Some rows have
+      only a provider annotation as the name ("※" 85 rows, "*R3確認済(不明)" 17 rows).
+      Separately, 8 rows have "※" prefixed to an actual name
+- name: address
+  title:
+    ja: 所在地
+    en: Location
+  description:
+    ja: A46_005。「住所」「市町村名」等が告示された所在地。未記載の区域（108行）は NULL
+    en: A46_005. Location as publicly notified, such as "住所" (address) or "市町村名" (municipality
+      name). NULL for areas where it is not stated (108 rows)
+- name: notice_date
+  title:
+    ja: 告示年月日
+    en: Public notice date
+  description:
+    ja: A46_006。区域が指定された年月日。不明な区域（323行）は NULL
+    en: A46_006. Date the area was designated. NULL for areas where it is unknown
+      (323 rows)
+- name: notice_number
+  title:
+    ja: 告示番号
+    en: Public notification number
+  description:
+    ja: A46_007。区域を告示した際の告示番号。書式は都道府県ごとに違う。未記載の区域（409行）は NULL
+    en: A46_007. Public notice number used when the area was notified. The format
+      differs by prefecture. NULL for areas where it is not stated (409 rows)
+- name: designated_area_ha
+  title:
+    ja: 指定面積（ha）
+    en: Designated area (ha)
+  description:
+    ja: A46_008。告示で指定された当該指定箇所の面積。区域が複数のポリゴンに分かれていると各行に同じ値が入るので、行のまま合計しない。未記載の区域（1,463行）は
+      NULL
+    en: A46_008. Area of the designated location as specified in the public notice.
+      When a zone is split into multiple polygons, the same value appears in each
+      row, so do not sum the rows as they are. NULL for areas where it is not stated
+      (1,463 rows)
+- name: competent_agency
+  title:
+    ja: 所管省庁
+    en: Competent ministry or agency
+  description:
+    ja: A46_009 から引いた名称。国土交通省 / 農林水産省農村振興局 / 林野庁のいずれか
+    en: Name looked up from A46_009. One of 国土交通省 (Ministry of Land, Infrastructure,
+      Transport and Tourism) / 農林水産省農村振興局 (Rural Development Bureau, Ministry of Agriculture,
+      Forestry and Fisheries) / 林野庁 (Forestry Agency)
+- name: geometry
+  title:
+    ja: 区域ポリゴン
+    en: Area polygon
+  description: 'CRS: EPSG:6668 (JGD2011)'

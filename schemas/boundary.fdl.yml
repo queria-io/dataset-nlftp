@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: boundary
+title:
+  ja: 行政区域境界データ
+  en: Administrative area boundary data

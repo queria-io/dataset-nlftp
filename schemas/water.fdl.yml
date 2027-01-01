@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: water
+title:
+  ja: 水域
+  en: Water bodies

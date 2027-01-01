@@ -1,0 +1,153 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: facility.welfare_facilities
+title:
+  ja: 福祉施設
+  en: Welfare facilities
+description:
+  ja: '保護施設・老人福祉施設・障害者支援施設・児童福祉施設などの福祉施設の位置と、名称・所在地・分類・管理者です（国土数値情報 P14、令和5年度と令和3年度）。
+
+
+    - 令和5年度データは、提供元の利用条件表で個別条件のある自治体を除いた26都道府県分です。埼玉県は川口市を、愛知県は岡崎市と豊田市を除きます
+
+    - 他の8県で、令和3年度の利用条件表に公開可・商用利用可と記載された範囲を補っています。各行は source_sha256 で facility.source_file
+    と結合でき、URL の P14-23 または P14-21 で年度を識別できます'
+  en: 'The locations of welfare facilities such as protection facilities, facilities
+    for the elderly, facilities for persons with disabilities, and child welfare facilities,
+    with their names, addresses, categories, and administrators (National Land Numerical
+    Information P14, fiscal years 2023 and 2021).
+
+
+    - The 2023 data covers 26 prefectures, excluding local governments with separate
+    publication or commercial terms. Saitama excludes Kawaguchi, and Aichi excludes
+    Okazaki and Toyota.
+
+    - The table uses 2021 data for the areas in eight other prefectures whose terms
+    explicitly allow publication and commercial use. Join source_sha256 to facility.source_file
+    and check for P14-23 or P14-21 in the source URL to identify the edition.'
+topics:
+- 国土数値情報
+- 福祉施設
+- 施設
+- GIS
+sources:
+- KsjTmplt-P14-2023
+- P14_welfare_terms_2023
+- KsjTmplt-P14-v2_1
+- P14_welfare_terms_2021
+columns:
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture name
+  description:
+    ja: P14_001。当該施設が所在する都道府県名
+    en: P14_001. Name of the prefecture where the facility is located
+- name: city
+  title:
+    ja: 市区町村名
+    en: Municipality name
+  description:
+    ja: P14_002。当該施設が所在する市区町村名
+    en: P14_002. Name of the municipality where the facility is located
+- name: city_code
+  title:
+    ja: 行政区域コード
+    en: Administrative area code
+  description:
+    ja: P14_003。当該施設が所在する行政区域コード
+    en: P14_003. Administrative area code where the facility is located
+  entity: jp.city
+- name: address
+  title:
+    ja: 所在地
+    en: Location
+  description:
+    ja: P14_004。市区町村名を省いた所在地
+    en: P14_004. Address with the municipality name omitted
+- name: major_class_code
+  title:
+    ja: 福祉施設大分類コード
+    en: Welfare facility major category code
+  description:
+    ja: P14_005（保護施設=01、老人福祉施設=02、障害者支援施設等=03、身体障害者社会参加支援施設=04、児童福祉施設等=05、母子・父子福祉施設=06、その他の社会福祉施設等=99）
+    en: P14_005 (保護施設 (public assistance facility)=01, 老人福祉施設 (welfare facility for
+      older people)=02, 障害者支援施設等 (support facility for persons with disabilities,
+      etc.)=03, 身体障害者社会参加支援施設 (social participation support facility for persons with
+      physical disabilities)=04, 児童福祉施設等 (child welfare facility, etc.)=05, 母子・父子福祉施設
+      (welfare facility for single-mother and single-father families)=06, その他の社会福祉施設等
+      (other social welfare facility, etc.)=99)
+- name: major_class
+  title:
+    ja: 福祉施設大分類
+    en: Welfare facility major category
+- name: middle_class_code
+  title:
+    ja: 福祉施設中分類コード
+    en: Welfare facility middle category code
+  description:
+    ja: P14_006。施設の用途による中分類
+    en: P14_006. Middle classification by the use of the facility
+- name: middle_class
+  title:
+    ja: 福祉施設中分類
+    en: Welfare facility middle category
+- name: minor_class_code
+  title:
+    ja: 福祉施設小分類コード
+    en: Welfare facility minor category code
+  description:
+    ja: P14_007。施設の用途による小分類
+    en: P14_007. Minor classification by the use of the facility
+- name: minor_class
+  title:
+    ja: 福祉施設小分類
+    en: Welfare facility minor category
+  description:
+    ja: 公式コードリストで名称が定義されない中間ノードは NULL
+    en: NULL for intermediate nodes whose names are not defined in the official code
+      list
+- name: institution_name
+  title:
+    ja: 名称
+    en: Name
+  description:
+    ja: 当該施設の正式名称
+    en: Official name of the facility
+- name: administrator_code
+  title:
+    ja: 管理者コード
+    en: Administrator code
+  description:
+    ja: P14_009（その他=0、国=1、都道府県=2、市区町村=3、民間=4、法人=5、不明=9）。製品仕様書 第3.0版の定義に従う
+    en: P14_009 (その他 (other)=0, 国 (national government)=1, 都道府県 (prefecture)=2, 市区町村
+      (municipality)=3, 民間 (private)=4, 法人 (corporation)=5, 不明 (unknown)=9). Follows
+      the definitions in the product specification version 3.0
+- name: administrator
+  title:
+    ja: 管理者
+    en: Maintainer
+- name: position_accuracy_code
+  title:
+    ja: 位置正確度コード
+    en: Positional accuracy code
+  description:
+    ja: P14_010（位置特定=1、小字・街区レベル=2、大字・町丁目レベル=3、市区町村レベル=4、都道府県レベル=5。2〜5 は代表点）
+    en: P14_010 (位置特定 (exact location)=1, 小字・街区レベル (koaza or city block level)=2,
+      大字・町丁目レベル (oaza or chome level)=3, 市区町村レベル (municipality level)=4, 都道府県レベル (prefecture
+      level)=5. 2-5 are representative points)
+- name: position_accuracy
+  title:
+    ja: 位置正確度
+    en: Positional accuracy
+- name: geometry
+  title:
+    ja: 福祉施設ポイント
+    en: Welfare facility point
+  description: 'CRS: EPSG:6668 (JGD2011)'
+- name: source_sha256
+  title:
+    ja: 元のファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

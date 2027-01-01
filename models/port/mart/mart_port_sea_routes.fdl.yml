@@ -1,0 +1,159 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: port.sea_routes
+title:
+  ja: 海上定期便の航路
+  en: Regular sea routes
+description:
+  ja: |-
+    内航船舶の定期便の航路（出発港・寄港地・到着港を結ぶ線）と、船種・航行距離・総トン数・積載可能量・週あたりの就航数です（国土数値情報 S10a、2016年度版。2016年の時点）。1 行が航路 1 本です（全 496 行）。
+
+    - 寄港地が空の航路は寄港地が無い航路です（314 行）
+    - 航行距離は 198 行、運搬可能旅客数は 145 行、週あたりの就航数は 2 行で原典が欠測とし、空です
+    - geometry は出発港・寄港地・到着港を結ぶ折れ線です。実際の航跡ではありません
+    - 出発港・寄港地・到着港・船種・総トン数が同じ航路が 3 組あります。苅田から横須賀の 2 本は全列が同じで、博多と那覇の往復それぞれ 2 本は距離・積載可能量・就航数が違う別の便です。重複として除かず、route_id で区別します。運航者の列はありません
+  en: |-
+    Regular sea routes of domestic vessels (lines connecting the departure port, ports of call, and arrival port), with ship type, distance, gross tonnage, loading capacity, and weekly services (National Land Numerical Information S10a, fiscal 2016 edition; as of 2016). One row is one route (496 rows in total).
+
+    - A route with an empty port of call has no port of call (314 rows).
+    - The source marks distance as missing in 198 rows, passenger capacity in 145 rows, and weekly services in 2 rows; these are empty.
+    - geometry is a polyline through the departure port, ports of call, and arrival port. It is not an actual track.
+    - Three sets of routes share the same ports, ship type, and gross tonnage. The two Kanda-to-Yokosuka routes are identical in every column; the two routes in each direction between Hakata and Naha differ in distance, loading capacity, and weekly services, so they are separate services. Do not drop them as duplicates; distinguish them by route_id. There is no operator column.
+topics:
+  - 国土数値情報
+  - 港湾
+  - 物流
+  - GIS
+sources:
+  - KsjTmplt-S10a-2016
+primary_key: [route_id]
+columns:
+  - name: route_id
+    title:
+      ja: 航路ID
+      en: Sea route ID
+    description:
+      ja: 配布ファイル内の行の通し番号（OGC_FID）。2016年度版のファイルに対する番号で、版が変わると対応しない
+      en: Serial number of the row within the distribution file (OGC_FID). A number for the fiscal year 2016 edition file, which does not correspond across editions
+  - name: origin_prefecture
+    title:
+      ja: 出発港の都道府県
+      en: Prefecture of departure port
+    description: S10a_108
+  - name: origin_port
+    title:
+      ja: 出発港の港湾名
+      en: Port name of departure port
+    description: S10a_109
+  - name: port_of_call_prefecture
+    title:
+      ja: 寄港地の都道府県
+      en: Prefecture of port of call
+    description:
+      ja: S10a_110。寄港地が無い航路は空
+      en: S10a_110. Empty for routes with no port of call
+  - name: port_of_call
+    title:
+      ja: 寄港地の港湾名
+      en: Port name of port of call
+    description:
+      ja: S10a_111。寄港地が無い航路は空
+      en: S10a_111. Empty for routes with no port of call
+  - name: destination_prefecture
+    title:
+      ja: 到着港の都道府県
+      en: Prefecture of arrival port
+    description: S10a_112
+  - name: destination_port
+    title:
+      ja: 到着港の港湾名
+      en: Port name of arrival port
+    description: S10a_113
+  - name: ship_type
+    title:
+      ja: 船種
+      en: Vessel type
+    description:
+      ja: S10a_114。貨客船・フェリー・貨物船・RORO船
+      en: S10a_114. 貨客船 (passenger-cargo ship), フェリー (ferry), 貨物船 (cargo ship), or RORO船 (RORO ship)
+  - name: distance_km
+    title:
+      ja: 航行距離（km）
+      en: Sailing distance (km)
+    description:
+      ja: S10a_115。原典が欠測（9999）とした行は空
+      en: S10a_115. Empty for rows that the original treats as missing (9999)
+  - name: gross_tonnage
+    title:
+      ja: 総トン数
+      en: Gross tonnage
+    description: S10a_116
+  - name: capacity_trucks
+    title:
+      ja: 積載可能台数（トラック）
+      en: Vehicle capacity (trucks)
+    description: S10a_117
+  - name: capacity_chassis
+    title:
+      ja: 積載可能台数（シャーシ）
+      en: Vehicle capacity (chassis)
+    description: S10a_118
+  - name: capacity_trailers
+    title:
+      ja: 積載可能台数（トレーラー）
+      en: Vehicle capacity (trailers)
+    description: S10a_119
+  - name: capacity_medium_vehicles
+    title:
+      ja: 積載可能台数（中型車）
+      en: Vehicle capacity (medium-sized vehicles)
+    description: S10a_120
+  - name: capacity_passenger_cars
+    title:
+      ja: 積載可能台数（乗用車）
+      en: Vehicle capacity (passenger cars)
+    description: S10a_121
+  - name: capacity_containers
+    title:
+      ja: 積載可能個数（コンテナ）
+      en: Container capacity
+    description: S10a_122
+  - name: capacity_other_tons
+    title:
+      ja: 積載可能量（その他、トン）
+      en: Carrying capacity (other, tons)
+    description: S10a_123
+  - name: chemicals_transportable
+    title:
+      ja: 化成品を運べるか
+      en: Whether chemical products can be carried
+    description:
+      ja: S10a_124。○ が true、× が false
+      en: S10a_124. ○ is true, × is false
+  - name: passenger_capacity
+    title:
+      ja: 運搬可能旅客数（人）
+      en: Passenger carrying capacity (persons)
+    description:
+      ja: S10a_125。原典が欠測（-9999）とした行は空
+      en: S10a_125. Empty for rows that the original treats as missing (-9999)
+  - name: weekly_services
+    title:
+      ja: 週あたりの就航数
+      en: Services per week
+    description:
+      ja: S10a_126。原典が欠測（-1）とした行は空
+      en: S10a_126. Empty for rows that the original treats as missing (-1)
+  - name: geometry
+    title:
+      ja: 航路の線
+      en: Sea route line
+    description:
+      ja: 'CRS: EPSG:6668 (JGD2011)。出発港・寄港地・到着港を結ぶ折れ線'
+      en: 'CRS: EPSG:6668 (JGD2011). Polyline connecting the departure port, port of call, and arrival port'
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

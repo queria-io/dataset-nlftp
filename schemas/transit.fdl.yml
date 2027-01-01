@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: transit
+title:
+  ja: バス
+  en: Buses
